@@ -1,0 +1,18 @@
+--- a/app/modules/cert.js
++++ b/app/modules/cert.js
+@@ -456,11 +456,13 @@
+           extraction=await CX.ai.extractAttachment(file);
+           if(extraction.ok){
+             fileTxt='\n\n[Texto extraído de "'+extraction.name+'" · '+extraction.format+' · calidad '+extraction.extraction_quality.label+']:\n'+extraction.text;
+-          }else if(!pasted){
+-            const msg=extraction.code==='ATTACHMENT_FORMAT_UNSUPPORTED'?'Formato no soportado. Usa PDF con capa de texto, DOCX o texto.':
++          }else if(!pasted || extraction.code==='ATTACHMENT_FORMAT_UNSUPPORTED'){
++            const msg=extraction.code==='ATTACHMENT_FORMAT_UNSUPPORTED'?'Formato no soportado. Retira el archivo para usar el texto pegado o elige un PDF con texto, DOCX o archivo de texto.':
+               extraction.code==='ATTACHMENT_TEXT_LAYER_INSUFFICIENT'?'El PDF no contiene una capa de texto suficiente. Pega el instructivo o usa una versión PDF con texto seleccionable; no se ejecuta OCR automáticamente.':
+               'No fue posible extraer texto suficiente del archivo. Pega el instructivo para continuar.';
+             throw new Error(msg);
++          }else{
++            extraction=null; // El texto pegado pasa a ser la fuente cuando falla la extracción.
+           }
+         }
+         const txt=(pasted+fileTxt).trim(),textQuality=CX.ai.attachmentQuality(txt);

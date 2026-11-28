@@ -1,0 +1,31 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "controlParent": "b7da03289600b2ff2f95691cf19566e75a7f8358",
+  "noticeCommit": "b7da03289600b2ff2f95691cf19566e75a7f8358",
+  "noticePath": "docs/privacy/Gravicentra-CX-DEV-Make-OAuth.md",
+  "noticeSha256": "61a174a010e3f34743e52fa88992965b24e59e348ed8f2c77912bf1cd91098b9",
+  "anonymousPublicReadback": {
+    "html": 200,
+    "raw": 200,
+    "exactBytes": true
+  },
+  "registration": {
+    "form": "https://f.make.com/oauth",
+    "requiredFieldsComplete": 11,
+    "observedAtUtc": "2026-11-28T23:22:43+00:00",
+    "providerStatus": "Form submitted",
+    "visibleConfirmation": "¡Gracias por enviar su solicitud!",
+    "providerReviewResponse": "10 días hábiles",
+    "providerContact": "email provided in the request",
+    "officialRequestNumberDisplayed": false,
+    "approvalObserved": false,
+    "credentialIssuedObserved": false,
+    "duplicateSubmissionsByWork": 0
+  },
+  "receiptScope": "Direct readback from the official form after the human verification. This is an issuer registration receipt, not an operational stop or deploy receipt.",
+  "windowOpened": false,
+  "makeExecutionCredits": 0,
+  "publicationRunId": null,
+  "production": false
+}

@@ -1317,6 +1317,16 @@
       "path": "docs/checkpoints/CXORBIA_I3_OAUTH_CONTACT_AND_DECEMBER_COMPOSITION_20261128.json",
       "gitBlob": "edbc49edf4b8c3fd65174bd3f72988728203dd50",
       "sha256": "43e03deda8ab309375dad91e105e971ff5752fe38082845eec9e4fa9ba8ec98b"
+    },
+    "makeRegistrationSubmitted": {
+      "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+      "gitBlob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
+      "sha256": "3bf9aeba3059d5cf037eca8a030f85163487e68a78f122730eb9e1f44aa2168f"
+    },
+    "d02AndE09ServedClauses": {
+      "path": "docs/checkpoints/CXORBIA_I3_D02_E09_SERVED_CLAUSES_20261128.json",
+      "gitBlob": "f666f137b651dde73478d9c0b64889a783f8fbbc",
+      "sha256": "e7e1c7f8e9124323531cdf6bcf472bfbf924d2bdfddc5427a651e05733b32bb6"
     }
   },
   "lastChromeConnection": {
@@ -1352,14 +1362,14 @@
         "sha256": "e596066ce41b22034883dddf558b0b62ab35056718f9efdb7a8ed661a0fc35f3"
       },
       "registrationReadback": {
-        "path": "docs/checkpoints/CXORBIA_I3_OAUTH_CONTACT_AND_DECEMBER_COMPOSITION_20261128.json",
-        "gitBlob": "edbc49edf4b8c3fd65174bd3f72988728203dd50",
-        "sha256": "43e03deda8ab309375dad91e105e971ff5752fe38082845eec9e4fa9ba8ec98b"
+        "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+        "gitBlob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
+        "sha256": "3bf9aeba3059d5cf037eca8a030f85163487e68a78f122730eb9e1f44aa2168f"
       }
     },
     "recoveryOnReconnect": {
       "previous": "Read independentReaderRecoveryInventoryAndDeadline and the one-use monitored-window authority. Use the verified existing Corte 6 identity for scoped recovery if enabled. The B14 toolbox is the Excel reader. Preserve A03. Only dispatch after native close/queue evidence, funded four-sheet preflight, monitored admission compatibility and safe predecessor drain. Do not require a historic shared debit to be assigned before starting a new meter baseline.",
-      "currentIssuerStep": "Wait for express approval of the dedicated notice, verify public readback, then submit the already authorized provider form and retain its official acknowledgement. Start no credential or publication clock before confirmed client and armed recovery."
+      "currentIssuerStep": "Registration officially submitted. Await the Make review response at the registered contact; do not submit again. Verify issuer, client and redirect, arm the independent supervisor before starting the credential clock, then follow the existing single-use DEV window."
     },
     "parallelHrManualRefresh": "Two protected bodies, applied revision, selected period and zero external due runs are verified in confirmed.hrPostClickAppliedAndMake. At the next genuine successor observe the first protected durable read on a cold instance. The commercial last-confirmed indicator is a separate visual residual.",
     "e10": "Preserve the exact focal Firestore blob and SHA. Reuse the successor image through the paired DEV job only once controlled-window conditions are met. Served E10 acceptance remains pending.",
@@ -1373,7 +1383,12 @@
     "contractActions": {
       "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
       "gitBlob": "664aa539f006078f597b7d7413c9bb7779f64eb7",
-      "sha256": "acfb9c5fa44edf577d078fdaacaceec362a2c31cdeda42c73b06652eb14e4a6d"
+      "sha256": "acfb9c5fa44edf577d078fdaacaceec362a2c31cdeda42c73b06652eb14e4a6d",
+      "latestScopedResult": {
+        "path": "docs/checkpoints/CXORBIA_I3_D02_E09_SERVED_CLAUSES_20261128.json",
+        "gitBlob": "f666f137b651dde73478d9c0b64889a783f8fbbc",
+        "sha256": "e7e1c7f8e9124323531cdf6bcf472bfbf924d2bdfddc5427a651e05733b32bb6"
+      }
     }
   },
   "newDevDeploys": 2,

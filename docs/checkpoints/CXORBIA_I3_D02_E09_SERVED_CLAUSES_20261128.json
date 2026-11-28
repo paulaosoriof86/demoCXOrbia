@@ -1,0 +1,345 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "headAtExercise": "b7da03289600b2ff2f95691cf19566e75a7f8358",
+  "contractView": {
+    "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
+    "gitBlob": "664aa539f006078f597b7d7413c9bb7779f64eb7",
+    "sha256": "acfb9c5fa44edf577d078fdaacaceec362a2c31cdeda42c73b06652eb14e4a6d"
+  },
+  "previousScopedCarry": {
+    "path": "docs/checkpoints/CXORBIA_I3_MONITORED_PREFLIGHT_AND_SCOPED_CARRY_20261128.json",
+    "gitBlob": "90e91ba06dd479432242035fa659c1cae01ea7f9",
+    "sha256": "2b6bf360d323d665fc5b2fba8dd9fc366fab823dfd07015d3b3ce5cacfe36fae"
+  },
+  "servedIdentity": {
+    "sourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
+    "sourceTree": "f3391d57457daacc9dbb9c6a7f158ecb744571b8",
+    "runtimeDigest": "sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+    "runtimeRevision": "cxorbia-live-hr-dev-00395-lnc",
+    "hostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
+    "artifactDigest": "sha256:16985af5e5b87714ed628143fd7e7ecee1a55164723f098c79c19800dff71d19"
+  },
+  "publicationCandidate": {
+    "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "build": "abda5252-5455-44d3-b21d-67d76126e1e3",
+    "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa",
+    "deployed": false
+  },
+  "taskBindings": {
+    "B12": "60368a6b2408a4889a6715ca60a41c4088ad67822fdb9871723fe8c99e00acca",
+    "D08": "2fd8ea319063b984560970caa08953c0428e939ec42841621f11e5ef96fe27e9",
+    "C07": "8f71a1d7b0dc2c3e6cdafa1054bf8da4c9bc83ce7077ed1eb5f9508e5e75243f",
+    "C01": "ad665a3ec68555b5c94e1fa55f1aa60a74dd4c37438805f7758354e20a7c7ebf",
+    "D05": "994c56407de886c3f60f30a483487ab0a9b91beeec04f9efed3e02467498666e",
+    "E04": "c77e16838417fd9c36406c5eb185d6ba34df15bf6a477e123e6e22bf82891135",
+    "A09": "d44509f591e64b0103a9ec6f505dec7546ff384630fa38b26b48de3bee2dbfd0",
+    "C10": "3fdb26cef2ad7d3f90bea38fc1ee60b194419787d1d737bd583a0fbb78903f32",
+    "D04": "b2ff0a65f36d48a29b265ed55360511199bdca5520aebeac57d5844113961572",
+    "E01": "1139b0e6205d8a394e5c341f63b19d0f3bef9b9a435fac67df94f818b41fe45d",
+    "A08": "ca7cee26013c964090e5d21683ad2664edf47cd696b2dfa51cc4e5a0a5f26c12",
+    "A07": "dac6415166d496c9a53591e87f1917ec0a680d12b44945eaa042b210152bdbc3",
+    "E09": "2a8e479328db9d37cb508dfebc45523f9429e73d443dae4dd0efc851fe85fec5",
+    "A04": "c785bb78936ebcae96988556e6fa152b7cd83fce3fc5477bf37a6a6705f12dca",
+    "D03": "0b24bc261c54d41270e885fb074af782d09962d4d8e5e699d535f6d81ecdc7cd",
+    "A02": "9aabb91a4e0f524084d6ee367c281d7478f62245554afce5506f5f980029c2da",
+    "E11": "a1e77e311fc370fed6ef67899d9b035f1cee6eaee2e5f6558577f338e9280658",
+    "D02": "ee1e2966fcdf9891bf5820c0925c1ba4a8222a14874a6dc52d90f2cdd5c04d24",
+    "B10": "a61951f38c2b01b2ef8d7c4f5c026be670c06190c9494b6579e542406b28fb38",
+    "C02": "e80c621b5509993a3336f8a0d61dd25ccc9c76e1d95ea0d19d4acbf1a9707e95",
+    "C04": "0d9bfdb28bf27136cf1cefbd80dad518fa2dc91344b754cc6d8b37fc0bd00c6b",
+    "E06": "6b269ade185cc647bc346ef7c1559dbf367f071269fd227aeb4db155978d269a",
+    "E02": "f800b7331536e043da67f87c6940e5e1945958cd0c5b30a29299b5371317069a",
+    "A01": "43dc593dbc56616a405f9e5dd9a8752308659712fa6cea835ebe0b0a59ab03dc",
+    "C05": "6d9fbf178b99dd8f62b679a5bab4b8aead58065f30323d59f91c033f06a8874c",
+    "D06": "20cc616a2c1964a19cb05ed7fa7ab336fa4ea7c7f5cec179302846ed7a35759b",
+    "A05": "a3dc7bc794a08310c1b89da0bf3f4319df0fc3f8e1fc029466885b7107b0a0e2",
+    "B09": "e51fd96a9105d3bdfefe0e3fb6df327b29b2befeae59275e3605778b8ce7fde1",
+    "A03": "3e7b52aa105693a5825141bcb80f2e4a2b4d9d58b73f18f015c55b77888ce69e",
+    "C06": "85b017ce255c0b4399127d1ca997b88f2fb94af090305ebf71ef200b62aa2e89",
+    "E07": "5c24e81e679df16a1820c4863af8dd4d824b15a82731b476c388c9b9ce7e0910"
+  },
+  "servedOnlyTaskIds": [
+    "A01",
+    "A05",
+    "A07",
+    "A08",
+    "A09",
+    "B12",
+    "B09",
+    "B10",
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C10",
+    "E02",
+    "E06",
+    "E07",
+    "E09",
+    "E11"
+  ],
+  "retainedPriorTaskIds": [
+    "A02",
+    "A03",
+    "A04",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D08",
+    "E01",
+    "E04"
+  ],
+  "hostingAssets": {
+    "index-backend-dev.html": {
+      "servedSha256": "abca0b5d21fbdc1949047b71f43c0ac0298f19b652c63305a1cd3d946e17b93e",
+      "sourceSha256": "abca0b5d21fbdc1949047b71f43c0ac0298f19b652c63305a1cd3d946e17b93e",
+      "equal": true
+    },
+    "core/automations.js": {
+      "servedSha256": "0c7816dd32884c179744e1261514aed7279f426e1aa5cac2cd03bf9163debc35",
+      "sourceSha256": "0c7816dd32884c179744e1261514aed7279f426e1aa5cac2cd03bf9163debc35",
+      "equal": true
+    },
+    "core/ui.js": {
+      "servedSha256": "862c178d9fc311c92e6a49c5cac0441b2fb7a55ec4a0e52fa55128fda4c05afb",
+      "sourceSha256": "862c178d9fc311c92e6a49c5cac0441b2fb7a55ec4a0e52fa55128fda4c05afb",
+      "equal": true
+    },
+    "modules/cert.js": {
+      "servedSha256": "51b0a06b53cdf38437137a390cd624bb6270721b973eebd1d03e425dfce6f344",
+      "sourceSha256": "51b0a06b53cdf38437137a390cd624bb6270721b973eebd1d03e425dfce6f344",
+      "equal": true
+    },
+    "styles/theme.css": {
+      "servedSha256": "7a7e5bad0bd7790cd15fa826fc2c5ae36dce17b16a816f259b87e9004e0476cd",
+      "sourceSha256": "7a7e5bad0bd7790cd15fa826fc2c5ae36dce17b16a816f259b87e9004e0476cd",
+      "equal": true
+    },
+    "styles/layout.css": {
+      "servedSha256": "77c7befcefb48d4ba732fff0e3e03276bd55263ceebf63b90a4b809f74cdb6b1",
+      "sourceSha256": "77c7befcefb48d4ba732fff0e3e03276bd55263ceebf63b90a4b809f74cdb6b1",
+      "equal": true
+    },
+    "modules/marketing.js": {
+      "servedSha256": "8fdad031ba535df07ff33c1616f711f93dc0054ec03366e8ccc1d7e6e61461d2",
+      "sourceSha256": "8fdad031ba535df07ff33c1616f711f93dc0054ec03366e8ccc1d7e6e61461d2",
+      "equal": true
+    },
+    "adapters/tya-ab-cumulative-composition-v1.js": {
+      "servedSha256": "0583466513d4452f69dbaac1b8546c41ffcb0f526c4ed0cc783184835388271f",
+      "sourceSha256": "0583466513d4452f69dbaac1b8546c41ffcb0f526c4ed0cc783184835388271f",
+      "equal": true
+    },
+    "modules/cliente-extra.js": {
+      "servedSha256": "ff86e2aaada5be1649420ea9fb057b90f54cfdf3831c55ae4662a3e878cb4e21",
+      "sourceSha256": "ff86e2aaada5be1649420ea9fb057b90f54cfdf3831c55ae4662a3e878cb4e21",
+      "equal": true
+    },
+    "modules/historico.js": {
+      "servedSha256": "cab99b87798f385d6cf71cc63bef144b5fc7cb6c55bf31ba101817ade07e2819",
+      "sourceSha256": "cab99b87798f385d6cf71cc63bef144b5fc7cb6c55bf31ba101817ade07e2819",
+      "equal": true
+    },
+    "modules/cliente-insights.js": {
+      "servedSha256": "85f46c12b60042c72f24f220c225433b40caf732a638520ddecb606d0c135e51",
+      "sourceSha256": "85f46c12b60042c72f24f220c225433b40caf732a638520ddecb606d0c135e51",
+      "equal": true
+    },
+    "modules/cliente.js": {
+      "servedSha256": "d9c07a53a10612aa63e4441de0ce9b215b9127841e7c7f60fb9f5207370d9960",
+      "sourceSha256": "d9c07a53a10612aa63e4441de0ce9b215b9127841e7c7f60fb9f5207370d9960",
+      "equal": true
+    }
+  },
+  "D02": {
+    "originalAcceptance": "El PDF auténtico conserva instrucciones relevantes; DOCX ya no retorna vacío; formato inválido se rechaza antes de llamar al proveedor.",
+    "historicalReceipts": [
+      {
+        "path": "CXORBIA_I3_D01_AUTHORIZED_DOCUMENT_PROOF_2026-10-17.json",
+        "gitBlob": "b38b0747bf624ceaeb54c4c0e6168b76bcd79281",
+        "sha256": "87a8c107b90a3e737e31cc1dcfb64efc86bc2800f8166c4ab0b46b33e1a9acec"
+      },
+      {
+        "path": "CXORBIA_I3_D02_LIVE_PARSER_RUN1753_2026-10-17.json",
+        "gitBlob": "673d1cf3e606ecc1750c5b66256c329408e13689",
+        "sha256": "d3910ffd65cf409d76d725bbb0fc0e1912502350fe200d862fdea95ebeff852f"
+      },
+      {
+        "path": "CXORBIA_I3_D03_PROVIDER_502_DIAGNOSTIC_2026-10-17.json",
+        "gitBlob": "b827011c892378189960b2fd17039d4776286d3e",
+        "sha256": "0554a79bd96559ff3f48d80932d561ec2e69756516d25a8097d053f07f8a8c4f"
+      },
+      {
+        "path": "CXORBIA_I3_D03_LIVE_FRESH_15Q_RUN1778_2026-10-17.json",
+        "gitBlob": "450209cdc91f5264a1d9df304d886bf6fc615d72",
+        "sha256": "6e4c551ebc674c09b49c1e404fa9c4a05b6812f0a675dda5dfac9a7ea6596f40"
+      }
+    ],
+    "historicalJobReadback": [
+      {
+        "runId": 39064166079,
+        "runNumber": 1768,
+        "head": "398071e1720734d3286cd4f71363ae4a2f939112",
+        "producerBlob": "984ea4ecb398c251a87370a6b28da08b9b2d6bbe",
+        "jobConclusion": "failure"
+      },
+      {
+        "runId": 39092197485,
+        "runNumber": 1778,
+        "head": "6fc9ca0ca01b0bbedaa221ba7b24d10cbbf0eab7",
+        "producerBlob": "0ca1b16a2be8b34cb3a85735418e4d86160a105a",
+        "jobConclusion": "success"
+      }
+    ],
+    "authenticatedDocumentHash": "3654d624896f3517c39136b29f6c37542d8a128f9d8d9d8a616693f039753454",
+    "preserved": [
+      "RUN1753 returned nonempty PDF and DOCX with independent parser quality. Its smoke PDF differs from the approved document.",
+      "RUN1768 observed HTTP 200, the approved hash and seven PDF pages before its later Vertex 502.",
+      "RUN1778 explicitly completed fresh generation with 15 questions, 15 page references, durable readback, cleanup and replay."
+    ],
+    "observed": {
+      "action": "Admin generation form: unsupported attachment without pasted text",
+      "result": "No se pudo generar el banco: Formato no soportado. Usa PDF con capa de texto, DOCX o texto.",
+      "observedProviderCalls": [],
+      "newBusinessWrites": 0,
+      "pastedFallback": {
+        "message": "No se pudo generar el banco: TEST_PROVIDER_BOUNDARY",
+        "providerBoundary": [
+          "load"
+        ],
+        "externalCalls": 0
+      }
+    },
+    "scope": "HTTP 200 Hosting DEV bytes; isolated Node VM exercising original registered handlers with synthetic UI event targets, network unavailable. No native role or visual acceptance.",
+    "defect": "When a user supplies a valid manual text alongside an unsupported file, the served handler falls through to provider preparation. The recorded call reached the isolated boundary; zero external requests.",
+    "classification": "FUNCTIONAL_DEFECT",
+    "patch": {
+      "path": "docs/checkpoints/CXORBIA_I3_D02_UNSUPPORTED_ATTACHMENT_20261128.patch",
+      "gitBlob": "9624330809865a541e13af7d96f3e859e12a21cf",
+      "sha256": "aea3e7cf8c9f70787828a6fd0b0d7f992fc6030e165fa031a880f60822e8371b"
+    },
+    "correctedIsolatedCases": {
+      "unsupportedOnly": {
+        "disposition": "rejected-before-provider",
+        "externalInvocations": 0
+      },
+      "unsupportedAndText": {
+        "disposition": "rejected-before-provider",
+        "externalInvocations": 0
+      },
+      "unsupportedAndShort": {
+        "disposition": "rejected-before-provider",
+        "externalInvocations": 0
+      },
+      "manualText": {
+        "disposition": "manual-text-provenance-verified",
+        "externalInvocations": 0
+      },
+      "insufficientAllowedFileWithManual": {
+        "disposition": "manual-text-provenance-verified",
+        "externalInvocations": 0
+      }
+    },
+    "composition": {
+      "base": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "reservationDryTree": "fd1f47b2355f17e800b8c440b19ece7c7bcfb9ec",
+      "combinedDryTree": "23119d177344ac0ab9cf9560a6e46f8933e5ae4c",
+      "owner": "app/modules/cert.js",
+      "originalBlob": "337420953e88ea107b41db198df063e25c368274",
+      "correctedBlob": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56",
+      "changedPaths": [
+        "app/adapters/tya-canonical-reservations-guard-v2.js",
+        "app/modules/cert.js",
+        "app/modules/reservas.js",
+        "backend/runtime/cxorbia-operational-command-provider-v1.mjs"
+      ],
+      "rulesBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+      "newProductBuild": false,
+      "newProductDeployment": false
+    },
+    "next": "Carry the narrow fix in the next eligible cumulative successor after the fixed-image window. Confirm native frontend input handling on that successor."
+  },
+  "E09": {
+    "originalAcceptance": "Todas las funciones ofrecidas como operativas tienen dueño y recibo; capacidades futuras preservadas y explícitas, no ficticiamente activas.",
+    "observed": {
+      "marketing": {
+        "initialRows": 0,
+        "ownRowAfterAdd": 1,
+        "ownRowInNewSession": 0,
+        "canonicalAdapterLoaded": true
+      },
+      "serviceRequest": {
+        "route": "cli_market",
+        "lastMessage": "Solicitud enviada a tu consultora: Servicio QA",
+        "networkCalls": [],
+        "storageWrites": []
+      },
+      "classification": "PERSISTENCE_FAILURE",
+      "providerAck": false
+    },
+    "scope": "HTTP 200 Hosting DEV bytes; isolated Node VM exercising original registered handlers with synthetic UI event targets, network unavailable. No native role or visual acceptance.",
+    "codeEvidence": {
+      "calendar": "app/modules/marketing.js plus the canonical wrapping in app/adapters/tya-ab-cumulative-composition-v1.js",
+      "request": "app/modules/cliente-extra.js, cli_market [data-req] click handler only closes and displays success"
+    },
+    "next": "Bind the offered operations to a durable authorized owner, verify a second session and only show delivery after provider acknowledgement. Do not send real communications during certification."
+  },
+  "E04": {
+    "preserved": {
+      "path": "docs/checkpoints/CXORBIA_I3_RUN2543_C3_CERTIFY_ATTEMPT_20261116.json",
+      "gitBlob": "95f4e793563a0507567830c46226bd8bc9ed8075",
+      "sha256": "976c3242c01fbbfe6d08ddd4834f4ec354029fdf15f638a4f05d41534b66d86e"
+    },
+    "originalReceiptSource": "ef708259616da70b5adea2fa85d9abc34a5222c2",
+    "ownersAndDependencies": {
+      "app/modules/cliente-insights.js": {
+        "historicalBlob": "f0f5f278117738eae1bf19453c144c95c536a341",
+        "servedBlob": "f0f5f278117738eae1bf19453c144c95c536a341"
+      },
+      "app/modules/cliente.js": {
+        "historicalBlob": "c3802b25e05851d1abff99adab793d323b52b0f0",
+        "servedBlob": "c3802b25e05851d1abff99adab793d323b52b0f0"
+      },
+      "app/core/backend-bulletins.js": {
+        "historicalBlob": "d3da9eb27deda9779057705dc31cee6f9a193cc7",
+        "servedBlob": "de066f9d684b203b62175ca5a675b9ffea4202f1"
+      },
+      "app/adapters/cxorbia-command-adapter-v1.js": {
+        "historicalBlob": "d9c222e81c7e1cbae7dbcc817e67dc4a4c6b084e",
+        "servedBlob": "1d2f4bc6fc9e1c8b7650d0f064a628440f810cca"
+      },
+      "backend/runtime/cxorbia-operational-command-provider-v1.mjs": {
+        "historicalBlob": "913a6d98df276f582aa69152a3bfaa1e5b02c77b",
+        "servedBlob": "d9d82a6ce33187dc5ecf3a1320940cf57b293646"
+      },
+      "backend/runtime/hr-live-service/server.mjs": {
+        "historicalBlob": "b871735de6fbb547deb0e2595f81a69e2a7e5aa3",
+        "servedBlob": "cdf2729ceb4314b6d91182dba9e56d70143a0691"
+      },
+      "firestore.rules": {
+        "historicalBlob": "9001a1a39f97f8a83a8be9fcb96f5f2237da4109",
+        "servedBlob": "9001a1a39f97f8a83a8be9fcb96f5f2237da4109"
+      }
+    },
+    "newExecutions": 0,
+    "scope": "Actual historical receipt preserved. The public frontend owner parity does not by itself establish whole provider and session dependency parity."
+  },
+  "remainingServed": {
+    "nativeRoles": "No authorized DEV page already open in the connected browser at cut. Reopening protected views on the predecessor cannot be charged to the five-probe grant.",
+    "newTerminalTasks": 0,
+    "originalGatesRetained": true
+  },
+  "makeRegistration": {
+    "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+    "gitBlob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
+    "sha256": "3bf9aeba3059d5cf037eca8a030f85163487e68a78f122730eb9e1f44aa2168f"
+  },
+  "newProductPublications": 0,
+  "makeExecutionCredits": 0,
+  "production": false
+}
