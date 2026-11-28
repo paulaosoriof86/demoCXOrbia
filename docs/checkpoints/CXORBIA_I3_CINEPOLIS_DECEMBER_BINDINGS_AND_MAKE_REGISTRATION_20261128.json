@@ -1,0 +1,104 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "parent": "67e6f48777e22701d300c9df75d579a90424a32b",
+  "primaryBlocker": "AUTH_FAILURE",
+  "registration": {
+    "authorized": true,
+    "status": "DRAFT_IN_OFFICIAL_MAKE_FORM",
+    "url": "https://f.make.com/oauth",
+    "oauthProvider": "www.make.com",
+    "org": 4090072,
+    "formFieldsVerifiedComplete": 9,
+    "formFieldsRequired": 11,
+    "missing": [
+      "confirmed shared corporate contact",
+      "public privacy notice applicable to the recovery client"
+    ],
+    "officialIcon": "https://tyaconsultores.com/wp-content/uploads/2023/05/cropped-favicon-270x270.png",
+    "iconReadback": "image/png 270x270",
+    "publicNativePkce": "S256",
+    "redirectUriRequested": "http://127.0.0.1:8200/callback",
+    "scopes": [
+      "scenarios:read",
+      "scenarios:write",
+      "organizations:read"
+    ],
+    "providerSubmissionAck": null,
+    "issuedCredential": false
+  },
+  "projectReadback": {
+    "project": "cxorbia-backend-dev",
+    "tenant": "tya",
+    "operationalProject": "cinepolis",
+    "observedAtUtcMinute": "2026-11-28T22:12Z",
+    "source": "signed-in Firebase console, project operationalSource and both integrationSettings documents",
+    "providerType": "excel_online",
+    "periodDiscovery": "provider_auto",
+    "bindings": [
+      {
+        "country": "GT",
+        "document": "cinepolis-original-readback-gt",
+        "enabled": true,
+        "readPolicy": "external_live",
+        "writePolicy": "external_read_only",
+        "hrWritesEnabled": false,
+        "firstRegisteredPeriod": "2025-05",
+        "lastRegisteredPeriod": "2026-11",
+        "registeredPeriodIds": 19,
+        "windowCounts": {
+          "2026-10": 1,
+          "2026-11": 1,
+          "2026-12": 0
+        }
+      },
+      {
+        "country": "HN",
+        "document": "cinepolis-original-readback-hn",
+        "enabled": true,
+        "readPolicy": "external_live",
+        "writePolicy": "external_read_only",
+        "hrWritesEnabled": false,
+        "firstRegisteredPeriod": "2025-05",
+        "lastRegisteredPeriod": "2026-11",
+        "registeredPeriodIds": 19,
+        "windowCounts": {
+          "2026-10": 1,
+          "2026-11": 1,
+          "2026-12": 0
+        }
+      }
+    ],
+    "activeWindowRegisteredPeriodEntries": 4,
+    "actualExcelDecemberPresent": "UNVERIFIED",
+    "stopCondition": "Repeat live registry and inventory preflight immediately before the one authorized mutation. Any change in scope requires recalculation."
+  },
+  "microsoftDirect": {
+    "todayScope": "Original HN workbook, exact drive and item identifiers retrieved privately from its CXOrbia DEV Firestore binding.",
+    "request": "get_drive_item",
+    "timestamp": "2026-11-28T22:12:46Z",
+    "requestId": "a80ed172-fcce-49f5-8789-77f1a090b0f8",
+    "httpStatus": 403,
+    "code": "accessDenied",
+    "retryable": false,
+    "contentRead": false,
+    "makeCredits": 0,
+    "gtPriorOnly": "CXORBIA_I3_HR_SYNC_AND_DIRECT_MS_GT_20261126.json"
+  },
+  "retained": "Six MATCH, B4/B5/B6/B7, 25 D08 and the eleven archived tasks retained at their prior scope.",
+  "operationalLimits": "The two live bindings do not authorize writes. A synthetic external ACK on GT L2 does not cover ordinary assignments on the originals. Existence and mapping of a December sheet need provider evidence. The existing five-probe admission cannot fund ordinary operations.",
+  "changes": {
+    "makeCreditsSpent": 0,
+    "paidProbes": 0,
+    "newBuilds": 0,
+    "hosting": 0,
+    "cloudRun": 0,
+    "rules": 0,
+    "readerActivations": 0,
+    "hrWrites": 0,
+    "production": 0
+  },
+  "newPairedMaterialization": null,
+  "credentialDeadline": null,
+  "I4": false
+}

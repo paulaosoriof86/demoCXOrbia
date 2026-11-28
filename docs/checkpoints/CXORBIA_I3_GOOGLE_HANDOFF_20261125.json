@@ -1307,6 +1307,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_PROFILE_AND_DECEMBER_RESERVATION_20261128.json",
       "blob": "164c2d5d05523b61cf89a683cfc5ee928c722308",
       "sha256": "a097d67740492adf17b5a286d4229eb8679e775b4ba13be11114106a99b36822"
+    },
+    "decemberLiveBindingsAndRegistration": {
+      "path": "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json",
+      "gitBlob": "4ebf8a3dd1ae3f549fb80215089a1f708d13118d",
+      "sha256": "04eff1e908c5de5cabe56a0465ac076b62a25adc26ec77670505ba28c0f10470"
     }
   },
   "lastChromeConnection": {
