@@ -1,0 +1,151 @@
+diff --git a/app/modules/reservas.js b/app/modules/reservas.js
+index 37e4305161c93cbdae0fd5cbe20a55216f59206b..cc644e89cddda585ca5cf8d0f729895b3ccd0c8b 100644
+--- a/app/modules/reservas.js
++++ b/app/modules/reservas.js
+@@ -95,6 +95,27 @@
+     return result;
+   },
+ 
++  visitaReservada(pid,r){
++    if(!r)return null;
++    const text=v=>String(v??'').trim(),project=text(CX.data.currentProjectId),period=text(pid);
++    const key=text(r.visitId||r.visitaId),row=text(r.hrRowId),country=text(r.pais||r.country);
++    if((r.projectId&&text(r.projectId)!==project)||(r.periodId&&text(r.periodId)!==period))return null;
++    const matches=(CX.data._visitas||[]).filter(v=>{
++      const scope=text(v.rootProjectId||v.projectId),periodOf=text(CX.data.recordPeriodId?CX.data.recordPeriodId(v):v.periodId);
++      if(scope!==project||periodOf!==period||
++        (country&&text(v.pais||v.country)!==country))return false;
++      if(key||row){
++        const ids=[v.id,v.visitId,v.hrRowId,...(v.durableAliasIds||[])].filter(Boolean).map(text);
++        return (!key||ids.includes(key))&&(!row||text(v.hrRowId)===row);
++      }
++      const branch=(text(v.sucursal)+'|'+text(v.ciudad)).toLowerCase().replace(/\s+/g,'-');
++      return branch===text(r.branchId||r.sucursalId);
++    });
++    if(matches.length!==1)return null;
++    const visit=matches[0],facets=CX.data.visitFacets?CX.data.visitFacets(visit):visit.canonicalFacets;
++    return facets?.available===true&&facets.assigned!==true&&facets.cancelled!==true&&!text(visit.shopperId)?visit:null;
++  },
++
+   async cruzar(pid,periodo){
+     pid=this._key(pid);
+     const current=this.periodoActual();
+@@ -102,13 +123,9 @@
+     const reservas=this.list(pid).filter(r=>String(r.periodo||'')===String(periodo)&&['asignada','aprobada'].includes(r.estado));
+     let cruzadas=0;
+     for(const r of reservas){
+-      const v=(CX.data._visitas||[]).find(v=>{
+-        const rowPeriod=String(CX.data.recordPeriodId?CX.data.recordPeriodId(v):(v.periodId||v.projectId)||'');
+-        const f=CX.data.visitFacets?CX.data.visitFacets(v):(v.canonicalFacets||{});
+-        return rowPeriod===String(pid)&&(v.sucursal+'|'+v.ciudad).toLowerCase().replace(/\s+/g,'-')===r.sucursalId&&f.available===true&&f.assigned!==true;
+-      });
++      const v=this.visitaReservada(pid,r);
+       if(!v||!r.shopperId)continue;
+-      const result=await this.setEstado(pid,r.id,'aprobada',{visitId:v.id||v.visitId,shopperId:r.shopperId,shopper:r.shopper});
++      const result=await this.setEstado(pid,r.id,'aprobada',{visitId:v.visitId||v.id,hrRowId:v.hrRowId,shopperId:r.shopperId,shopper:r.shopper});
+       if(this._committed(result))cruzadas++;
+     }
+     return {cruzadas,providerAck:true};
+@@ -231,8 +248,9 @@
+       try{
+         let extra={};
+         if(['asignada','aprobada'].includes(newEst)&&reservation?.shopperId){
+-          const visit=(data._visitas||[]).find(x=>x.projectId===data.currentProjectId&&x.periodId===data.currentPeriodId&&(x.sucursal+'|'+x.ciudad).toLowerCase().replace(/\s+/g,'-')===reservation.sucursalId&&(!x.shopperId||x.estado==='disponible'));
+-          if(visit)extra={visitId:visit.id||visit.visitId,shopperId:reservation.shopperId,shopper:reservation.shopper};
++          const visit=CX.reservas.visitaReservada(pid,reservation);
++          if(!visit)throw new Error('RESERVATION_EXACT_VISIT_REQUIRED');
++          extra={visitId:visit.visitId||visit.id,hrRowId:visit.hrRowId,shopperId:reservation.shopperId,shopper:reservation.shopper};
+         }
+         const saved=await CX.reservas.setEstado(pid,sel.dataset.id,newEst,extra);
+         if(['aprobada','cruzada'].includes(String(newEst))){
+diff --git a/app/adapters/tya-canonical-reservations-guard-v2.js b/app/adapters/tya-canonical-reservations-guard-v2.js
+index ac12767b433dfa0debd3eb08cfc2b67271c3264e..736cb4ecea8a5c6dd06f1233efefd68cdb00bb82 100644
+--- a/app/adapters/tya-canonical-reservations-guard-v2.js
++++ b/app/adapters/tya-canonical-reservations-guard-v2.js
+@@ -12,7 +12,6 @@
+   function canonicalPeriod(){return str(CX.data?.period?.()?.periodKey||CX.data?.period?.()?.key||CX.data?.currentPeriodId).replace(/^cinepolis-/,'');}
+   function canonicalPeriodId(){return str(CX.data?.currentPeriodId);}
+   function canonicalProjectId(){return str(CX.data?.currentProjectId||CX.BACKEND?.defaultProjectId);}
+-  function branchId(v){return str((str(v?.sucursal)+'|'+str(v?.ciudad)).toLowerCase().replace(/\s+/g,'-'));}
+   function records(){
+     const project=canonicalProjectId(),periodId=canonicalPeriodId(),period=canonicalPeriod();
+     return arr(CX.data?.__protectedReservations).filter(r=>
+@@ -58,7 +57,10 @@
+     CX.reservas.list=()=>records();
+     CX.reservas._persist=()=>false;
+     CX.reservas.reservar=async(_pid,rec)=>{
+-      const duplicate=records().find(r=>str(r.sucursalId||r.branchId)===str(rec?.sucursalId||rec?.branchId)&&str(r.periodo||canonicalPeriod())===str(rec?.periodo||canonicalPeriod())&&str(r.shopperId)===str(rec?.shopperId));
++      const duplicate=records().find(r=>(r.visitId||r.visitaId||r.hrRowId
++        ? (str(r.visitId||r.visitaId)===str(rec?.visitId)&&(!r.hrRowId||str(r.hrRowId)===str(rec?.hrRowId)))
++          ||(!!r.hrRowId&&str(r.hrRowId)===str(rec?.hrRowId)&&(!r.visitId&&!r.visitaId))
++        : str(r.sucursalId||r.branchId)===str(rec?.sucursalId||rec?.branchId))&&str(r.periodo||canonicalPeriod())===str(rec?.periodo||canonicalPeriod())&&str(r.shopperId)===str(rec?.shopperId));
+       if(duplicate)return {dup:true,r:duplicate};
+       const result=assertAck(await CX.data.createReservation(Object.assign({},rec,{periodo:rec?.periodo||canonicalPeriod()}),{ackAware:true,reason:'reservation_create'}));
+       await refresh('reservation_create_ack');
+@@ -77,9 +79,9 @@
+     CX.reservas.cruzar=async(_pid,periodo)=>{
+       let cruzadas=0;
+       for(const r of records().filter(r=>str(r.periodo)===str(periodo)&&['asignada','aprobada'].includes(str(r.estado||r.status)))){
+-        const v=arr(CX.data?._visitas).find(v=>str(v.projectId)===canonicalProjectId()&&str(v.periodId)===canonicalPeriodId()&&branchId(v)===str(r.sucursalId||r.branchId)&&(!v.shopperId||str(v.estado)==='disponible'));
++        const v=CX.reservas.visitaReservada(canonicalPeriodId(),r);
+         if(!v||!r.shopperId)continue;
+-        await CX.reservas.setEstado(null,r.id||r.reservationId,'cruzada',{visitId:v.id||v.visitId,shopperId:r.shopperId,shopper:r.shopper});
++        await CX.reservas.setEstado(null,r.id||r.reservationId,'cruzada',{visitId:v.visitId||v.id,hrRowId:v.hrRowId,shopperId:r.shopperId,shopper:r.shopper});
+         cruzadas++;
+       }
+       return {cruzadas,providerAck:true};
+diff --git a/backend/runtime/cxorbia-operational-command-provider-v1.mjs b/backend/runtime/cxorbia-operational-command-provider-v1.mjs
+index fdfc1958d49599300acf327f5996c704f6909d24..764492fad8a489fbd6092fd433e7255c16846dfa 100644
+--- a/backend/runtime/cxorbia-operational-command-provider-v1.mjs
++++ b/backend/runtime/cxorbia-operational-command-provider-v1.mjs
+@@ -876,15 +876,32 @@
+       if(actor.role==='shopper'&&shopperId!==actor.shopperId)throw new Error('OPS_RESERVATION_SHOPPER_SCOPE_DENIED');
+       const resolved=await resolveVisitDocument(tx,r.visits,visitId,hrRowId,{command,snapshot:hrSnapshot}),v=resolved.data;assertPeriod(command,v);
+       if(!isAvailable(v))throw new Error('OPS_RESERVATION_VISIT_NOT_AVAILABLE');
+-      if(branchKey(v)!==branchId)throw new Error('OPS_RESERVATION_BRANCH_NOT_ELIGIBLE');
++      const branch=branchKey(v),cut=str(v.executionCut||v.quincena||v.cut||v.executionWindow);
++      const slot=('slot|'+resolved.logicalVisitId+'|'+cut).toLowerCase().replace(/\s+/g,'-');
++      if((branchId!==branch&&branchId!==slot)||(payload.executionCut&&str(payload.executionCut)!==cut))
++        throw new Error('OPS_RESERVATION_BRANCH_NOT_ELIGIBLE');
+       const projectSnap=await tx.get(r.project),projectData=projectSnap.exists?(projectSnap.data()||{}):{};
+       if(!reservationFutureEligible(v,projectData))throw new Error('OPS_RESERVATION_FUTURE_WINDOW_REQUIRED');
+       const status=str(payload.status||payload.estado||'solicitada').toLowerCase();
+       if(!RESERVATION_STATES.includes(status))throw new Error('OPS_RESERVATION_STATUS_INVALID');
+-      entityId=entityId||('rsv-'+sha(`${command.tenantId}\0${command.projectId}\0${command.periodId}\0${shopperId}\0${branchId}`).slice(0,28));
++      const prefix=[command.tenantId,command.projectId,command.periodId,shopperId].join('\0')+'\0';
++      const legacyId='rsv-'+sha(prefix+branch).slice(0,28);
++      const slotId='rsv-'+sha(prefix+'visit\0'+resolved.durableVisitId).slice(0,28);
++      // Previous clients used one default record per shopper and branch. Respect
++      // an existing reservation on this visit while allowing a different cut.
++      for(const id of new Set([legacyId,slotId])){
++        if(id===entityId)continue;
++        const previous=await tx.get(r.reservations.doc(id));
++        if(!previous.exists)continue;
++        const old=previous.data(),row=str(old.hrRowId),visit=str(old.visitId||old.visitaId);
++        if(id===slotId||row===hrRowId||[resolved.logicalVisitId,resolved.durableVisitId].includes(visit))
++          throw new Error('OPS_RESERVATION_ALREADY_EXISTS');
++        if(!row&&!visit)throw new Error('OPS_RESERVATION_LEGACY_TARGET_UNRESOLVED');
++      }
++      entityId=entityId||slotId;
+       const reservationRef=r.reservations.doc(entityId),reservationSnap=await tx.get(reservationRef);
+       if(reservationSnap.exists)throw new Error('OPS_RESERVATION_ALREADY_EXISTS');
+-      tx.create(reservationRef,{id:entityId,reservationId:entityId,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,periodo:payload.periodo||null,branchId,sucursalId:branchId,sucursal:v.sucursal||payload.sucursal||null,ciudad:v.ciudad||payload.ciudad||null,pais:v.pais||v.country||payload.pais||null,visitId:resolved.logicalVisitId||visitId,visitaId:resolved.logicalVisitId||visitId,hrRowId:str(v.hrRowId)||hrRowId,sourceRevision:str(payload.sourceRevision)||null,shopperId,shopper:payload.shopper||null,status,estado:status,source:'platform',eligibilitySource:'live_hr_exact_visit',version:1,createdAt:now(),updatedAt:now()});providerWrites++;
++      tx.create(reservationRef,{id:entityId,reservationId:entityId,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,periodo:payload.periodo||null,branchId:branch,sucursalId:branchId,executionCut:cut||null,sucursal:v.sucursal||payload.sucursal||null,ciudad:v.ciudad||payload.ciudad||null,pais:v.pais||v.country||payload.pais||null,visitId:resolved.logicalVisitId||visitId,visitaId:resolved.logicalVisitId||visitId,hrRowId:str(v.hrRowId)||hrRowId,sourceRevision:str(payload.sourceRevision)||null,shopperId,shopper:payload.shopper||null,status,estado:status,source:'platform',eligibilitySource:'live_hr_exact_visit',version:1,createdAt:now(),updatedAt:now()});providerWrites++;
+       auditEntityType='reservation';
+     }
+     else if(command.commandType==='reservation.status.update'){
+@@ -895,7 +912,13 @@
+       const shopperId=str(payload.shopperId||reservation.shopperId),visitId=str(payload.visitId||payload.visitaId);
+       if(!shopperId)throw new Error('OPS_RESERVATION_SHOPPER_REQUIRED');
+       if(visitId){
+-        const resolved=await resolveVisitDocument(tx,r.visits,visitId,payload.hrRowId||reservation.hrRowId,{command,snapshot:hrSnapshot}),vRef=resolved.ref,v=resolved.data;assertPeriod(command,v);
++        if(!['asignada','aprobada','cruzada'].includes(status))throw new Error('OPS_RESERVATION_ASSIGNMENT_STATUS_REQUIRED');
++        const boundRow=str(reservation.hrRowId),boundVisit=str(reservation.visitId||reservation.visitaId);
++        if(boundRow&&payload.hrRowId&&boundRow!==str(payload.hrRowId))throw new Error('OPS_RESERVATION_VISIT_MISMATCH');
++        const resolved=await resolveVisitDocument(tx,r.visits,visitId,boundRow||payload.hrRowId,{command,snapshot:hrSnapshot}),vRef=resolved.ref,v=resolved.data;assertPeriod(command,v);
++        if((boundVisit&&![resolved.logicalVisitId,resolved.durableVisitId,v.id,v.visitId,...arr(v.durableAliasIds)].map(str).includes(boundVisit))||
++          (boundRow&&boundRow!==str(v.hrRowId))||(!boundVisit&&!boundRow&&branchKey(v)!==str(reservation.branchId||reservation.sucursalId)))
++          throw new Error('OPS_RESERVATION_VISIT_MISMATCH');
+         const assigned=str(v.shopperId);if(assigned&&assigned!==shopperId)throw new Error('OPS_VISIT_ALREADY_ASSIGNED_OTHER_SHOPPER');
+         if(!assigned&&!isAvailable(v))throw new Error('OPS_VISIT_NOT_AVAILABLE');
+         tx.set(vRef,{shopperId,estado:'asignada',status:'asignada',assignmentSource:'platform',assignmentSyncStatus:'pending_hr',lastSyncedAt:null,updatedAt:now(),version:Number(v.version||0)+1},{merge:true});providerWrites++;

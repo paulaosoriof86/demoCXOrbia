@@ -1302,6 +1302,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_NATIVE_READER_STOP_CONTROL_20261128.json",
       "gitBlob": "435b24b776d409e44951a76dc5dc65a4fc0116c8",
       "sha256": "12018683d059c9e86674c43f0dc29ea7df2a9cfe032f05f71d5b83355c25f941"
+    },
+    "makeOAuthProfileAndDecemberReservation": {
+      "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_PROFILE_AND_DECEMBER_RESERVATION_20261128.json",
+      "blob": "164c2d5d05523b61cf89a683cfc5ee928c722308",
+      "sha256": "a097d67740492adf17b5a286d4229eb8679e775b4ba13be11114106a99b36822"
     }
   },
   "lastChromeConnection": {

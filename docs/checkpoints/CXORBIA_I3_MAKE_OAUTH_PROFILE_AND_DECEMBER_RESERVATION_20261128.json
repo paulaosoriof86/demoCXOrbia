@@ -1,0 +1,185 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "parent": "fa1b03873b5ebc7b8efefe427131542b70661113",
+  "candidate": {
+    "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "tree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "imageBuild": "abda5252-5455-44d3-b21d-67d76126e1e3",
+    "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa",
+    "rulesBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+    "rulesSha256": "751b1074d76704a972926dcf6df8593c30ac19c5baf7a2d87d71f8b6bb52b22d",
+    "predecessorRuleset": "25cb3df2-fa16-4804-9124-38d0a8fac057"
+  },
+  "served": {
+    "source": "72874c08560addf5d0bc4a23573d65ce86481c95",
+    "runtime": "cxorbia-live-hr-dev-00395-lnc",
+    "hosting": "e9a216661b686246",
+    "evidence": "last sealed paired receipt"
+  },
+  "originalExecutionView": {
+    "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
+    "blob": "664aa539f006078f597b7d7413c9bb7779f64eb7",
+    "sha256": "acfb9c5fa44edf577d078fdaacaceec362a2c31cdeda42c73b06652eb14e4a6d"
+  },
+  "priorCarry": {
+    "path": "docs/checkpoints/CXORBIA_I3_MONITORED_PREFLIGHT_AND_SCOPED_CARRY_20261128.json",
+    "gitBlob": "90e91ba06dd479432242035fa659c1cae01ea7f9",
+    "sha256": "2b6bf360d323d665fc5b2fba8dd9fc366fab823dfd07015d3b3ce5cacfe36fae"
+  },
+  "makeReadback": {
+    "dateUtc": "2026-11-28T21:55:42.652Z",
+    "orgId": 4090072,
+    "zone": "eu2.make.com",
+    "remainingCenticredits": 182100,
+    "autoPurchasing": false,
+    "reader": {
+      "id": 10200465,
+      "state": "inactive",
+      "incomplete": 0,
+      "waitingOnIncomplete": false,
+      "listedRunsToday": 0
+    },
+    "writer": {
+      "id": 10199316,
+      "state": "active",
+      "incomplete": 0,
+      "waitingOnIncomplete": false,
+      "listedRunsToday": 0
+    },
+    "providerNativeStopProved": false
+  },
+  "issuer": {
+    "observed": "Authenticated EU2 /user/api, OAuth connections tab",
+    "visibleGrants": [
+      "ChatGPT",
+      "Claude",
+      "Claude"
+    ],
+    "eligibleClientVerified": false,
+    "qualification": "The account lists granted connections, not all client registrations at the provider. No approved native client reference was found in CXOrbia controls.",
+    "registrationAuthorizedByDireccion": true,
+    "provider": "https://f.make.com/oauth",
+    "nativeScopes": [
+      "organizations:read",
+      "scenarios:read",
+      "scenarios:write"
+    ],
+    "statusAtCut": "REGISTRATION_IN_PREPARATION",
+    "providerAck": null,
+    "credentialIssued": false,
+    "grantOpened": false,
+    "runId": null
+  },
+  "sourceFocal": {
+    "originalTask": "B07. Reserva hacia visita exacta; contrato B05 para asignación",
+    "matrix": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
+    "domain": "visits-review-postulations-reservations",
+    "type": "FUNCTIONAL_DEFECT",
+    "realData": false,
+    "before": [
+      {
+        "path": "app/modules/reservas.js",
+        "blob": "37e4305161c93cbdae0fd5cbe20a55216f59206b",
+        "sealedPredecessorBlob": "37e4305161c93cbdae0fd5cbe20a55216f59206b",
+        "correctedBlob": "cc644e89cddda585ca5cf8d0f729895b3ccd0c8b"
+      },
+      {
+        "path": "app/adapters/tya-canonical-reservations-guard-v2.js",
+        "blob": "ac12767b433dfa0debd3eb08cfc2b67271c3264e",
+        "sealedPredecessorBlob": "ac12767b433dfa0debd3eb08cfc2b67271c3264e",
+        "correctedBlob": "736cb4ecea8a5c6dd06f1233efefd68cdb00bb82"
+      },
+      {
+        "path": "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
+        "blob": "fdfc1958d49599300acf327f5996c704f6909d24",
+        "sealedPredecessorBlob": "d9d82a6ce33187dc5ecf3a1320940cf57b293646",
+        "correctedBlob": "764492fad8a489fbd6092fd433e7255c16846dfa"
+      }
+    ],
+    "failingCases": [
+      "Synthetic GT December Q2, form-selected visit",
+      "Synthetic HN December Q2, form-selected visit"
+    ],
+    "originalProviderError": "OPS_RESERVATION_BRANCH_NOT_ELIGIBLE",
+    "originalProviderWrites": 0,
+    "cause": "The chooser produces a key for exact visit and cut. The operational provider compares only its normalized branch and city. The two frontend crossing paths originally selected on branch and city. The prior provider certification supplied the branch key directly.",
+    "priorB7": {
+      "path": "docs/checkpoints/CXORBIA_I3_RUN2400_B7_RESERVATION_TO_VISIT_DEV_QA_20261110.json",
+      "blob": "2869cca685251222e2e6b6c3d4ac7a3cf824d599",
+      "sha256": "1259b045dcd85ececf7b7c87df3103c568b9c32e98f55af1b7683f65ee48cfd5"
+    },
+    "disposition": "Tested control-side patch for subsequent approved composition; the one-use publication remains pinned to the original image and source.",
+    "patch": {
+      "path": "docs/checkpoints/CXORBIA_I3_DECEMBER_RESERVATION_SLOT_20261128.patch",
+      "blob": "913b17f07859078c76a9b934a232be7e2bd71e17",
+      "sha256": "05c8eb7c4ac4ca30128524f6606f1938817c7b16f2ded0484e8a10c90118f184"
+    },
+    "suite": {
+      "path": "tools/qa/cxorbia-i3-december-reservation-slot.mjs",
+      "blob": "76db9db743836ec69d94dddc47b1502b919b85cb",
+      "sha256": "a1543a751c55da43c54d112fc36cfd5816c4b6903968b618c3cc33966044b426"
+    },
+    "applyCheck": true,
+    "emulatorVersion": "1.19.8",
+    "emulatorJarSHA256": "9d43599ed6151199e8d604dc87fac51218e49e5f3a48519b1ae560bbe5e3382d",
+    "corrected": {
+      "mode": "corrected",
+      "results": [
+        "GT_Q1_create",
+        "GT_Q2_create",
+        "HN_Q1_create",
+        "HN_Q2_create",
+        "new_view_duplicate_keeps_four",
+        "ambiguous_branch_and_conflicting_row_do_not_select_visit",
+        "GT_Q1_matched_assignment",
+        "HN_Q1_matched_assignment",
+        "GT_Q2_matched_assignment",
+        "HN_Q2_matched_assignment",
+        "second_cross_no_extra_assignment",
+        "provider_replay_zero_writes"
+      ],
+      "cleanup": true,
+      "makeCalls": 0,
+      "externalHrAck": false
+    },
+    "postulationOnUnchangedCandidate": {
+      "mode": "postulation",
+      "results": [
+        "standby_ACK_and_independent_read",
+        "withdrawal_ACK_and_absence",
+        "fresh_session_withdrawal_replay_no_resurrection",
+        "standby_and_withdrawal_leave_visit_available"
+      ],
+      "cleanup": true,
+      "makeCalls": 0,
+      "externalHrAck": false
+    },
+    "limits": "Loopback Firestore Emulator; direct synthetic actor claims and membership plus real frontend owners/commands. No actual December workbook discovery, native Firebase login, served browser acceptance, external writer ACK or terminal gate credit."
+  },
+  "ordinaryOperations": {
+    "sourceOwner": "backend/runtime/hr-live-service/server.mjs",
+    "admissionOwner": "backend/runtime/hr-live-service/hr-read-admission.mjs",
+    "strictFreshRead": [
+      "application.create",
+      "application.status.update",
+      "reservation.create",
+      "reservation.status.update"
+    ],
+    "fundedByFiveProbeGrant": false,
+    "actualDecemberScope": null
+  },
+  "changes": {
+    "newWebOrRuntimeRelease": 0,
+    "paidProbes": 0,
+    "makeExecutionCredits": 0,
+    "externalHrReads": 0,
+    "externalHrWrites": 0,
+    "googleIAM": 0,
+    "secretVersions": 0,
+    "production": 0
+  },
+  "gate20": "HOLD",
+  "gate21": "HOLD",
+  "I4": false
+}
