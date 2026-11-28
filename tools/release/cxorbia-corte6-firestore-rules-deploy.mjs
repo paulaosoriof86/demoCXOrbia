@@ -155,8 +155,79 @@ console.log(JSON.stringify({projectId:expectedProject,decision:report.decision,e
 
 }
 
+const monitored = Object.freeze({
+  mode: 'DIRECCION_SINGLE_MONITORED_DEV_WINDOW',
+  grant: 'dfef949c937fa2013daf0fcb324a6fb3da51d23b',
+  window: 'c22372cc658067912b11f58cf16a209fa2314f48',
+  launchTag: 'cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1',
+  image: 'abda5252-5455-44d3-b21d-67d76126e1e3',
+  digest: 'sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa',
+  operator: 'projects/cxorbia-backend-dev/serviceAccounts/cxorbia-c6-runner-dev@cxorbia-backend-dev.iam.gserviceaccount.com'
+});
+const uuid = value => typeof value === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
+const checksum = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const sortedJson = value => Array.isArray(value) ? value.map(sortedJson) :
+  value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,sortedJson(value[k])])) : value;
+const credits = value => Number.isSafeInteger(value) && value >= 0;
+
+// The pre-armed recovery build is known before the publication build receives an ID.
+// Read its immutable attestation and its *live* Google identity. The current control
+// must pin those bytes following custody review. No self-asserted readiness in Make.
+export function verifyRecoveryArm(control, observed, publicationId, cloud, now) {
+  const fail = 'AUTH_FAILURE:INDEPENDENT_READER_RECOVERY_UNVERIFIED';
+  const pin = control.recoveryArm;
+  demand(uuid(publicationId) && uuid(pin?.buildId) && pin.buildId !== publicationId &&
+    checksum(pin.sha256) && checksum(pin.buildSpecSha256) &&
+    /^[1-9][0-9]*$/.test(pin.generation || '') && control.authorityBlob === monitored.grant, fail);
+  const uri = 'gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/' + pin.buildId +
+    '/make-reader-recovery-armed.json#' + pin.generation;
+  const raw = cloud('storage','cat',uri);
+  demand(sha(raw) === pin.sha256 || sha(raw+'\n') === pin.sha256, fail);
+  const arm = JSON.parse(raw);
+  const native = JSON.parse(cloud('builds','describe',pin.buildId,'--region=global','--format=json'));
+  // Hash the full granted execution definition, excluding only provider outputs.
+  const definition = Object.fromEntries(Object.keys(native).sort().filter(key =>
+    !['id','name','projectId','status','statusDetail','createTime','startTime','finishTime','results',
+      'timing','logUrl','warnings','failureInfo','sourceProvenance'].includes(key)).map(key=>[key,native[key]]));
+  if (Array.isArray(definition.steps)) definition.steps = definition.steps.map(step =>
+    Object.fromEntries(Object.entries(step).filter(([key])=>!['timing','pullTiming','status','exitCode'].includes(key))));
+  const timeoutSeconds = Number(String(native.timeout).match(/^(\d+)s$/)?.[1]);
+  const evidence = arm.evidence;
+  const observedStop = evidence?.stop;
+  const queues = evidence?.independentReadback;
+  demand(native.id === pin.buildId && native.projectId === E10.project && native.status === 'WORKING' &&
+    native.serviceAccount === monitored.operator && timeoutSeconds > 0 && timeoutSeconds <= 3600 &&
+    (native.options?.machineType ?? 'E2_MEDIUM') === 'E2_MEDIUM' && sha(JSON.stringify(sortedJson(definition))) === pin.buildSpecSha256 &&
+    arm.recoveryBuildId === native.id && arm.buildSpecSha256 === pin.buildSpecSha256 &&
+    arm.authorityBlob === monitored.grant && arm.windowAuthorityBlob === monitored.window &&
+    arm.launchTag === monitored.launchTag && arm.source === E10.source && arm.digest === monitored.digest &&
+    arm.zone === 'eu2.make.com' && arm.readerId === 10200465 && arm.writerId === 10199316 &&
+    arm.organizationId === 4090072 && arm.stopAcknowledged === true && arm.readerActive === false &&
+    arm.running === 0 && arm.pending === 0 && arm.incomplete === 0 &&
+    observedStop?.method === 'POST' && observedStop.path === '/api/v2/scenarios/10200465/stop' &&
+    observedStop.status === 200 && observedStop.scenarioId === 10200465 && observedStop.isActive === false &&
+    queues?.method === 'GET' && queues.readerId === 10200465 && queues.isActive === false &&
+    queues.pending === 0 && queues.running === 0 && queues.incomplete === 0 &&
+    Number.isSafeInteger(observedStop.observedAtMs) && Number.isSafeInteger(queues.observedAtMs) &&
+    observedStop.observedAtMs >= arm.issuedAtMs && queues.observedAtMs >= observedStop.observedAtMs &&
+    queues.observedAtMs <= now && ['custodyReadback','issuerRevocationBinding','compensationBinding'].every(k=>checksum(evidence[k])) &&
+    Number.isSafeInteger(arm.issuedAtMs) && Number.isSafeInteger(arm.expiresAtMs) &&
+    arm.issuedAtMs <= now && arm.expiresAtMs - arm.issuedAtMs <= 3600000 &&
+    Number.isSafeInteger(arm.compensationDurationMs) && arm.compensationDurationMs > 0 &&
+    observed.expiresAtMs + arm.compensationDurationMs <= arm.expiresAtMs &&
+    arm.expiresAtMs <= Date.parse(native.startTime) + timeoutSeconds * 1000, fail);
+}
+
 // A provider allocation or a bounded shared window must cover both the grant and recovery.
-function verifiedAllocation(o, now) {
+export function verifiedAllocation(o, now, context = {}) {
+  const exceptional = context.mode === monitored.mode;
+  if (o.mode !== context.mode || (o.mode !== undefined && !exceptional)) return false;
+  if (exceptional && (context.authorityBlob !== monitored.grant || o.windowAuthorityBlob !== monitored.window ||
+      o.source !== E10.source || o.sourceTree !== E10.tree || o.digest !== monitored.digest ||
+      o.imageBuildId !== monitored.image || o.launchTag !== monitored.launchTag ||
+      o.providerEnforced !== false || o.sharedConsumersCanDebit !== true ||
+      o.protectedCredits !== 190 || o.recoveryReserve !== 100 || o.preventiveMargin !== 202 ||
+      !Number.isSafeInteger(o.expiresAtMs) || o.expiresAtMs <= now)) return false;
   if (o.providerEnforced === true && o.sharedConsumersCanDebit === false) return true;
   const w = o.controlledWindow;
   if (!w || w.automaticPurchasing !== false || w.organizationActive !== true ||
@@ -166,11 +237,19 @@ function verifiedAllocation(o, now) {
       !Number.isSafeInteger(w.availableCredits) || !Number.isSafeInteger(o.protectedCredits) ||
       !/^[0-9a-f]{64}$/.test(w.inventoryReadbackSha256 || '')) return false;
   const expected = new Set([10199316,10196136,10221181,10198752,10198707,10196338,5843689,5837393]);
-  let margin = 0;
+  let margin = exceptional ? 202 : 0;
   for (const s of w.scenarios) {
     if (!expected.delete(s.id) || s.running !== 0 || s.incomplete !== 0 ||
-        !Number.isSafeInteger(s.maximumDebit) || s.maximumDebit < 0 ||
-        !/^[0-9a-f]{64}$/.test(s.boundEvidenceSha256 || '')) return false;
+        !checksum(s.boundEvidenceSha256)) return false;
+    if (exceptional && [10196136,10221181].includes(s.id)) {
+      // Cover observed commitments. The authorizer explicitly accepts additional
+      // shared consumption between observations; there is no certified maximum.
+      if (s.active !== true || !credits(s.knownDebit) || s.maximumDebit !== undefined ||
+          s.maximumDebitVerified === true) return false;
+      margin += s.knownDebit;
+      continue;
+    }
+    if (!credits(s.maximumDebit)) return false;
     if (s.id === 10199316) {
       if (s.active !== false || s.maximumDebit !== 0) return false;
     } else if ([10196136,10221181].includes(s.id) && s.active === false) {
@@ -186,7 +265,7 @@ function verifiedAllocation(o, now) {
   return Number.isSafeInteger(margin) && w.availableCredits - margin >= o.protectedCredits;
 }
 
-export async function bindPaidReaderWindow({control,id,launchTag,serviceAccount,cloud,http,token,apply}){
+export async function bindPaidReaderWindow({control,id,launchTag,serviceAccount,cloud,http,token,claimWindow,apply}){
   const fail='ENVIRONMENT_FAILURE:MAKE_SHARED_RESERVE_UNVERIFIED';
   demand(control?.state==='READY'&&control.source===E10.source&&control.readerScenarioId===10200465&&
     control.launchTag===launchTag&&typeof launchTag==='string'&&launchTag.length>0,fail);
@@ -199,10 +278,11 @@ export async function bindPaidReaderWindow({control,id,launchTag,serviceAccount,
   demand(sha(raw+'\n')===pin.sha256||sha(raw)===pin.sha256,fail);
   const observed=JSON.parse(raw),now=Date.now();
   demand(observed.organizationId===4090072&&observed.readerScenarioId===10200465&&observed.source===E10.source&&
-    observed.launchTag===launchTag&&observed.readerActive===false&&observed.independentlyVerified===true&&verifiedAllocation(observed,now)&&
+    observed.launchTag===launchTag&&observed.readerActive===false&&observed.independentlyVerified===true&&verifiedAllocation(observed,now,control)&&
     observed.protectedCredits>=190&&observed.recoveryReserve>=100&&
     Number.isFinite(observed.observedAtMs)&&observed.observedAtMs<=now&&now-observed.observedAtMs<=600000&&
     Number.isFinite(observed.expiresAtMs)&&observed.expiresAtMs>now,fail);
+  if (control.mode === monitored.mode) verifyRecoveryArm(control,observed,id,cloud,now);
   const url='https://firestore.googleapis.com/v1/projects/'+E10.project+'/databases/(default)/documents/cxorbiaProviderBudgets/dev_make_hr_reader';
   const get=async()=>{const r=await http(token,'GET',url);demand(r.ok&&r.payload?.updateTime&&r.payload.fields,fail);return r.payload;};
   const doc=await get(),f=doc.fields;
@@ -266,7 +346,14 @@ export async function bindPaidReaderWindow({control,id,launchTag,serviceAccount,
     const g=plan.mapValue.fields;
     return integer(g.maxCalls)>=min.firstProbeCalls;
   }),'RELEASE_COMPOSITION_FAILURE:HR_STRICT_COLD_BUDGET');
-  if(!apply||bound)return;
+  if(!apply)return;
+  if(control.mode === monitored.mode){
+    // No losing concurrent publisher may arm the budget. A consumed window
+    // remains consumed even if its later compare-and-set or release fails.
+    demand(!bound && typeof claimWindow === 'function','RELEASE_COMPOSITION_FAILURE:MONITORED_DEV_ALREADY_BOUND');
+    claimWindow();
+  }
+  if(bound)return;
   for(const v of plans)v.mapValue.fields.runId={stringValue:id};
   const q=new URLSearchParams({'currentDocument.updateTime':doc.updateTime});
   for(const key of ['enabled','grants'])q.append('updateMask.fieldPaths',key);
@@ -343,6 +430,16 @@ export async function pairedRules(mode, dependencies={}) {
     // spend window. Keep the exact authority pinned across the entire run.
     const costControl=pending.makeEconomicControl;
     demand(costControl?.state==='READY','ENVIRONMENT_FAILURE:MAKE_SHARED_RESERVE_UNVERIFIED');
+    if (costControl.mode === monitored.mode) {
+      const grant = 'docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json';
+      const window = 'docs/checkpoints/CXORBIA_I3_MONITORED_WINDOW_149B_AUTHORITY_AND_INTERRUPTION_20261127.json';
+      demand(descriptor.currentReaderRecoveryAuthorization?.path === grant &&
+        readGit('rev-parse','HEAD:'+grant).trim() === monitored.grant &&
+        readGit('rev-parse','HEAD:'+window).trim() === monitored.window &&
+        pending.pairedCloudBuild?.imageBuild?.id === monitored.image &&
+        pending.pairedCloudBuild.imageBuild.digest === monitored.digest &&
+        pending.pairedCloudBuild.launchTag === monitored.launchTag, 'RELEASE_COMPOSITION_FAILURE:MONITORED_DEV_AUTHORITY');
+    }
     const admission=pending.makeAdmission;
     demand(admission?.path==='docs/checkpoints/CXORBIA_I3_E10_MAKE_ADMISSION.json' &&
       admission.gitBlob===readGit('rev-parse','HEAD:'+admission.path).trim() &&
@@ -351,7 +448,9 @@ export async function pairedRules(mode, dependencies={}) {
     demand(predecessor.sourceSha===E10.predecessor && predecessor.runtimeRevision==='cxorbia-live-hr-dev-00395-lnc' &&
       predecessor.hostingVersion==='sites/cxorbia-backend-dev/versions/e9a216661b686246','E10_PREDECESSOR_PAIR');
     await (dependencies.bindPaidReaderWindow||bindPaidReaderWindow)({control:costControl,id,
-      launchTag:pending.pairedCloudBuild?.launchTag,serviceAccount:build.serviceAccount,cloud,http,token,apply:mode==='apply'});
+      launchTag:pending.pairedCloudBuild?.launchTag,serviceAccount:build.serviceAccount,cloud,http,token,claimWindow:()=>record('monitored-window-claim',{
+        runId:id,authorityBlob:monitored.grant,source:E10.source,digest:monitored.digest,recoveryBuildId:costControl.recoveryArm.buildId
+      },true),apply:mode==='apply'});
     if(mode==='preflight') return;
     const source=fs.readFileSync(e.SOURCE_DIR+'/firestore.rules','utf8');
     demand(sha(source)===E10.targetHash,'E10_PRODUCT_RULES_HASH');

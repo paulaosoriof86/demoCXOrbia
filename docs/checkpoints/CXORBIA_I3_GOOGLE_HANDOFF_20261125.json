@@ -1292,6 +1292,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json",
       "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b",
       "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"
+    },
+    "monitoredPublisherAndContractCarry": {
+      "path": "docs/checkpoints/CXORBIA_I3_MONITORED_PREFLIGHT_AND_SCOPED_CARRY_20261128.json",
+      "gitBlob": "90e91ba06dd479432242035fa659c1cae01ea7f9",
+      "sha256": "2b6bf360d323d665fc5b2fba8dd9fc366fab823dfd07015d3b3ce5cacfe36fae"
     }
   },
   "lastChromeConnection": {

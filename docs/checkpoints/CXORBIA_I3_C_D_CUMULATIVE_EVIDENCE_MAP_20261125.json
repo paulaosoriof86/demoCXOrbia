@@ -241,6 +241,43 @@
       "gitBlob": "1f9820937d225a7dd5a9f3a6fb3847ea5450cdc7",
       "sha256": "8a763a7b685a3735aa37063255612dda020058a10b71a2b408f43cda80f759c8",
       "scope": "Two independent Admin sessions on sealed235d: exact advances and server rows, Movimientos preview/XLSX/native PDF and real-row Dashboard export parity; no financial mutations. Does not certify independent HR KPIs, payments, liquidation, batch, support or the full C09/C10 tasks."
+    },
+    "d08Google72874Scoped25": {
+      "path": "docs/checkpoints/CXORBIA_I3_GOOGLE_D08_1795709264626667_TYPED_RESULT.json",
+      "gitBlob": "b267c75e1189fe2cfe9dac2e9190080a283ee439",
+      "sha256": "cd96766ef853bff1ced3c0869f4aeee7a2a37c95d345aead55d24f67132d8bae",
+      "scope": "25 accepted native DEV observations on served source 72874c08",
+      "source": "72874c08560addf5d0bc4a23573d65ce86481c95",
+      "runId": "1795709264626667",
+      "roles": {
+        "admin": 9,
+        "shopper": 9,
+        "cliente": 7
+      },
+      "ownerAndDependencyBlobsAtServedAndCandidate": {
+        "app/modules/academia.js": [
+          "4c3e7aa2228899af24011cb20597892bcd1f37e4",
+          "4c3e7aa2228899af24011cb20597892bcd1f37e4"
+        ],
+        "app/core/manuales-data.js": [
+          "b18921f9cc87cb78a4db34b6205a480749470f26",
+          "b18921f9cc87cb78a4db34b6205a480749470f26"
+        ],
+        "app/core/backend-browser-auth.js": [
+          "1274e67e69a73fd619d81b0d01687e72894901e6",
+          "1274e67e69a73fd619d81b0d01687e72894901e6"
+        ],
+        "app/adapters/cxorbia-command-adapter-v1.js": [
+          "1d2f4bc6fc9e1c8b7650d0f064a628440f810cca",
+          "f056c9669a7e5999ba6c4ddbbb7fbe6786950092"
+        ],
+        "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js": [
+          "c788b898f63388cda55a9f20945fc67741adb3de",
+          "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b"
+        ]
+      },
+      "candidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "fullDomain": false
     }
   },
   "tasks": [
@@ -599,11 +636,13 @@
         "currentMatrix",
         "d08GoogleAdmin1691",
         "d08GoogleRetryHrNewSession",
-        "d08GoogleRetryHrInitial"
+        "d08GoogleRetryHrInitial",
+        "d08Google72874Scoped25"
       ],
       "preservedEvidenceScope": [
         "Historical provider progress ACK/newsession/replay/isolation/negative/cleanup accepted; RUN2786 Admin course/evaluation progression partial and cleanup retained; runner rerender fixed source.",
-        "Google archive1795625702166502 independently verified the Admin course/content/evaluation/progress, ACK, durable readback, independent new session, replay, authorized tagged Admin draft edit and owned cleanup on source1691. Preserve only those recorded scopes; the new pair does not relabel their source. Later HR-blocked retries retain exact cleanup and do not erase this evidence."
+        "Google archive1795625702166502 independently verified the Admin course/content/evaluation/progress, ACK, durable readback, independent new session, replay, authorized tagged Admin draft edit and owned cleanup on source1691. Preserve only those recorded scopes; the new pair does not relabel their source. Later HR-blocked retries retain exact cleanup and do not erase this evidence.",
+        "On served 72874c08 the native archive proves 9 Admin, 9 Shopper and 7 Cliente obligations and exact owned cleanup. Two adapter dependencies differ on candidate 7f78a8fa. Preserve the original served identity."
       ],
       "remainingOrMappingBoundary": [
         "The existing25-obligation authority is unchanged. Shopper and Cliente UI/course/lesson/evaluation/resource/progress/new-session/replay and uncovered role/stale-version negatives remain; no learner-role/resource PASS is inferred from the Admin archive.",

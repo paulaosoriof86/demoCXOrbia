@@ -35105,7 +35105,7 @@
   },
   "currentTruth": {
     "moduleTruthPath": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-    "moduleTruthGitBlob": "32450d497ba4b70832e4eb393f2bcc5efa7d0742",
+    "moduleTruthGitBlob": "40d786de08fb07f77adb775d5dcb745509a3c9f9",
     "productSourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "productTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
     "moduleTruthCurrent": true,
@@ -61961,8 +61961,8 @@
   },
   "currentCumulativeTaskEvidenceMap": {
     "path": "docs/checkpoints/CXORBIA_I3_C_D_CUMULATIVE_EVIDENCE_MAP_20261125.json",
-    "gitBlob": "42a8f05e4a2d491c139b77c11f126fd7a36d53de",
-    "sha256": "05341fdefbb724cff01b1a2bf22aec52546071a68b85a393e1311e2bd0e740f5",
+    "gitBlob": "5041084c551bfc291f0654cf0f041139be04a6f2",
+    "sha256": "b69b95c412e173bd1dc217f80c84039e471652b3eb7332b3293032ec23e183b6",
     "taskCount": 18,
     "scope": "DOCUMENTARY_CROSSWALK_NOT_FUNCTIONAL_RECEIPT",
     "newFunctionalPasses": 0,

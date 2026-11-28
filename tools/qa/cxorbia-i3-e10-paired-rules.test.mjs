@@ -220,3 +220,69 @@ test('native preflight checks provider evidence and separately claims the actual
     const invalid=structuredClone(paused);change(invalid.controlledWindow.scenarios[1]);await evaluate(invalid,false);
   }
 });
+
+test('one monitored grant covers observed Insurance commitments without asserting an absolute debit bound',async()=>{
+  const {verifiedAllocation}=await import('../release/cxorbia-corte6-firestore-rules-deploy.mjs');
+  const file='docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json';
+  const authority=JSON.parse(fs.readFileSync(file));
+  const now=Date.now(),mode='DIRECCION_SINGLE_MONITORED_DEV_WINDOW';
+  const control={mode,authorityBlob:nativeGit('hash-object',file).trim()};
+  const scenarios=[10199316,10196136,10221181,10198752,10198707,10196338,5843689,5837393].map((id,i)=>({
+    id,active:i>0,running:0,incomplete:0,boundEvidenceSha256:'1'.repeat(64),
+    ...([1,2].includes(i)?{knownDebit:2}:{maximumDebit:i?3:0,maximumDebitVerified:true})
+  }));
+  const proof={mode,source:E10.source,sourceTree:E10.tree,launchTag:authority.launchTag,
+    digest:authority.identity.digest,imageBuildId:authority.identity.imageBuild,windowAuthorityBlob:authority.windowAuthority.gitBlob,
+    providerEnforced:false,sharedConsumersCanDebit:true,expiresAtMs:now+899000,protectedCredits:190,recoveryReserve:100,preventiveMargin:202,
+    controlledWindow:{startsAtMs:now-1000,automaticPurchasing:false,organizationActive:true,readerActive:false,
+      inventoryReadbackSha256:'2'.repeat(64),availableCredits:411,scenarios}};
+  assert.equal(verifiedAllocation(proof,now,control),true);
+  for(const modify of [
+    p=>p.controlledWindow.availableCredits--,p=>p.expiresAtMs++,p=>p.source=E10.predecessor,p=>p.sourceTree='foreign',p=>p.imageBuildId=id,
+    p=>p.digest='foreign',p=>p.launchTag='another',p=>p.windowAuthorityBlob='another',p=>p.recoveryReserve--,p=>p.protectedCredits++,
+    p=>p.preventiveMargin--,p=>p.providerEnforced=true,p=>p.sharedConsumersCanDebit=false,p=>p.controlledWindow.readerActive=true,
+    p=>p.controlledWindow.scenarios[0].active=true,p=>p.controlledWindow.scenarios[1].active=false,
+    p=>delete p.controlledWindow.scenarios[2].knownDebit,p=>p.controlledWindow.scenarios[1].maximumDebitVerified=true,
+    p=>p.controlledWindow.scenarios[3].maximumDebitVerified=false,p=>p.controlledWindow.scenarios[2].running=1,
+    p=>p.controlledWindow.scenarios[4].incomplete=1,p=>p.controlledWindow.scenarios.pop()
+  ]){
+    const bad=structuredClone(proof);modify(bad);assert.equal(verifiedAllocation(bad,now,control),false);
+  }
+  assert.equal(verifiedAllocation(proof,now,{}),false);
+  assert.equal(verifiedAllocation(proof,now,{...control,authorityBlob:'unapproved'}),false);
+});
+
+test('the independent arm is tied to the native recovery build, immutable evidence and compensation time',async()=>{
+  const {verifyRecoveryArm}=await import('../release/cxorbia-corte6-firestore-rules-deploy.mjs');
+  const {createHash}=await import('node:crypto');
+  const sum=v=>createHash('sha256').update(v).digest('hex');
+  const file='docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json';
+  const grant=JSON.parse(fs.readFileSync(file)),authorityBlob=nativeGit('hash-object',file).trim();
+  const recoveryBuildId='3ec2d8a4-a65f-4d5e-8439-85601f4d14e7',now=Date.now();
+  const spec={serviceAccount:'projects/'+E10.project+'/serviceAccounts/'+grant.recovery.identity,steps:[{id:'fixed-close-only-step'}],timeout:'3600s'};
+  const buildSpecSha256=sum(JSON.stringify(spec));
+  const build={projectId:E10.project,id:recoveryBuildId,startTime:new Date(now-60000).toISOString(),status:'WORKING',...spec};
+  const stop={method:'POST',path:grant.recovery.soleScenarioMutation.slice(5),status:200,scenarioId:10200465,isActive:false,observedAtMs:now-1000};
+  const arm={recoveryBuildId,authorityBlob,buildSpecSha256,windowAuthorityBlob:grant.windowAuthority.gitBlob,launchTag:grant.launchTag,
+    source:E10.source,digest:grant.identity.digest,zone:'eu2.make.com',readerId:10200465,writerId:10199316,organizationId:4090072,
+    issuedAtMs:now-3000,expiresAtMs:now+1200000,compensationDurationMs:120000,stopAcknowledged:true,readerActive:false,
+    running:0,pending:0,incomplete:0,evidence:{stop,independentReadback:{method:'GET',readerId:10200465,isActive:false,pending:0,running:0,incomplete:0,observedAtMs:now-500},
+      custodyReadback:sum('fixture-custody'),issuerRevocationBinding:sum('fixture-revocation'),compensationBinding:sum('fixture-recovery')}};
+  function check(fn,valid=false){
+    const a=structuredClone(arm),n=structuredClone(build),pin={buildId:recoveryBuildId,generation:'123',buildSpecSha256};
+    const input={publication:id,deadline:now+900000};fn(a,n,pin,input);
+    const raw=JSON.stringify(a);pin.sha256??=sum(raw);
+    const cloud=(group,action,target)=>{if(group==='storage'){
+      assert.equal(action,'cat');assert.equal(target,'gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/'+recoveryBuildId+'/make-reader-recovery-armed.json#123');return raw;}
+      assert.equal(group,'builds');assert.equal(action,'describe');assert.equal(target,recoveryBuildId);return JSON.stringify(n);};
+    const verify=()=>verifyRecoveryArm({authorityBlob,recoveryArm:pin},{expiresAtMs:input.deadline},input.publication,cloud,now);
+    if(valid)verify();else assert.throws(verify,/AUTH_FAILURE/);
+  }
+  check(()=>{},true);check((a,n)=>n.steps[0].status='WORKING',true);
+  check((a,n)=>n.steps[0].args=['different']);check((a,n)=>n.status='CANCELLED');check((a,n)=>n.serviceAccount='other');
+  check((a,n,p,i)=>i.publication=recoveryBuildId);check((a,n,p)=>p.sha256=sum('other object'));
+  check(a=>a.expiresAtMs=a.issuedAtMs+3600001);check(a=>a.compensationDurationMs=300001);
+  check(a=>a.evidence.stop.path='/api/v2/scenarios/10199316/stop');check(a=>a.evidence.independentReadback.pending=1);
+  check(a=>a.evidence.independentReadback.observedAtMs=a.evidence.stop.observedAtMs-1);
+  check(a=>delete a.evidence.issuerRevocationBinding);check(a=>a.digest='another');
+});

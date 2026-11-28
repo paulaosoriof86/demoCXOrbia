@@ -1,0 +1,279 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "parentControl": "5cc8028d412cb508de57fc15360bab43357bbc4e",
+  "candidate": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+  "served": "72874c08560addf5d0bc4a23573d65ce86481c95",
+  "authority": {
+    "path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json",
+    "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b",
+    "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"
+  },
+  "controlOwner": {
+    "path": "tools/release/cxorbia-corte6-firestore-rules-deploy.mjs",
+    "gitBlob": "26011ebbc964c3f5210c6d3095d1cfa2dab67707",
+    "sha256": "50c4fc865665f798e099d18f3cfb6977932d2df073bdbe21168e1256eae125a8"
+  },
+  "offlineControlProof": {
+    "suite": {
+      "path": "tools/qa/cxorbia-i3-e10-paired-rules.test.mjs",
+      "gitBlob": "10d04873311cbc4733598ea68ae873afee6a37d7",
+      "sha256": "e1cd5e4413f470cd91042865d600f9acf58e80714abab07f2bde26eeaa844dca"
+    },
+    "tests": 21,
+    "failures": 0,
+    "fixtureAvailableCredits": 411,
+    "fixtureKnownSharedExposure": 19,
+    "boundaryRejected": 410,
+    "syntheticOnly": true
+  },
+  "preflight": {
+    "source": "Google Cloud Build global history, Secret Manager names and EU2 organization and scenario metadata",
+    "latestBuild": "abda5252-5455-44d3-b21d-67d76126e1e3",
+    "atCutUnusedCenticredits": "182400",
+    "purchasesAutomatic": false,
+    "readerActive": false,
+    "writerActive": true,
+    "reportedIncomplete": {
+      "reader": 0,
+      "writer": 0
+    },
+    "providerRunningAndWaitingVerifiedIndependently": false,
+    "dedicatedSecretFound": false,
+    "recoveryBuildArmed": false,
+    "credentialIssued": false,
+    "secretExpiresAt": null,
+    "physicalWindowOpened": false,
+    "nativePublicationId": null,
+    "paidProbeCount": 0,
+    "publicationDebit": 0,
+    "recoveryDebit": 0
+  },
+  "evidenceCarriedAtOriginalScope": {
+    "A02": {
+      "historicClauses": {
+        "A02.adjudicated-universe-and-groups": {
+          "scope": "83-member approved cohort plus two corroborated groups; scoped population 239, assigned identities 773/773, zero identity conflicts.",
+          "receipts": [
+            "78d2046250f389da09afad16e5246920539882a4",
+            "7e6d1a0a9f4dbd7f0f2cb907851ee24991fc255d",
+            "f55f525edaa2a1db8287139ae68dbc4d533965c3",
+            "689a1ce8533e9913845dd772497098dc147f9b5b"
+          ]
+        }
+      },
+      "candidateVsHistoricalMapOwnerDrift": [
+        "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+        "tools/hr-source/tya-build-live-hr-source-safe-r20.mjs"
+      ]
+    },
+    "A03": {
+      "historicClauses": {
+        "A03.keeper-uid-alias-history": {
+          "scope": "Stiven provider/history 10 references, ordinary password scoped proof, approved keeper population and idempotent equivalences.",
+          "receipts": [
+            "dab2fc4613bf2353437e22f4710bcae32cf7a88f",
+            "e6340891d71da0ae6d208d0fb19e4d3f9bcfedf3",
+            "7e6d1a0a9f4dbd7f0f2cb907851ee24991fc255d",
+            "78d2046250f389da09afad16e5246920539882a4"
+          ]
+        }
+      },
+      "candidateVsHistoricalMapOwnerDrift": [
+        "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+        "tools/hr-source/tya-build-live-hr-source-safe-r20.mjs"
+      ],
+      "existingSuccessorProof": {
+        "path": "docs/checkpoints/CXORBIA_I3_A03_HISTORY_TENANT_AND_REPLAY_7F78_20261127.json",
+        "gitBlob": "b552a8f734a1bdfb29eda3e649be790d7bc4d726",
+        "sha256": "5cc377262f661317b80495e21ffa4064f5d6b330ba0386ff5a6272b1affa1f0d"
+      }
+    },
+    "A04": {
+      "historicClauses": {
+        "A04.accepted-alias-session-resolution": {
+          "scope": "A04/A05 representative same-artifact session proof RUN1742 with correct canonical identity and scoped role context.",
+          "receipts": [
+            "2b09022b62cb0650fcbe8fc44571c19563358745",
+            "56edccfac83666be530a712fe5e35b30ebf1c688"
+          ]
+        }
+      },
+      "candidateVsHistoricalMapOwnerDrift": [
+        "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js"
+      ]
+    },
+    "E01": {
+      "historicClauses": {
+        "E01.approved-component-baselines": {
+          "scope": "Prior B4/B5/B6 approved scopes and RUN2177 image/action inventory, plus B7 acceptance preserved in V403.",
+          "receipts": [
+            "d30a2bf0d4fca2968310c7405a77d5c278516a31",
+            "fc07face413e28a92287c4b7f06531d4f1edd717",
+            "689a1ce8533e9913845dd772497098dc147f9b5b"
+          ]
+        }
+      },
+      "candidateVsHistoricalMapOwnerDrift": []
+    },
+    "E04": {
+      "historicClauses": {
+        "E04.f12-no-fabricated-benchmark": {
+          "scope": "Absent external source produces unavailable, no fabricated 71/85 benchmark.",
+          "receipts": [
+            "ab41f388e2cb32456c89367aca1737ff25e42853",
+            "689a1ce8533e9913845dd772497098dc147f9b5b"
+          ]
+        },
+        "E04.f09-three-collaboration-actions": {
+          "scope": "NPS, notes and meetings actual Client UI actions with provider/new-session Admin reception, privacy/replay/cleanup RUN2543.",
+          "receipts": [
+            "95f4e793563a0507567830c46226bd8bc9ed8075",
+            "b523e2ba9484bdef6685727162ae7188b6155125",
+            "689a1ce8533e9913845dd772497098dc147f9b5b"
+          ]
+        }
+      },
+      "candidateVsHistoricalMapOwnerDrift": []
+    },
+    "D02": {
+      "receipt": {
+        "path": "CXORBIA_I3_D02_LIVE_PARSER_RUN1753_2026-10-17.json",
+        "gitBlob": "673d1cf3e606ecc1750c5b66256c329408e13689",
+        "sha256": "d3910ffd65cf409d76d725bbb0fc0e1912502350fe200d862fdea95ebeff852f"
+      },
+      "observedSource": "99e8e456318b3f0f01c9bd0caa16cc6a0c1c07dc",
+      "scope": [
+        "Live PDF/DOCX parser smoke passed; D01 approved document and D03 fresh generation followed."
+      ],
+      "declaredOwnerComparison": {
+        "app/core/automations.js": {
+          "observed": "1bf04186e2461340e2852a7608b98d1d510a71a0",
+          "candidate": "1bf04186e2461340e2852a7608b98d1d510a71a0"
+        },
+        "app/modules/cert.js": {
+          "observed": "6226185966070d6991de08a75bb73290c0c5d25f",
+          "candidate": "337420953e88ea107b41db198df063e25c368274"
+        }
+      }
+    },
+    "D03": {
+      "receipt": {
+        "path": "CXORBIA_I3_D03_LIVE_FRESH_15Q_RUN1778_2026-10-17.json",
+        "gitBlob": "450209cdc91f5264a1d9df304d886bf6fc615d72",
+        "sha256": "6e4c551ebc674c09b49c1e404fa9c4a05b6812f0a675dda5dfac9a7ea6596f40"
+      },
+      "observedSource": "d1cfb37774c4107bd9a6072694eb9250041ca5b8",
+      "scope": [
+        "Real Vertex15distinct questions with15references; durable readback,2firstwrites,zero-write replay and cleanup; taskProgress preserves live E2E pass."
+      ],
+      "declaredOwnerComparison": {
+        "app/core/automations.js": {
+          "observed": "1bf04186e2461340e2852a7608b98d1d510a71a0",
+          "candidate": "1bf04186e2461340e2852a7608b98d1d510a71a0"
+        },
+        "app/modules/cert.js": {
+          "observed": "3244bc8f127322fed0bc39b9e841cc3cf608dfa6",
+          "candidate": "337420953e88ea107b41db198df063e25c368274"
+        },
+        "backend/runtime/hr-live-service/certification-runtime.mjs": {
+          "observed": "f13f39c43e8a7d12f9c90a1dc1218f8735be3a3b",
+          "candidate": "190e87fb97a8c60ee89b625470595ec2008fa900"
+        }
+      }
+    },
+    "D04": {
+      "receipt": {
+        "path": "docs/checkpoints/CXORBIA_I3_C02_D04_SCOPED_PASS_RUN1962_20261029.json",
+        "gitBlob": "80cbc5a2a1c09402227ee3b0ac179d2cc707727c",
+        "sha256": "e06ad2e57a10c7ea95b904a0abff2bbac596f105297649ad8cbabb641b8a05bd"
+      },
+      "observedSource": "946c3cb8eff6a043693b10ed628d2ebc860508e1",
+      "scope": [
+        "Real15Q editor changed content,version2,history,source,visibleACK,reload and independentcontext; later B4 acceptance preserves editor and bank mechanics."
+      ],
+      "declaredOwnerComparison": {
+        "app/modules/cert.js": {
+          "observed": "c6552631231639c4aadcf96b8db6e7e265465426",
+          "candidate": "337420953e88ea107b41db198df063e25c368274"
+        },
+        "backend/runtime/hr-live-service/certification-runtime.mjs": {
+          "observed": "f13f39c43e8a7d12f9c90a1dc1218f8735be3a3b",
+          "candidate": "190e87fb97a8c60ee89b625470595ec2008fa900"
+        }
+      }
+    },
+    "D05": {
+      "receipt": {
+        "path": "docs/checkpoints/CXORBIA_I3_D05_DEV_QA_POSITIVE_PUBLISH_CONFIGURE_RETIRE_PASS_20261101.json",
+        "gitBlob": "7600b971a7f98deb980ec3455c76a95e1f5901db",
+        "sha256": "04e425888d67672c7b24a645077f8456c7d522c45e86edb0237cf92cf68e62ed"
+      },
+      "observedSource": "e44483d895e75d5e1bf48b327d464a8c4686ddba",
+      "scope": [
+        "Prior publish/configure/retire ACK/readback,negative409,Adminreview and Shopper bank gating carried into accepted B4 functional block."
+      ],
+      "declaredOwnerComparison": {
+        "app/modules/cert.js": {
+          "observed": "78c9630fd627daa015aff5919d34565260240d74",
+          "candidate": "337420953e88ea107b41db198df063e25c368274"
+        },
+        "backend/runtime/hr-live-service/certification-runtime.mjs": {
+          "observed": "4137a22d1d2780fbc5daf053504ce924fa832410",
+          "candidate": "190e87fb97a8c60ee89b625470595ec2008fa900"
+        }
+      }
+    },
+    "D06": {
+      "receipt": {
+        "path": "docs/checkpoints/CXORBIA_I3_D06_AUTHORIZED_ATTEMPTS_CHROME_E2E_20261106.json",
+        "gitBlob": "478cf7be22694b47e0120c7ed49acf61365e2b37",
+        "sha256": "ac6d0d9a5a9782471ba9fb157b220d6b3e2500b7853f3ef75053435ab85d852e"
+      },
+      "observedSource": "5a906e4a9aa79991924580eb54103797d311d930",
+      "scope": [
+        "Current taskProgress explicitly ACCEPTED_B4_D06_PRESERVED_NO_REPEATED_BANK_ATTEMPTS; residuals=[] at this scoped task; historical records preserved."
+      ],
+      "declaredOwnerComparison": {
+        "app/modules/cert.js": {
+          "observed": "2b96488b737108031f9eb69631000775c158fb49",
+          "candidate": "337420953e88ea107b41db198df063e25c368274"
+        },
+        "backend/runtime/hr-live-service/certification-runtime.mjs": {
+          "observed": "cec44889c5bc88d12bd13b3ce07a62751c180dc5",
+          "candidate": "190e87fb97a8c60ee89b625470595ec2008fa900"
+        }
+      }
+    },
+    "D08": {
+      "typedReceipt": {
+        "path": "docs/checkpoints/CXORBIA_I3_GOOGLE_D08_1795709264626667_TYPED_RESULT.json",
+        "gitBlob": "b267c75e1189fe2cfe9dac2e9190080a283ee439",
+        "sha256": "cd96766ef853bff1ced3c0869f4aeee7a2a37c95d345aead55d24f67132d8bae"
+      },
+      "scopedObligations": {
+        "admin": 9,
+        "shopper": 9,
+        "cliente": 7
+      },
+      "physicalRunId": "1795709264626667",
+      "source": "72874c08560addf5d0bc4a23573d65ce86481c95",
+      "candidateDependencyDrift": {
+        "app/adapters/cxorbia-command-adapter-v1.js": "f056c9669a7e5999ba6c4ddbbb7fbe6786950092",
+        "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b"
+      }
+    }
+  },
+  "operationalScope": {
+    "sharedDurableReads": "Existing protected read model can return a prior confirmed revision with its period.",
+    "ordinaryMake": "A separate enabled, unexpired ordinary policy with scoped actors, grants and tickets is required for external reads. The five publication grants expire and cannot fund operating traffic.",
+    "december": "Not observed in this cut. No prior month accepted as December.",
+    "contingency": "Use authorized original country workbooks and the existing production process for the real period. Keep DEV QA separate."
+  },
+  "newFunctionalAcceptances": 0,
+  "C3": "HOLD",
+  "Gate20": "HOLD",
+  "Gate21": "HOLD",
+  "I4": false,
+  "production": "DO_NOT_TOUCH"
+}
