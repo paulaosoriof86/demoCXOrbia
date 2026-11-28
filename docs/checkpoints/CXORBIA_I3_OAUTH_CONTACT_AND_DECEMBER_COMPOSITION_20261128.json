@@ -1,0 +1,99 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "parent": "8316c123e768af03c0406c1e9a118c9ea34f164b",
+  "primaryBlocker": "AUTH_FAILURE",
+  "priorIssuerAndBindings": {
+    "path": "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json",
+    "gitBlob": "4ebf8a3dd1ae3f549fb80215089a1f708d13118d",
+    "sha256": "04eff1e908c5de5cabe56a0465ac076b62a25adc26ec77670505ba28c0f10470"
+  },
+  "priorSourceEvidence": {
+    "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_PROFILE_AND_DECEMBER_RESERVATION_20261128.json",
+    "gitBlob": "164c2d5d05523b61cf89a683cfc5ee928c722308",
+    "sha256": "a097d67740492adf17b5a286d4229eb8679e775b4ba13be11114106a99b36822"
+  },
+  "oauth": {
+    "form": "https://f.make.com/oauth",
+    "completedRequiredFields": 10,
+    "requiredFields": 11,
+    "outstandingField": "public URL for the dedicated privacy notice",
+    "companyContact": {
+      "makeOrganizationRole": "Owner",
+      "accountClass": "shared corporate",
+      "sameAddressInSignedInMailProfile": true,
+      "observedCorporateMailHeaders": "inbound and authenticated outbound; message contents and addresses excluded"
+    },
+    "operatingNameVerified": "tenant legal profile read in authenticated DEV; Guatemala",
+    "notice": {
+      "noticeSha256": "61a174a010e3f34743e52fa88992965b24e59e348ed8f2c77912bf1cd91098b9",
+      "noticePublic": false,
+      "expressAuthorization": "PENDING",
+      "publicationMechanism": "standalone version-pinned document in the existing public repository",
+      "sourcesChecked": [
+        "authenticated organization membership",
+        "authenticated corporate mail profile and correspondence headers",
+        "authenticated tenant legal profile",
+        "recovery transport and Google supervisor",
+        "Google Cloud Storage bucket configuration and lifecycle rules"
+      ],
+      "receiptRetention": "no bucket retention policy, no automatic lifecycle rule at readback; seven-day soft deletion applies after deletion"
+    },
+    "submissionAck": null,
+    "providerApproval": null,
+    "registeredClientIdVerified": false,
+    "credentialIssued": false,
+    "recoveryWindowOpened": false,
+    "nativeStopOrRevocationReceipt": null
+  },
+  "december": {
+    "originalReferencesVerified": 2,
+    "route": "Microsoft first-party interactive OneDrive viewer for each exact existing binding",
+    "interactiveResults": {
+      "GT": "accessDenied",
+      "HN": "accessDenied"
+    },
+    "identity": "available browser identity differs from the authorized corporate connector; it was not used to read workbook content",
+    "graphRetried": false,
+    "workbookContentsRead": false,
+    "actualDecemberPresence": {
+      "GT": "UNVERIFIED",
+      "HN": "UNVERIFIED"
+    },
+    "scopeNeeded": "read-only on the two original workbooks under the authorized corporate Microsoft identity, or signed-in corporate workbook owner with an existing grant; worksheet inventory and headers only",
+    "registryDecemberEntriesAtPriorCut": {
+      "GT": 0,
+      "HN": 0
+    },
+    "sourceComposition": {
+      "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "resultingTree": "fd1f47b2355f17e800b8c440b19ece7c7bcfb9ec",
+      "changedFiles": [
+        "app/adapters/tya-canonical-reservations-guard-v2.js",
+        "app/modules/reservas.js",
+        "backend/runtime/cxorbia-operational-command-provider-v1.mjs"
+      ],
+      "patchSha256": "05c8eb7c4ac4ca30128524f6606f1938817c7b16f2ded0484e8a10c90118f184",
+      "rulesBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+      "protectedPathsUnchanged": "Every path outside the three listed owners is byte-identical.",
+      "retainedReservationTests": 12,
+      "retainedPostulationTests": 4,
+      "newProductCommit": false,
+      "served": false
+    },
+    "sourceDisposition": "Dry composition from the authorized image source verified in an isolated Git index. Carry the patch to the next eligible canonical product composition. The single-use image and deployed source do not contain this change."
+  },
+  "changes": {
+    "productSourceChanges": 0,
+    "newBuilds": 0,
+    "devMaterializations": 0,
+    "makeExecutionCredits": 0,
+    "hrWrites": 0,
+    "iamMutations": 0,
+    "productionChanges": 0
+  },
+  "gate20": "HOLD",
+  "gate21": "HOLD",
+  "i4": false
+}

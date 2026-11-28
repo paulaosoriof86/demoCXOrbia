@@ -1312,6 +1312,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json",
       "gitBlob": "4ebf8a3dd1ae3f549fb80215089a1f708d13118d",
       "sha256": "04eff1e908c5de5cabe56a0465ac076b62a25adc26ec77670505ba28c0f10470"
+    },
+    "oauthContactAndDecemberComposition": {
+      "path": "docs/checkpoints/CXORBIA_I3_OAUTH_CONTACT_AND_DECEMBER_COMPOSITION_20261128.json",
+      "gitBlob": "edbc49edf4b8c3fd65174bd3f72988728203dd50",
+      "sha256": "43e03deda8ab309375dad91e105e971ff5752fe38082845eec9e4fa9ba8ec98b"
     }
   },
   "lastChromeConnection": {
@@ -1345,9 +1350,17 @@
         "path": "docs/checkpoints/CXORBIA_I3_READER_RECOVERY_IDENTITY_AND_DURABLE_DEADLINE_20261128.json",
         "gitBlob": "3a9f61135c167dc63ba8543b73b3cfebc17f9bbe",
         "sha256": "e596066ce41b22034883dddf558b0b62ab35056718f9efdb7a8ed661a0fc35f3"
+      },
+      "registrationReadback": {
+        "path": "docs/checkpoints/CXORBIA_I3_OAUTH_CONTACT_AND_DECEMBER_COMPOSITION_20261128.json",
+        "gitBlob": "edbc49edf4b8c3fd65174bd3f72988728203dd50",
+        "sha256": "43e03deda8ab309375dad91e105e971ff5752fe38082845eec9e4fa9ba8ec98b"
       }
     },
-    "recoveryOnReconnect": "Read independentReaderRecoveryInventoryAndDeadline and the one-use monitored-window authority. Use the verified existing Corte 6 identity for scoped recovery if enabled. The B14 toolbox is the Excel reader. Preserve A03. Only dispatch after native close/queue evidence, funded four-sheet preflight, monitored admission compatibility and safe predecessor drain. Do not require a historic shared debit to be assigned before starting a new meter baseline.",
+    "recoveryOnReconnect": {
+      "previous": "Read independentReaderRecoveryInventoryAndDeadline and the one-use monitored-window authority. Use the verified existing Corte 6 identity for scoped recovery if enabled. The B14 toolbox is the Excel reader. Preserve A03. Only dispatch after native close/queue evidence, funded four-sheet preflight, monitored admission compatibility and safe predecessor drain. Do not require a historic shared debit to be assigned before starting a new meter baseline.",
+      "currentIssuerStep": "Wait for express approval of the dedicated notice, verify public readback, then submit the already authorized provider form and retain its official acknowledgement. Start no credential or publication clock before confirmed client and armed recovery."
+    },
     "parallelHrManualRefresh": "Two protected bodies, applied revision, selected period and zero external due runs are verified in confirmed.hrPostClickAppliedAndMake. At the next genuine successor observe the first protected durable read on a cold instance. The commercial last-confirmed indicator is a separate visual residual.",
     "e10": "Preserve the exact focal Firestore blob and SHA. Reuse the successor image through the paired DEV job only once controlled-window conditions are met. Served E10 acceptance remains pending.",
     "mailbox": "Encryption key version 1 exists with verified access only on this secret for the active runtime. Replace the historical unconfigured environment hold with the pinned binding through the paired DEV owner, then obtain the private mailbox provider ACK.",
