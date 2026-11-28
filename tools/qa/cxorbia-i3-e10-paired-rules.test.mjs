@@ -104,7 +104,7 @@ function fixture(t) {
     else throw Error('Unexpected rules operation');
     return {ok:true,payload};
   };
-  return {env,observation,pending,backend,git,run:action=>pairedRules(action,{env,cloud,git,request,bindPaidReaderWindow:async()=>{}})};
+  return {env,observation,pending,descriptor,backend,git,run:action=>pairedRules(action,{env,cloud,git,request,bindPaidReaderWindow:async()=>{}})};
 }
 test('one planned release, independent seal, exact rollback and no duplicate forward',async t=>{
   const f=fixture(t);await f.run('preflight');assert.equal(f.backend.objects.size,0);
@@ -235,7 +235,7 @@ test('one monitored grant covers observed Insurance commitments without assertin
     digest:authority.identity.digest,imageBuildId:authority.identity.imageBuild,windowAuthorityBlob:authority.windowAuthority.gitBlob,
     providerEnforced:false,sharedConsumersCanDebit:true,expiresAtMs:now+899000,protectedCredits:190,recoveryReserve:100,preventiveMargin:202,
     controlledWindow:{startsAtMs:now-1000,automaticPurchasing:false,organizationActive:true,readerActive:false,
-      inventoryReadbackSha256:'2'.repeat(64),availableCredits:411,scenarios}};
+      inventoryReadbackSha256:'2'.repeat(64),availableCredits:411,availableCenticredits:41100,scenarios}};
   assert.equal(verifiedAllocation(proof,now,control),true);
   for(const modify of [
     p=>p.controlledWindow.availableCredits--,p=>p.expiresAtMs++,p=>p.source=E10.predecessor,p=>p.sourceTree='foreign',p=>p.imageBuildId=id,
@@ -259,17 +259,23 @@ test('the independent arm is tied to the native recovery build, immutable eviden
   const file='docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json';
   const grant=JSON.parse(fs.readFileSync(file)),authorityBlob=nativeGit('hash-object',file).trim();
   const recoveryBuildId='3ec2d8a4-a65f-4d5e-8439-85601f4d14e7',now=Date.now();
-  const spec={serviceAccount:'projects/'+E10.project+'/serviceAccounts/'+grant.recovery.identity,steps:[{id:'fixed-close-only-step'}],timeout:'3600s'};
-  const buildSpecSha256=sum(JSON.stringify(spec));
+  const {recoveryDefinition}=await import('./cxorbia-i3-reader-stop-google.mjs');
+  const {recoveryBuildSpecDigest}=await import('../release/cxorbia-i3-e10-rules-contract.mjs');
+  const {newRecoveryRecipient,prepareRecoveryConsent}=await import('./cxorbia-i3-reader-stop-native.mjs');
+  const controlHead='1'.repeat(40),custodyGeneration='123',spec=recoveryDefinition(controlHead,custodyGeneration,recoveryBuildId);
+  const r=newRecoveryRecipient(recoveryBuildId),consent=prepareRecoveryConsent('fixture','http://127.0.0.1:8200/callback');
+  const publicResult={source:E10.source,digest:grant.identity.digest,authorityBlob,buildId:recoveryBuildId,publicKey:r.publicKey,keyId:r.keyId,consentUrl:consent.url};
+  const buildSpecSha256=recoveryBuildSpecDigest(spec);
+  spec.steps[0].status='SUCCESS';spec.results={buildStepOutputs:[Buffer.from(JSON.stringify(publicResult)).toString('base64')]};
   const build={projectId:E10.project,id:recoveryBuildId,startTime:new Date(now-60000).toISOString(),status:'WORKING',...spec};
   const stop={method:'POST',path:grant.recovery.soleScenarioMutation.slice(5),status:200,scenarioId:10200465,isActive:false,observedAtMs:now-1000};
-  const arm={recoveryBuildId,authorityBlob,buildSpecSha256,windowAuthorityBlob:grant.windowAuthority.gitBlob,launchTag:grant.launchTag,
+  const arm={recoveryBuildId,recipientKeyId:r.keyId,authorityBlob,buildSpecSha256,windowAuthorityBlob:grant.windowAuthority.gitBlob,launchTag:grant.launchTag,
     source:E10.source,digest:grant.identity.digest,zone:'eu2.make.com',readerId:10200465,writerId:10199316,organizationId:4090072,
     issuedAtMs:now-3000,expiresAtMs:now+1200000,compensationDurationMs:120000,stopAcknowledged:true,readerActive:false,
     running:0,pending:0,incomplete:0,evidence:{stop,independentReadback:{method:'GET',readerId:10200465,isActive:false,pending:0,running:0,incomplete:0,observedAtMs:now-500},
       custodyReadback:sum('fixture-custody'),issuerRevocationBinding:sum('fixture-revocation'),compensationBinding:sum('fixture-recovery')}};
   function check(fn,valid=false){
-    const a=structuredClone(arm),n=structuredClone(build),pin={buildId:recoveryBuildId,generation:'123',buildSpecSha256};
+    const a=structuredClone(arm),n=structuredClone(build),pin={buildId:recoveryBuildId,controlHead,custodyGeneration,generation:'123',buildSpecSha256};
     const input={publication:id,deadline:now+900000};fn(a,n,pin,input);
     const raw=JSON.stringify(a);pin.sha256??=sum(raw);
     const cloud=(group,action,target)=>{if(group==='storage'){
@@ -278,11 +284,22 @@ test('the independent arm is tied to the native recovery build, immutable eviden
     const verify=()=>verifyRecoveryArm({authorityBlob,recoveryArm:pin},{expiresAtMs:input.deadline},input.publication,cloud,now);
     if(valid)verify();else assert.throws(verify,/AUTH_FAILURE/);
   }
-  check(()=>{},true);check((a,n)=>n.steps[0].status='WORKING',true);
+  check(()=>{},true);check((a,n)=>n.steps[1].status='WORKING',true);check((a,n)=>n.steps[0].status='WORKING');
   check((a,n)=>n.steps[0].args=['different']);check((a,n)=>n.status='CANCELLED');check((a,n)=>n.serviceAccount='other');
   check((a,n,p,i)=>i.publication=recoveryBuildId);check((a,n,p)=>p.sha256=sum('other object'));
   check(a=>a.expiresAtMs=a.issuedAtMs+3600001);check(a=>a.compensationDurationMs=300001);
   check(a=>a.evidence.stop.path='/api/v2/scenarios/10199316/stop');check(a=>a.evidence.independentReadback.pending=1);
   check(a=>a.evidence.independentReadback.observedAtMs=a.evidence.stop.observedAtMs-1);
   check(a=>delete a.evidence.issuerRevocationBinding);check(a=>a.digest='another');
+});
+
+
+test('a current monitored mandate cannot fall back to the older allocation or Insurance pause modes',async t=>{
+  const f=fixture(t);
+  f.descriptor.currentReaderRecoveryAuthorization={path:'docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json'};
+  for(const mode of [undefined,'ABSOLUTE','PAUSE_INSURANCE']){
+    f.pending.makeEconomicControl.mode=mode;
+    await assert.rejects(f.run('apply'),/MONITORED_DEV_MODE_REQUIRED/);
+  }
+  assert.equal(f.backend.creates,0);assert.equal(f.backend.patches,0);assert.equal(f.backend.objects.size,0);
 });

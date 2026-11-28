@@ -201,6 +201,34 @@ def check_reader_routes(prior, successor_revision, image):
     return seconds
 
 
+def require_monitored_reader_admission(control, run_id):
+    # Recheck the independent cut-off after traffic and predecessor drain.
+    # The close-only actor seals the same Firestore grant even when it was
+    # disabled before the publisher arrived. The CAS then cannot reopen it.
+    recovery_id = control.get("recoveryArm", {}).get("buildId")
+    require(isinstance(recovery_id, str) and re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}",recovery_id)
+            and recovery_id != run_id, "AUTH_FAILURE:RECOVERY_ID")
+    guard = describe(recovery_id)
+    require(guard.get("status") == "WORKING" and guard.get("projectId") == project
+            and guard.get("serviceAccount") == "projects/"+project+"/serviceAccounts/cxorbia-c6-runner-dev@"+project+".iam.gserviceaccount.com",
+            "AUTH_FAILURE:RECOVERY_NOT_RUNNING")
+    from urllib.request import Request, urlopen
+    from urllib.parse import urlencode
+    keys = ("enabled", "windowId", "readerRecoveryClosed", "expiresAt", "grants", "source")
+    url = "https://firestore.googleapis.com/v1/projects/"+project+"/databases/(default)/documents/cxorbiaProviderBudgets/dev_make_hr_reader?"
+    token = output("gcloud","auth","print-access-token")
+    req = Request(url+urlencode([("mask.fieldPaths",k) for k in keys]),headers={"Authorization":"Bearer "+token})
+    with urlopen(req,timeout=10) as response:
+        f = json.load(response)["fields"]
+    grants = f.get("grants",{}).get("arrayValue",{}).get("values",[])
+    require(f.get("enabled",{}).get("booleanValue") is True and "readerRecoveryClosed" not in f
+            and f.get("source",{}).get("stringValue") == control["source"]
+            and f.get("windowId",{}).get("stringValue") == control["launchTag"]
+            and int(f.get("expiresAt",{}).get("integerValue",0)) > time.time()*1000
+            and len(grants)==5 and all(g["mapValue"]["fields"]["runId"]["stringValue"]==run_id for g in grants),
+            "AUTH_FAILURE:MONITORED_READER_ADMISSION_CLOSED")
+
+
 def reader_stage_receipt(stage,run_id,image,not_before,opening):
     # The independent operator uses the existing native journal. Pin the generation before reading its bytes.
     uri = "gs://"+project+"_cloudbuild/cxorbia-i3-paired-dev/results/"+run_id+"/make-reader-"+stage+".json"
@@ -392,6 +420,8 @@ def main():
                 time.sleep(min(30,remaining))
             check_reader_routes(prior,environment["DEV_REVISION"],image)
             after=time.time()
+            if d.get("currentReaderRecoveryAuthorization"):
+                require_monitored_reader_admission(q["makeEconomicControl"], build_id)
             # Set before the checkpoint so even a lost upload response triggers closure before compensation.
             reader_permitted=True
             checkpoint("reader-enable-permitted",{"runtimeRevision":environment["DEV_REVISION"],"drainedSeconds":seconds})

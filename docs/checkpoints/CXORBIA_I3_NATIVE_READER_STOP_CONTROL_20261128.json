@@ -1,0 +1,173 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "classification": "AUTH_FAILURE",
+  "controlParent": "dbe96c760b88591dc30427aa1a077d79a09753f3",
+  "authority": {
+    "path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json",
+    "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b",
+    "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"
+  },
+  "candidate": {
+    "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "tree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "imageBuild": "abda5252-5455-44d3-b21d-67d76126e1e3",
+    "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa",
+    "rulesBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+    "rulesSha256": "751b1074d76704a972926dcf6df8593c30ac19c5baf7a2d87d71f8b6bb52b22d",
+    "predecessorRuleset": "25cb3df2-fa16-4804-9124-38d0a8fac057"
+  },
+  "served": {
+    "source": "72874c08560addf5d0bc4a23573d65ce86481c95",
+    "runtime": "cxorbia-live-hr-dev-00395-lnc",
+    "hosting": "e9a216661b686246",
+    "evidence": "last sealed paired receipt"
+  },
+  "controlFiles": [
+    {
+      "path": "tools/release/cxorbia-corte6-firestore-rules-deploy.mjs",
+      "gitBlob": "60a2fb07c03385095d043b7fc0c7420f9bc9cce4",
+      "sha256": "a70770e1e4fd0c1e533767a630ce3e31c00f077a4cbb6f23399561b9dbf8154b"
+    },
+    {
+      "path": "tools/release/cxorbia-i3-e10-rules-contract.mjs",
+      "gitBlob": "74c3d5dc7654e79b87390971b74d69a3099f74c7",
+      "sha256": "7e63481c09cf4de1d0f9a0012a9da4de94d50e2895a63f2f99748632401a6114"
+    },
+    {
+      "path": "tools/qa/cxorbia-i3-paired-google.py",
+      "gitBlob": "d81656a27a3ee64561342d4238b94ee0ad312dab",
+      "sha256": "75d2b6ae10220fe2749c21e7116e4f1ad70d4755cde9e3b6cad2f14687557486"
+    },
+    {
+      "path": "tools/qa/cxorbia-i3-reader-stop-google.mjs",
+      "gitBlob": "5c0225e358a0b27f160665eec07643f28d4f0dc3",
+      "sha256": "665c4285f6fe39209bc17f02f2a6113f823df47bfcf4949fe6b0f1e06516afd7"
+    },
+    {
+      "path": "tools/qa/cxorbia-i3-reader-stop-native.mjs",
+      "gitBlob": "9d7d0b3446d5c4ac4944f2e2341c21c1c3b0534f",
+      "sha256": "3e3fd4c9a1c6f37d4bc217195c06b0c0baf94f845e377472cd0593cd7ebfe16b"
+    },
+    {
+      "path": "tools/qa/cxorbia-i3-reader-stop-native.test.mjs",
+      "gitBlob": "5c587496e13d59e7a056c6f0547a75204b848c7c",
+      "sha256": "170f37f7f99ae393746e41ab99b107fc4f35bd2fea683edb1a3bdabfee63caba"
+    },
+    {
+      "path": "tools/qa/cxorbia-i3-e10-paired-rules.test.mjs",
+      "gitBlob": "44a0a2b35fefd89aad721b489f3c78235b0f231c",
+      "sha256": "b2423649c017d32c2495d5019c7d056c769e152e5dee5b44d0d035b5a5f02e37"
+    },
+    {
+      "path": "tools/qa/cxorbia-i3-e10-pair-rollback.test.py",
+      "gitBlob": "31197f5f2062831c94c3bf135b1a326d1cac5080",
+      "sha256": "6144fdd1d01d331c7181cfe8856d08a4fb58514dc1e274b844376e5ac0d33e1e"
+    }
+  ],
+  "localVerification": {
+    "node": "node --test tools/qa/cxorbia-i3-e10-paired-rules.test.mjs tools/qa/cxorbia-i3-reader-stop-native.test.mjs",
+    "nodePass": 31,
+    "python": "python -B tools/qa/cxorbia-i3-e10-pair-rollback.test.py",
+    "pythonPass": 14,
+    "failures": 0,
+    "nativeDefinition": {
+      "steps": 2,
+      "timeoutSeconds": 3600,
+      "machine": "E2_MEDIUM",
+      "productBuild": false,
+      "submitted": false
+    },
+    "syntheticCoverage": [
+      "run-bound envelope and PKCE",
+      "provider endpoint restrictions and independent queue readback",
+      "issuer revocation and rejection",
+      "one-way close latch after transient provider failure",
+      "paired drain and compensation",
+      "monitored funding boundary, fenced activation and one-use claim"
+    ]
+  },
+  "providerMetadata": {
+    "project": "cxorbia-backend-dev",
+    "serviceAccount": "cxorbia-c6-runner-dev@cxorbia-backend-dev.iam.gserviceaccount.com",
+    "serviceAccountNumericId": "112507526829412676643",
+    "inheritedRuntimePrincipal": "firebase-adminsdk-fbsvc@cxorbia-backend-dev.iam.gserviceaccount.com",
+    "inheritedRolesOnRunner": [
+      "Service Account Token Creator",
+      "Service Account User"
+    ],
+    "custodyImplication": "Access restricted only by runner identity does not isolate a provider bearer from the application runtime. Only an encrypted authorization code may enter the dedicated secret; actual tokens are first minted inside the authenticated recovery build.",
+    "matchingSecretMetadata": "dedicated secret absent at readback",
+    "latestGoogleBuild": "abda5252-5455-44d3-b21d-67d76126e1e3",
+    "organizationId": 4090072,
+    "zone": "eu2.make.com",
+    "meter": {
+      "observedAtUtc": "2026-11-28T21:36:14.839Z",
+      "unusedCenticredits": "182100",
+      "automaticPurchasing": false,
+      "paused": false
+    },
+    "readerActive": false,
+    "writerActive": true,
+    "incomplete": {
+      "reader": 0,
+      "writer": 0
+    },
+    "readOnlyScenarioLogQuery": {
+      "queryStartUtc": "2026-11-28T00:00:00Z",
+      "cutUtc": "2026-11-28T21:13Z",
+      "returnedRunning": 0,
+      "returnedWaiting": 0,
+      "more": false,
+      "independentGoogleCredential": false
+    }
+  },
+  "issuer": {
+    "profileResult": "Official EU2 profile redirected to Make sign-in. An eligible registered public OAuth client and redirect for this use have not been verified.",
+    "authenticationAction": "Sign in to the AyS - TyA account in the official Make interface. Do not issue a PAT or start the clock.",
+    "revoke": "https://www.make.com/oauth/v2/revoke",
+    "nativePhysicalProofRequired": [
+      "Google readback of the exact reviewed build and first step public result during its second step",
+      "verified signer and operator-bound custody, access and cleanup",
+      "inactive reader STOP acknowledgement and independent queue observations",
+      "native armed receipt with generation, identity and expiry",
+      "issuer rejects both refresh and access after cleanup; secret disabled and IAM grant absent"
+    ]
+  },
+  "productionOperations": {
+    "candidateAdmissionOwner": "backend/runtime/hr-live-service/hr-read-admission.mjs",
+    "blob": "050a92ad6ef12e2409ccb23fc2072f471478d0ad",
+    "scope": "Five authorized probes only under this decision. Ordinary external/manual refresh and writes require their own existing scoped authority and allocation. Cached read model can serve its confirmed revision. December GT/HN is not established by any receipt from this run.",
+    "coldCostSource": {
+      "path": "docs/checkpoints/CXORBIA_I3_CONTROLLED_WINDOW_COLD_PREFLIGHT_20261127.json",
+      "gitBlob": "32331dbd6677e11315c41dd11fb97323a54be5d9",
+      "sha256": "4ad3a1a8e3f7351f68f99e9bede13f629b3af36c2fd6b3813b6c33c4fd749dff"
+    },
+    "knownRegistry": "4 sheets at previous inventory; revalidate both scope and actual shared debits immediately before mutation",
+    "contingency": "Use the existing authorized operation and the original HR for the actual period until I4. Keep DEV restricted to certification and original route sheets unmodified."
+  },
+  "historicCarry": {
+    "path": "docs/checkpoints/CXORBIA_I3_MONITORED_PREFLIGHT_AND_SCOPED_CARRY_20261128.json",
+    "gitBlob": "90e91ba06dd479432242035fa659c1cae01ea7f9",
+    "sha256": "2b6bf360d323d665fc5b2fba8dd9fc366fab823dfd07015d3b3ce5cacfe36fae"
+  },
+  "physical": {
+    "credentialIssued": false,
+    "armed": false,
+    "credentialDeadline": null,
+    "supervisorBuildId": null,
+    "newPublicationId": null,
+    "paidProbes": 0,
+    "makeExecutionCredits": 0,
+    "recoveryCredits": 0,
+    "readerOrWriterMutations": 0,
+    "iamChanges": 0,
+    "secretChanges": 0,
+    "runtimeChanges": 0,
+    "hostingChanges": 0,
+    "ruleChanges": 0,
+    "newBusinessAcceptances": 0
+  },
+  "nextAction": "Authenticate to the issuer. Verify eligible public client and allowed redirect, authenticated native recipient and independent compensating authority; only then initiate the single bounded mechanism. Preserve the time for revocation, 15-minute operating limit, scoped funding and native receipts.",
+  "I4Authorized": false
+}

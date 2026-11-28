@@ -145,6 +145,28 @@ class ReaderCutoverTest(unittest.TestCase):
                 self.assertTrue(all(call.args[0][:4]==["gcloud","storage","objects","describe"]
                                     for call in fetch.call_args_list))
 
+    def test_monitored_admission_cannot_reopen_a_fenced_window(self):
+        supervisor = "c224138b-49f6-4224-99e8-2b34cc342f9a"
+        control = dict(source=image["productSource"], launchTag="fixture-window", recoveryArm=dict(buildId=supervisor))
+        job = dict(status="WORKING", projectId=paired.project, serviceAccount="projects/"+paired.project+
+                   "/serviceAccounts/cxorbia-c6-runner-dev@"+paired.project+".iam.gserviceaccount.com")
+        grant = {"mapValue":{"fields":{"runId":{"stringValue":run}}}}
+        fields = dict(enabled={"booleanValue":True}, source={"stringValue":control["source"]},
+                      windowId={"stringValue":control["launchTag"]}, expiresAt={"integerValue":"2000"},
+                      grants={"arrayValue":{"values":[grant]*5}})
+        def inspect(row, provider):
+            response = io.BytesIO(json.dumps({"fields":row}).encode())
+            with patch.object(paired, "describe", return_value=provider), patch.object(paired, "output", return_value="fixture"), \
+                    patch("urllib.request.urlopen", return_value=response), patch("time.time", return_value=1):
+                paired.require_monitored_reader_admission(control,run)
+        inspect(fields, job)
+        for delta in ({"readerRecoveryClosed":{"stringValue":"latched"}},{"expiresAt":{"integerValue":"999"}},
+                      {"grants":{"arrayValue":{"values":[grant]*4}}},{"enabled":{"booleanValue":False}}):
+            with self.subTest(delta=delta), self.assertRaisesRegex(RuntimeError,"MONITORED_READER_ADMISSION_CLOSED"):
+                inspect({**fields,**delta},job)
+        with self.assertRaisesRegex(RuntimeError,"RECOVERY_NOT_RUNNING"):
+            inspect(fields,{**job,"status":"CANCELLED"})
+
     def test_wrong_or_stale_make_observation_is_rejected(self):
         original=dict(self.proof)
         for k,value in [("runId","other"),("writerActive",True),("readerPending",1),("availableCenticredits",39499),

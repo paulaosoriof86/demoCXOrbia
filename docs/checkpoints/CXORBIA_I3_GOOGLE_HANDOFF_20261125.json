@@ -1297,6 +1297,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_MONITORED_PREFLIGHT_AND_SCOPED_CARRY_20261128.json",
       "gitBlob": "90e91ba06dd479432242035fa659c1cae01ea7f9",
       "sha256": "2b6bf360d323d665fc5b2fba8dd9fc366fab823dfd07015d3b3ce5cacfe36fae"
+    },
+    "nativeReaderStopControl": {
+      "path": "docs/checkpoints/CXORBIA_I3_NATIVE_READER_STOP_CONTROL_20261128.json",
+      "gitBlob": "435b24b776d409e44951a76dc5dc65a4fc0116c8",
+      "sha256": "12018683d059c9e86674c43f0dc29ea7df2a9cfe032f05f71d5b83355c25f941"
     }
   },
   "lastChromeConnection": {

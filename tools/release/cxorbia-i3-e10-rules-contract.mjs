@@ -77,3 +77,16 @@ export function validateMakeAdmission(observation, now = Date.now()) {
     observation.hrReadAllowance === 90 && observation.restorationReserve === 100 &&
     observation.concurrentWriter === false && observation.f3Debit === 0;
 }
+
+const sortedJson = value => Array.isArray(value) ? value.map(sortedJson) :
+  value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,sortedJson(value[k])])) : value;
+
+export function recoveryBuildSpecDigest(native) {
+  // Hash the full granted execution definition, excluding only provider outputs.
+  const definition = Object.fromEntries(Object.keys(native).sort().filter(key =>
+    !['id','name','projectId','status','statusDetail','createTime','startTime','finishTime','results',
+      'timing','logUrl','warnings','failureInfo','sourceProvenance'].includes(key)).map(key=>[key,native[key]]));
+  if (Array.isArray(definition.steps)) definition.steps = definition.steps.map(step =>
+    Object.fromEntries(Object.entries(step).filter(([key])=>!['timing','pullTiming','status','exitCode'].includes(key))));
+  return createHash('sha256').update(JSON.stringify(sortedJson(definition))).digest('hex');
+}
