@@ -1,0 +1,195 @@
+{
+  "iteration": "I3",
+  "state": "HOLD",
+  "controlParent": "15e389b394f7b3324d2a15f72c35d44a975184f4",
+  "originalContractBindings": {
+    "B07": "0cfaf5ccc49e3aabae8a0f1f68f6ab31566a79ce3ea38828df10e822b3afd464",
+    "D02": "ee1e2966fcdf9891bf5820c0925c1ba4a8222a14874a6dc52d90f2cdd5c04d24",
+    "D03": "0b24bc261c54d41270e885fb074af782d09962d4d8e5e699d535f6d81ecdc7cd",
+    "E09": "2a8e479328db9d37cb508dfebc45523f9429e73d443dae4dd0efc851fe85fec5"
+  },
+  "served": {
+    "sourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
+    "sourceTree": "f3391d57457daacc9dbb9c6a7f158ecb744571b8",
+    "runtimeRevision": "cxorbia-live-hr-dev-00395-lnc",
+    "runtimeDigest": "sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+    "hostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
+    "hostingRelease": "sites/cxorbia-backend-dev/channels/live/releases/1795708904199000",
+    "runId": "6050930a-71a6-46c2-b2bc-9cce75d46099"
+  },
+  "hostingCurrentDifferential": {
+    "path": "app/core/backend-resources.js",
+    "http": 200,
+    "actualBlob": "53e498fe21c5aadc9aa3a736d1bf392a5d4bd299",
+    "expectedBlob": "53e498fe21c5aadc9aa3a736d1bf392a5d4bd299",
+    "integratedBlob": "67b07c8f5bb8912f94c008102c7894da70df2d31"
+  },
+  "integratedSource": {
+    "sha": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
+    "tree": "f14b0b871c123ff8ea57f698970583aa1532f738",
+    "previousSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "reservationAndDocumentCommit": "4938b22199dd49f747b34f2ce18d8e8c151c73ea",
+    "reservationAndDocumentTree": "23119d177344ac0ab9cf9560a6e46f8933e5ae4c",
+    "changedPaths": [
+      "app/adapters/cxorbia-command-adapter-v1.js",
+      "app/adapters/cxorbia-cxdata-command-boundary-v1.js",
+      "app/adapters/tya-ab-cumulative-composition-v1.js",
+      "app/adapters/tya-canonical-reservations-guard-v2.js",
+      "app/core/backend-bulletins.js",
+      "app/core/backend-resources.js",
+      "app/modules/cert.js",
+      "app/modules/cliente-extra.js",
+      "app/modules/marketing.js",
+      "app/modules/reservas.js",
+      "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
+      "backend/runtime/hr-live-service/test/cxorbia-client-collaboration-provider.test.mjs"
+    ],
+    "imageDigest": null,
+    "releasePinChanged": false,
+    "rulesBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+    "rulesSha256": "751b1074d76704a972926dcf6df8593c30ac19c5baf7a2d87d71f8b6bb52b22d"
+  },
+  "priorPhysicalImage": {
+    "path": "docs/checkpoints/CXORBIA_I3_GOOGLE_IMAGE_BUILD_ABDA5252_20261127.json",
+    "gitBlob": "2592b7eb7d6c5e4216c243a61af45b8c71f72b4e",
+    "sha256": "8ed71ef2d3f03b72475640021ab68c6c15f5cb85c3aef77fe620ea5ad66608ea"
+  },
+  "B07_D02": {
+    "priorEvidence": {
+      "path": "docs/checkpoints/CXORBIA_I3_D02_E09_SERVED_CLAUSES_20261128.json",
+      "gitBlob": "f666f137b651dde73478d9c0b64889a783f8fbbc",
+      "sha256": "e7e1c7f8e9124323531cdf6bcf472bfbf924d2bdfddc5427a651e05733b32bb6"
+    },
+    "reservationCasesPreserved": 12,
+    "applicationCasesPreserved": 4,
+    "D02CasesPreserved": 5
+  },
+  "E09": {
+    "classification": "FUNCTIONAL_DEFECT",
+    "correction": "Calendar updates use the existing scoped resources authority with version checks and a server read. Service requests extend the existing client collaboration command, audit and bulletin readback. Only verified receipts enable a success notification.",
+    "exercise": "JSDOM forms and handlers; separate Firebase Web compat 10.12.5 clients with synthetic emulator claims; native Firestore Emulator with exact product rules; operational provider selected through the product dispatcher. No deployed-browser or real Firebase sign-in claim.",
+    "ruleFile": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+    "result": {
+      "calendar": {
+        "createFromForm": true,
+        "secondSdkSession": true,
+        "serverReadback": true,
+        "replayVersion": 1,
+        "editVersion": 2,
+        "staleUpdateRejected": true,
+        "softDeleteVerified": true
+      },
+      "service": {
+        "createFromForm": true,
+        "ack": true,
+        "secondSdkSession": true,
+        "independentReadback": true,
+        "pendingInSecondSession": true,
+        "replayWrites": 0,
+        "otherClientRecords": 0,
+        "failedAckKeepsForm": true,
+        "residualInsightsPreserved": true
+      },
+      "ownedFixtureRemoved": true
+    },
+    "priorDecision": {
+      "path": "docs/checkpoints/CXORBIA_I3_D02_E09_SERVED_CLAUSES_20261128.json",
+      "gitBlob": "f666f137b651dde73478d9c0b64889a783f8fbbc",
+      "sha256": "e7e1c7f8e9124323531cdf6bcf472bfbf924d2bdfddc5427a651e05733b32bb6"
+    },
+    "businessCommunicationsSent": 0,
+    "physicalDevAcceptance": false
+  },
+  "D03": {
+    "contract": "Quince preguntas válidas, distintas y revisables desde texto válido; persistencia pending_review con ACK; un fallo de entrada se distingue del modelo.",
+    "generationReceipt": {
+      "path": "CXORBIA_I3_D03_LIVE_FRESH_15Q_RUN1778_2026-10-17.json",
+      "gitBlob": "450209cdc91f5264a1d9df304d886bf6fc615d72",
+      "sha256": "6e4c551ebc674c09b49c1e404fa9c4a05b6812f0a675dda5dfac9a7ea6596f40",
+      "scope": "Real Vertex15questions/15page references,2providerwrites,durable readback,zero-write replay,exact cleanup; no legacy bank reuse"
+    },
+    "result": {
+      "runId": 39092197485,
+      "runNumber": 1778,
+      "jobId": 117571185452,
+      "sourceSha": "d1cfb37774c4107bd9a6072694eb9250041ca5b8",
+      "tree": "60d6309c3875dedec1b17eac25a111a808235a9e",
+      "runtimeRevision": "cxorbia-live-hr-dev-00310-lph",
+      "hostingVersion": "sites/cxorbia-backend-dev/versions/1594bc4158643284",
+      "artifactDigest": "sha256:a4489a9978556ef1ea6ed0ef0f11b34dca218a55826971f98365046dc0e5680e",
+      "questions": 15,
+      "pageReferences": 15,
+      "firstProviderWrites": 2,
+      "replayProviderWrites": 0,
+      "durableReadback": true,
+      "idempotentReplay": true,
+      "cleanup": {
+        "qaResourceRemoved": true,
+        "qaReceiptRemoved": true,
+        "originalBankUntouched": true
+      }
+    },
+    "nativeCheckedProducer": {
+      "gitBlob": "0ca1b16a2be8b34cb3a85735418e4d86160a105a",
+      "checks": [
+        "document bytes and extraction quality",
+        "15 answers with four options, explanation and page",
+        "first provider ACK",
+        "committed receipt and pending_review original document hash",
+        "replay retained version and content revision",
+        "owned fixture cleanup"
+      ]
+    },
+    "providerValidator": {
+      "path": "backend/runtime/hr-live-service/certification-runtime.mjs",
+      "originalBlob": "f13f39c43e8a7d12f9c90a1dc1218f8735be3a3b",
+      "integratedBlob": "190e87fb97a8c60ee89b625470595ec2008fa900",
+      "distinctness": "generateBank validates normalized question set and rejects duplicated question stems before persisting"
+    },
+    "sourceFailureDifferential": {
+      "status": 400,
+      "code": "AI_INPUT_SOURCE_TEXT_REQUIRED",
+      "committed": false,
+      "providerAck": false,
+      "dbAccess": 0
+    },
+    "modelFailureReceipt": "CXORBIA_I3_D03_PROVIDER_502_DIAGNOSTIC_2026-10-17.json",
+    "reviewableStatus": "pending_review",
+    "acceptance": "HISTORICAL_PROVIDER_CLAUSES_LINKED_TO_FROZEN_CONTRACT",
+    "currentArtifactTerminal": false,
+    "remaining": "Current artifact owner/dependency carry and typed C3 task binding. D02 frontend owner has changed."
+  },
+  "makeRegistration": {
+    "officialReceipt": {
+      "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+      "gitBlob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
+      "sha256": "3bf9aeba3059d5cf037eca8a030f85163487e68a78f122730eb9e1f44aa2168f"
+    },
+    "submitted": true,
+    "approvalVerified": false,
+    "credentialVerified": false
+  },
+  "publicationIsolation": {
+    "owners": {
+      "tools/qa/cxorbia-i3-paired-google.py": "d81656a27a3ee64561342d4238b94ee0ad312dab",
+      "tools/release/cxorbia-corte6-firestore-rules-deploy.mjs": "60a2fb07c03385095d043b7fc0c7420f9bc9cce4",
+      "tools/release/cxorbia-i3-update-dev-runtime.sh": "dad24593a46f96b1aebedb61273065da60fb8fd8"
+    },
+    "job": "vrm154-156-dev-materialization",
+    "finding": "Focal reader-funding receipt precedes rules apply. The runtime owner updates the live service and the publisher requires 100% traffic before Hosting and the drain. No isolated revision entry point was present in this job. The current focal_rules selector is bound to the prior approved source. Repointing the SHA alone skips the rule transition.",
+    "isolatedCloudRunStageProven": false,
+    "rollback": "Existing paired compensation and guarded E10 rules retained. No component was exposed. An isolated revision would require same-job authority, no invokable public route, proof of denied external admission and restricted data access before testing; dispose only that revision after verification.",
+    "next": "Use the single integrated source for the next physical release after exact image/rules/authority reconciliation. No monitored-window authority transferred to this source."
+  },
+  "outcome": {
+    "newNativeDevDeploys": 0,
+    "newC3TerminalTasks": 0,
+    "makeScenarioInvocations": 0,
+    "makeCreditsFromThisExercise": 0,
+    "C3": "HOLD",
+    "Gate20": "HOLD",
+    "Gate21": "HOLD",
+    "I4Authorized": false,
+    "production": false
+  }
+}

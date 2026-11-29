@@ -389,7 +389,7 @@
         "differentDenominator": true,
         "evidence": {
           "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-          "gitBlob": "40d786de08fb07f77adb775d5dcb745509a3c9f9",
+          "gitBlob": "3838f785e44a00c69612573b52d43925fac9a9ab",
           "runId": 44826503959,
           "sourceSha": "ea0def43f653b014a271d7404df5604f2a9e2805",
           "scope": "SIX_MATCH_RETAINED_PREDECESSOR_C3__NEW_SOURCE_HOSTING_VERIFIED_C3_PENDING"
@@ -2766,7 +2766,7 @@
   },
   "moduleTruthAuthority": {
     "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-    "gitBlob": "40d786de08fb07f77adb775d5dcb745509a3c9f9"
+    "gitBlob": "3838f785e44a00c69612573b52d43925fac9a9ab"
   },
   "cumulativeControlReconciliationRun1797": {
     "receiptPath": "CXORBIA_I3_RUN1797_RECONCILIATION_CLIENT_PORTAL_HUMAN_2026-10-18.json",
@@ -4833,7 +4833,7 @@
   "activeShockModuleTruth": {
     "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "matrixPath": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-    "matrixBlob": "40d786de08fb07f77adb775d5dcb745509a3c9f9",
+    "matrixBlob": "3838f785e44a00c69612573b52d43925fac9a9ab",
     "classificationCounts": {
       "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E": 8,
       "MATCH": 6,
@@ -6798,11 +6798,11 @@
     "descriptor": "CXORBIA_I3_CANONICAL_CANDIDATE_DESCRIPTOR_2026-09-24.json",
     "matrix": {
       "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-      "gitBlob": "40d786de08fb07f77adb775d5dcb745509a3c9f9"
+      "gitBlob": "3838f785e44a00c69612573b52d43925fac9a9ab"
     },
     "ledger": {
       "path": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
-      "gitBlob": "c7da044219fe6245e219b6b01a645825953efe45"
+      "gitBlob": "a411b8a8f3bbed6a3bef9efe99ba586127875d6a"
     },
     "receipt": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2676_C3_PAIRED_DEV_AUDIT_20261122.json",
@@ -7684,7 +7684,7 @@
     "production": false
   },
   "findingsLedgerPath": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
-  "findingsLedgerExpectedGitBlob": "c7da044219fe6245e219b6b01a645825953efe45",
+  "findingsLedgerExpectedGitBlob": "a411b8a8f3bbed6a3bef9efe99ba586127875d6a",
   "nextFindingId": "VRM-380",
   "g03CrmCompositionProviderParity20261101": {
     "findingId": "VRM-295",
@@ -11279,7 +11279,7 @@
       "production": false
     }
   },
-  "moduleTruthExpectedGitBlob": "40d786de08fb07f77adb775d5dcb745509a3c9f9",
+  "moduleTruthExpectedGitBlob": "3838f785e44a00c69612573b52d43925fac9a9ab",
   "d08AcademyDispatchSourceProof": {
     "path": "docs/checkpoints/CXORBIA_I3_D08_ACADEMY_DISPATCH_SOURCE_PROOF_20261107.json",
     "gitBlob": "2ad9d960cb958e84368cbbd70a7e9f2fb7864d3f",
@@ -13369,7 +13369,11 @@
     "actualCertificationsUnchanged": true
   },
   "activeBlocker": "AUTH_FAILURE_INDEPENDENT_READER_CUSTODY_AND_PROVIDER_STOP_UNVERIFIED",
-  "currentReaderRecoveryAuthorization": {"path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json", "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b", "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"},
+  "currentReaderRecoveryAuthorization": {
+    "path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json",
+    "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b",
+    "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"
+  },
   "v597QaVoidCanonicalContinuity": {
     "path": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V597_2026-11-08.json",
     "gitBlob": "e77a25664f5d75e9f9d75985b833111f75a97fb6",
@@ -28940,8 +28944,8 @@
   },
   "currentCumulativeTaskEvidenceMap": {
     "path": "docs/checkpoints/CXORBIA_I3_C_D_CUMULATIVE_EVIDENCE_MAP_20261125.json",
-    "gitBlob": "5041084c551bfc291f0654cf0f041139be04a6f2",
-    "sha256": "b69b95c412e173bd1dc217f80c84039e471652b3eb7332b3293032ec23e183b6",
+    "gitBlob": "885e06020375c715db9d0a7ed0c3d478c9ada47f",
+    "sha256": "e1d5cab5fd0d58fed06f79a1c5221df597e73ccf0386a39981b7867c70c61173",
     "taskCount": 18,
     "scope": "DOCUMENTARY_CROSSWALK_NOT_FUNCTIONAL_RECEIPT",
     "newFunctionalPasses": 0,
@@ -29435,6 +29439,11 @@
         "replayWrites": 0,
         "bankOperations": 0
       }
+    },
+    "latestIntegratedScopedResult": {
+      "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+      "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+      "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
     }
   },
   "currentMonitoredDevWindow": {

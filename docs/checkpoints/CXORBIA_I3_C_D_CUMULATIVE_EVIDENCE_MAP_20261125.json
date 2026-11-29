@@ -278,6 +278,11 @@
       },
       "candidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
       "fullDomain": false
+    },
+    "d03OriginalRun1778Adjudicated": {
+      "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+      "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+      "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
     }
   },
   "tasks": [
@@ -530,13 +535,15 @@
       "evidenceRefs": [
         "d03",
         "d01",
-        "currentTasks"
+        "currentTasks",
+        "d03OriginalRun1778Adjudicated"
       ],
       "preservedEvidenceScope": [
-        "Real Vertex15distinct questions with15references; durable readback,2firstwrites,zero-write replay and cleanup; taskProgress preserves live E2E pass."
+        "Real Vertex15distinct questions with15references; durable readback,2firstwrites,zero-write replay and cleanup; taskProgress preserves live E2E pass.",
+        "RUN1778 linked to frozen D03. Exact validated source, fifteen distinct grounded questions, durable pending_review, first ACK, zero-write replay and owned cleanup. RUN1768 identifies a provider 502 after valid input. The integrated source rejects invalid input before database or provider access."
       ],
       "remainingOrMappingBoundary": [
-        "No new generation/replacement-bank request; pending_review/source validation must be tied to original immutable D03 contract/result when machine-normalizing complete task."
+        "Historical native clauses adjudicated. Current C3 requires the certified artifact or verified owner/dependency carry with typed contract binding. The original D01 and D02 dependencies remain applicable."
       ],
       "newPassGranted": false
     },

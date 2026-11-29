@@ -1327,6 +1327,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_D02_E09_SERVED_CLAUSES_20261128.json",
       "gitBlob": "f666f137b651dde73478d9c0b64889a783f8fbbc",
       "sha256": "e7e1c7f8e9124323531cdf6bcf472bfbf924d2bdfddc5427a651e05733b32bb6"
+    },
+    "integratedB07D02E09AndAdjudicatedD03": {
+      "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+      "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+      "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
     }
   },
   "lastChromeConnection": {
@@ -1365,6 +1370,18 @@
         "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
         "gitBlob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
         "sha256": "3bf9aeba3059d5cf037eca8a030f85163487e68a78f122730eb9e1f44aa2168f"
+      },
+      "pendingArtifactReconciliation": {
+        "receipt": {
+          "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+          "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+          "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
+        },
+        "source": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
+        "tree": "f14b0b871c123ff8ea57f698970583aa1532f738",
+        "activeWindowSpent": false,
+        "sourceHasImage": false,
+        "controlOwnerSelection": "The exact integrated product commit is reachable through the second parent. Served and authorized-image owner selections remain pinned until the replacement image and release authority are reconciled."
       }
     },
     "recoveryOnReconnect": {
@@ -1385,9 +1402,9 @@
       "gitBlob": "664aa539f006078f597b7d7413c9bb7779f64eb7",
       "sha256": "acfb9c5fa44edf577d078fdaacaceec362a2c31cdeda42c73b06652eb14e4a6d",
       "latestScopedResult": {
-        "path": "docs/checkpoints/CXORBIA_I3_D02_E09_SERVED_CLAUSES_20261128.json",
-        "gitBlob": "f666f137b651dde73478d9c0b64889a783f8fbbc",
-        "sha256": "e7e1c7f8e9124323531cdf6bcf472bfbf924d2bdfddc5427a651e05733b32bb6"
+        "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+        "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+        "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
       }
     }
   },

@@ -64779,8 +64779,8 @@
   },
   "currentCumulativeTaskEvidenceMap": {
     "path": "docs/checkpoints/CXORBIA_I3_C_D_CUMULATIVE_EVIDENCE_MAP_20261125.json",
-    "gitBlob": "5041084c551bfc291f0654cf0f041139be04a6f2",
-    "sha256": "b69b95c412e173bd1dc217f80c84039e471652b3eb7332b3293032ec23e183b6",
+    "gitBlob": "885e06020375c715db9d0a7ed0c3d478c9ada47f",
+    "sha256": "e1d5cab5fd0d58fed06f79a1c5221df597e73ccf0386a39981b7867c70c61173",
     "taskCount": 18,
     "scope": "DOCUMENTARY_CROSSWALK_NOT_FUNCTIONAL_RECEIPT",
     "newFunctionalPasses": 0,
@@ -65305,6 +65305,11 @@
         "replayWrites": 0,
         "bankOperations": 0
       }
+    },
+    "latestIntegratedScopedResult": {
+      "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+      "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+      "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
     }
   },
   "currentMonitoredDevWindow": {
