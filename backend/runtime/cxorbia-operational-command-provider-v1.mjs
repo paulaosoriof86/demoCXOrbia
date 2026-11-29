@@ -1139,7 +1139,8 @@ async function transactionExecute(db,command,actor,hrSnapshot,hrRevision,hrField
       if(resource.periodId&&str(resource.periodId)!==command.periodId)throw new Error('OPS_RESOURCE_PERIOD_MISMATCH');
       const roles=arr(resource.visibleRoles).map(str);if(resource.targetAll!==true&&!roles.includes('shopper'))throw new Error('OPS_RESOURCE_SHOPPER_VISIBILITY_DENIED');
       const revision=str(resource.contentRevision||resource.version||resource.updatedAt||'source-current');
-      if(str(payload.resourceRevision)&&str(payload.resourceRevision)!==revision)throw new Error('OPS_RESOURCE_REVISION_CONFLICT');
+      if(!str(payload.resourceRevision))throw new Error('OPS_RESOURCE_REVISION_REQUIRED');
+      if(str(payload.resourceRevision)!==revision)throw new Error('OPS_RESOURCE_REVISION_CONFLICT');
       const visitKeys=[resolved.logicalVisitId,resolved.durableVisitId,v.id,v.visitId,v.hrRowId].filter(Boolean).map(str);
       if([resource.visitaId,resource.visitId,resource.assignedVisitId].filter(Boolean).some(id=>!visitKeys.includes(str(id))))throw new Error('OPS_RESOURCE_VISIT_SCOPE_MISMATCH');
       const receiptKey=sha([command.tenantId,command.projectId,command.periodId,actor.shopperId,visitId,resourceId,revision]).slice(0,36),readAt=str(payload.readAt)||now();
