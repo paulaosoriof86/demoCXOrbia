@@ -1365,6 +1365,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
       "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
       "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+    },
+    "d07GoogleImage": {
+      "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+      "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+      "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
     }
   },
   "lastChromeConnection": {
@@ -1377,13 +1382,13 @@
   "next": {
     "finance": "Preserve the two-session C09/C10 Finance UI, XLSX and PDF proof on the predecessor. Cover remaining roles, liquidation and HR-bound KPIs.",
     "academy": "25 scoped obligations consumed; retire this native request. Honor remaining original process clauses.",
-    "deployment": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "deployment": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "production": "Require I3 GO and Paula approval of the exact I4 artifact.",
     "f3": "Preserve the GT escenario L2 focal certification on the d727 pair and its completed cleanup. Continue only the outstanding original B14/F3 clauses. The two physical PATCHes, independent reads, replays, rejections and cleanup are sealed for this attempt.",
     "googleExecution": {
       "project": "cxorbia-backend-dev",
       "job": "vrm154-156-dev-materialization",
-      "imageReceipt": null,
+      "imageReceipt": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
       "servedReceipt": "docs/checkpoints/CXORBIA_I3_GOOGLE_BUILD_6050930a-71a6-46c2-b2bc-9cce75d46099_AUTOMATIC_DEV_RECEIPT.json",
       "launchTag": null,
       "preflight": "docs/checkpoints/CXORBIA_I3_CONTROLLED_WINDOW_STAGE_READBACK_20261127.json",
@@ -1406,20 +1411,20 @@
       },
       "pendingArtifactReconciliation": {
         "receipt": {
-          "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
-          "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
-          "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+          "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+          "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+          "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
         },
         "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
         "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
-        "sourceHasImage": false,
+        "sourceHasImage": true,
         "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
-        "digest": null,
+        "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
         "activeWindowSpent": false,
-        "authorizedScope": "IMAGE_PREPARATION_ONLY",
+        "authorizedScope": "IMAGE_VERIFIED_AWAITING_DIGEST_RATIFICATION",
         "pairedReleaseAuthorizedForDigest": false,
         "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
-        "next": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold."
+        "next": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits."
       },
       "priorUnusedImageRequest": {
         "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
@@ -1458,9 +1463,9 @@
       "gitBlob": "37e41fe9467a464f36884d23e0d9775420c211e6",
       "sha256": "2026eaf559bbef26cad30462db0cd4022cf521f8101a7a15a9b5cbddbeabfdd2",
       "latestScopedResult": {
-        "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
-        "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
-        "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+        "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+        "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+        "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
       },
       "decemberOriginalWorkbookAccess": {
         "contract": "B11/B12/B14",

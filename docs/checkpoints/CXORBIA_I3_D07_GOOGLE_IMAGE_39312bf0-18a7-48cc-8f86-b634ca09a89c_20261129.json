@@ -1,0 +1,52 @@
+{
+  "iteration": "I3",
+  "decision": "PASS_ISOLATED_D07_IMAGE",
+  "sourceReceipt": {
+    "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
+    "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
+    "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+  },
+  "nativeReceipt": {
+    "native": {
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+      "build": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+      "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-50dbfaefe8fb-google-1795976631378295",
+      "status": "SUCCESS",
+      "registryVerified": true,
+      "completedAt": "2026-11-29T18:24:54.362703Z",
+      "sourceArchiveSHA256": "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5",
+      "nativeSource": "gs://cxorbia-backend-dev_cloudbuild/source/1795976635.986217-e660247b1a094d1285179c4b40ac593e.tgz#1795976636173868",
+      "canonicalSource": "gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/sources/50dbfaefe8fb9cda70bb763902cbeaa2409a1e12/499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5.tgz#1795976631378295",
+      "sourceBytesMatch": true,
+      "rulesGitBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
+      "rulesSHA256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+      "test": {
+        "scope": "D07.missing-revision",
+        "decision": "PASS",
+        "actual": {
+          "ok": false,
+          "code": "OPS_RESOURCE_REVISION_REQUIRED",
+          "writes": 0,
+          "receipts": 0,
+          "revision": null,
+          "visitVersion": 1,
+          "replayWrites": 0,
+          "replay": false
+        }
+      },
+      "provider": "unmodified image, no network, in-memory synthetic transaction",
+      "served": false,
+      "makeCalls": 0
+    },
+    "uri": "gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/39312bf0-18a7-48cc-8f86-b634ca09a89c/d07-readback.json#1795976865122306",
+    "sha256": "5148f0ff4d0be4508c3e91237b1d7a58eb99000f44e9d3ef33a50134bee1ce7f"
+  },
+  "scope": "Exact image with synthetic transaction double, network disabled. Served D07 ACK pending.",
+  "pairedReleaseAuthorizedForDigest": false,
+  "monitoredWindowUsed": false,
+  "newFullTaskClosures": [],
+  "I3": "HOLD",
+  "I4Authorized": false
+}

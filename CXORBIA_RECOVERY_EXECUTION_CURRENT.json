@@ -389,7 +389,7 @@
         "differentDenominator": true,
         "evidence": {
           "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-          "gitBlob": "90db31f944c6116687552cc46cc11d042d4613ac",
+          "gitBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005",
           "runId": 44826503959,
           "sourceSha": "ea0def43f653b014a271d7404df5604f2a9e2805",
           "scope": "SIX_MATCH_RETAINED_PREDECESSOR_C3__NEW_SOURCE_HOSTING_VERIFIED_C3_PENDING"
@@ -1138,7 +1138,7 @@
         "productionChanged": false
       }
     },
-    "immediateAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "immediateAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "latestModuleCertificationReceipt": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
       "gitBlob": "710bfcc03e10070cd365d90ed52ff71f26bc72ff",
@@ -1289,7 +1289,7 @@
       "G20",
       "G21"
     ],
-    "immediateAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "immediateAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "noProduction": true,
     "latestFunctionalReadback": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
@@ -1963,7 +1963,7 @@
     "evolution": 6
   },
   "historicalNextExactActionPreS1": "S1 read-only reason/alias cohort classification, implement legacy-compatible deterministic normalizer in provider owner and bridge, run bounded GT/HN/history/Auth fixtures. Existing DEV serial materialization only after source QA; verify Stiven/Julissa Shopper role post-fix.",
-  "nextExactAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+  "nextExactAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
   "previewPolicy": "Per-block scoped live proof and served-byte readback before invitation; persist explicit Paula approval by owners/dependencies/config/artifact. No generic old DEV URL is a new corrected preview.",
   "reportEachBlock": [
     "iteration",
@@ -2766,7 +2766,7 @@
   },
   "moduleTruthAuthority": {
     "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-    "gitBlob": "90db31f944c6116687552cc46cc11d042d4613ac"
+    "gitBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005"
   },
   "cumulativeControlReconciliationRun1797": {
     "receiptPath": "CXORBIA_I3_RUN1797_RECONCILIATION_CLIENT_PORTAL_HUMAN_2026-10-18.json",
@@ -4833,7 +4833,7 @@
   "activeShockModuleTruth": {
     "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "matrixPath": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-    "matrixBlob": "90db31f944c6116687552cc46cc11d042d4613ac",
+    "matrixBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005",
     "classificationCounts": {
       "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E": 8,
       "MATCH": 6,
@@ -6798,11 +6798,11 @@
     "descriptor": "CXORBIA_I3_CANONICAL_CANDIDATE_DESCRIPTOR_2026-09-24.json",
     "matrix": {
       "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-      "gitBlob": "90db31f944c6116687552cc46cc11d042d4613ac"
+      "gitBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005"
     },
     "ledger": {
       "path": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
-      "gitBlob": "706611f71c1223b392523d5d4dceffc1c2391b9f"
+      "gitBlob": "a286f0839496dc4d2b222b788e3c57cd1387225e"
     },
     "receipt": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2676_C3_PAIRED_DEV_AUDIT_20261122.json",
@@ -7191,7 +7191,7 @@
     "i4Authorized": false
   },
   "previousExactNextActionBeforeRun2146": "NEW REAL CHROME SHOPPER ROLE E2E 2026-11-04: Stiven and Julissa login PASS. Julissa profile 10 visits/9 realized/9 submitted/7 paid, Nov active 1, Oct benefits Q205, cert valid. Stiven Admin canonical 10 vs Shopper profile/Mis Visitas/Mis Beneficios 0 reproducible crossmodule P0 MAPPING_FAILURE suspected; exact Auth→canonical alias→HR visit owner not yet proven. Julissa future Nov assigned appears in Oct history. Protected PDF read fails on isolated firebaseapp.com origin; same-origin web.app reproof required. Receipt docs/checkpoints/CXORBIA_I3_REAL_SHOPPER_STIVEN_JULISSA_ROLE_READBACK_20261104.json. Keep I3 HOLD, 5/21 MATCH, Gate20/21 HOLD, no I4 authorization, do not remerge or reset credentials. Next: prove Stiven exact crosswalk and repair one P0 owner with same-artifact QA then recheck canonical 21 module matrix. PRIOR COMPLETED CONTEXT PRESERVED: I3 HOLD 5/21 MATCH. VRM-303 single source bc685392 canonical CI run 41819202716 PASS, DEV Hosting run 41819336084 exact 11 files PASS version aed73e33f55ce916 (previous b163f88f064004e9), live Admin 94 active tile = 94 modal; visible 211=94+117, review 22, technical identity cases/aliases 275 (not 275 people/fusions); Stiven merge provider ACK, canonical profile 10 visits (9 realized, 1 ongoing). Shopper role post-merge login and Julissa pattern login still PENDING; do not reset or remerge without demonstrated AUTH_FAILURE. OCT #728 agendada, #727 realizada sin cuestionario, #733 fuera de rango, no HR-managed edits. NOV 44 visits, 26 assigned, 18 unassigned. Approved fusion cohort historical 32/83 verified, 51/83 pending; Stiven separately approved ACK, no automatic cohort recount claim. G03 historical DEV Hosting 231186c337bcd0ba verified prior only; current DEV aed73e33f55ce916, same Cloud Run revision. Independent HR live revision parity and finanzas provider/payment ACK HOLD. Continue exact role Admin/Shopper/Cliente E2E, current HR revision readback and remaining modules; Gate20/21 HOLD, I4 not authorized, production DO_NOT_TOUCH. ACTUALIZACIÓN VRM-304 04/11: source focal adjudicated-supersession 64/64 PASS, composicion 616 visitas x3 PASS; DEV y HR live mismo revision, Shopper Stiven/Julissa y beneficios/documento aún pendientes. I3 HOLD 5/21, Gate20/21 HOLD; G03 y finanzas siguen en plan congelado.",
-  "exactNextAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+  "exactNextAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
   "previousExecutionReceiptBeforeRun1983Seal": {
     "path": "CXORBIA_I3_RUN1852_POST_DEPLOY_CONSISTENCY_SEAL_2026-10-24.json",
     "kind": "RUN1852_SOURCE_F283_DEV_PASS_ADMIN_THREE_VISIT_UI_PASS_DURABLE_HR_OPERATIONAL_PARITY_P0_OPEN",
@@ -7281,7 +7281,7 @@
       "FINANCE_SECOND_ADVANCE_METADATA",
       "A08_HN_PASSWORD"
     ],
-    "exactPending": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "exactPending": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "production": false
   },
@@ -7684,7 +7684,7 @@
     "production": false
   },
   "findingsLedgerPath": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
-  "findingsLedgerExpectedGitBlob": "706611f71c1223b392523d5d4dceffc1c2391b9f",
+  "findingsLedgerExpectedGitBlob": "a286f0839496dc4d2b222b788e3c57cd1387225e",
   "nextFindingId": "VRM-380",
   "g03CrmCompositionProviderParity20261101": {
     "findingId": "VRM-295",
@@ -11279,7 +11279,7 @@
       "production": false
     }
   },
-  "moduleTruthExpectedGitBlob": "90db31f944c6116687552cc46cc11d042d4613ac",
+  "moduleTruthExpectedGitBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005",
   "d08AcademyDispatchSourceProof": {
     "path": "docs/checkpoints/CXORBIA_I3_D08_ACADEMY_DISPATCH_SOURCE_PROOF_20261107.json",
     "gitBlob": "2ad9d960cb958e84368cbbd70a7e9f2fb7864d3f",
@@ -29441,9 +29441,9 @@
       }
     },
     "latestIntegratedScopedResult": {
-      "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
-      "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
-      "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+      "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+      "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
     }
   },
   "currentMonitoredDevWindow": {

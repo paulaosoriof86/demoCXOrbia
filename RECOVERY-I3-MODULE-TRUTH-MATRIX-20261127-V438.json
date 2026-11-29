@@ -108,7 +108,7 @@
     "predecessorProductSourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
     "authorityState": "SOURCE_ONLY_PROVEN_PENDING_RUNTIME_AND_HOSTING_DEV",
     "state": "HOLD_I3_GTHN_PENDING_DEV",
-    "message": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "message": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "production": false,
     "sourceProofReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
     "sourceProofReceiptBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
@@ -38437,7 +38437,7 @@
     "gate21AfterFullHuman": true,
     "cacheRuntimeFailClosed": true
   },
-  "nextExactAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+  "nextExactAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
   "moduleTruthCorrection": {
     "cause": "MAPPING_FAILURE: August-04 manifest carried 14 historical blob identities that do not equal the accepted F9 tree; run 179 correctly exposed two first mismatches before build.",
     "run179": {
@@ -49179,7 +49179,7 @@
     "production": false
   },
   "updatedAt": "2026-11-27T09:13:10.106Z",
-  "exactNextAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+  "exactNextAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
   "historicalActiveHeadersBeforeRun2263": {
     "currentActionReconciliation": {
       "sourceSha": "6f87531de198186ad8277564beb380cf94a09488",
@@ -64136,7 +64136,7 @@
       "FINANCE_SECOND_ADVANCE_METADATA",
       "A08_HN_PASSWORD"
     ],
-    "exactPending": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "exactPending": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "production": false
   },
@@ -64238,7 +64238,7 @@
       "G20",
       "G21"
     ],
-    "immediateAction": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
+    "immediateAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "noProduction": true,
     "latestFunctionalReadback": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
@@ -65307,9 +65307,9 @@
       }
     },
     "latestIntegratedScopedResult": {
-      "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
-      "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
-      "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+      "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+      "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
     }
   },
   "currentMonitoredDevWindow": {
