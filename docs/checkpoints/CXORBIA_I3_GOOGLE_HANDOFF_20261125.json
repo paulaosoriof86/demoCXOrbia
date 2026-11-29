@@ -1332,6 +1332,24 @@
       "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
       "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
       "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
+    },
+    "integratedReleaseIsolationLiveReadback": {
+      "provider": "Google Cloud Console, authenticated read-only",
+      "localDate": "2026-11-28",
+      "project": "cxorbia-backend-dev",
+      "region": "us-central1",
+      "service": "cxorbia-live-hr-dev",
+      "revisionHistory": "cxorbia-live-hr-dev-00395-lnc receives 100% (latest); prior 00394-hdd receives 0%. The active row offers Add revision tags.",
+      "serviceSecurity": "Require authentication / IAM selected. Google explicitly reports this service is public because allUsers has permission. No IAM change.",
+      "implication": "A revision tag has an independent URL. Zero percent of the main route does not prove non-invokability or deny application side effects. A zero-traffic untagged revision alone cannot prove browser acceptance.",
+      "stageIsolated": false,
+      "rulesChanged": false,
+      "trafficChanged": false,
+      "newHostingVersion": false,
+      "imageBuildDispatched": false,
+      "handoffSource": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
+      "physicalAuthorization": "Original 7f78 / abda5252 one-use paid window remains unspent. A replacement digest and a different materialization scope require focal reconciliation.",
+      "serviceConsole": "https://console.cloud.google.com/run/detail/us-central1/cxorbia-live-hr-dev/revisions?project=cxorbia-backend-dev"
     }
   },
   "lastChromeConnection": {
