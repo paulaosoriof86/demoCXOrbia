@@ -95,7 +95,7 @@
       if(!['super','admin','ops','coordinador','shopper','cliente','client'].includes(actor.role))return{ok:false,code:'COMMAND_ACADEMY_LEARNER_ROLE_DENIED'};
       return{ok:true}; // Provider binds the owner to the verified token, never the payload.
     }
-    const clientEntity={'client.nps.submit':'clientNps','client.note.create':'clientNote','client.meeting.request':'clientMeeting'}[command.commandType];
+    const clientEntity={'client.nps.submit':'clientNps','client.note.create':'clientNote','client.meeting.request':'clientMeeting','client.service.request':'clientServiceRequest'}[command.commandType];
     if(clientEntity){
       const auth=currentAuthContext();
       if(!auth||auth.authenticated!==true||!['cliente','client'].includes(str(auth.role))||str(auth.authNamespace)!=='staff'||CX.session?.user?.clientPreviewReadOnly===true)return{ok:false,code:'COMMAND_CLIENT_SELF_REQUIRED'};

@@ -409,7 +409,7 @@ CX.module('cli_programa', ({ui})=>{
 });
 
 /* ============== Servicios & Add-ons (marketplace) ============== */
-CX.module('cli_market', ({ui})=>{
+CX.module('cli_market', ({data,ui})=>{
   const C=CX.clienteData;
   const DET={
     'Investigación de mercados':{como:'Diseñamos y ejecutamos estudios ad-hoc (paneles, encuestas cuanti/cuali, focus groups) y los cruzamos con tus datos de mystery shopping para una lectura 360°.',valor:['Decisiones con evidencia, no intuición','Mismo proveedor que ya conoce tu marca','Resultados en tableros, no en PDFs sueltos']},
@@ -423,16 +423,44 @@ CX.module('cli_market', ({ui})=>{
   };
   const tagTone={'Add-on':'b','Pro':'p','Enterprise':'a'};
   const detail=(m)=>{ const d=DET[m.name]||{como:m.desc,valor:[]};
+    const authority=CX.backendBulletins;
+    let openedScope;
+    try{openedScope=authority.clientCollaborationScope();}catch(_){}
     ui.modal(m.icon+' '+m.name,`
       <div class="flex" style="gap:8px;margin-bottom:10px">${ui.bdg(m.tag,tagTone[m.tag]||'n')}<span class="muted" style="font-size:11.5px">${m.cat}</span></div>
       <div style="font-size:12.5px;color:var(--t2);line-height:1.6;margin-bottom:12px">${d.como}</div>
       ${d.valor.length?`<div class="card-t" style="font-size:12.5px;margin-bottom:6px">Valor para tu marca</div>
       <ul style="margin:0 0 14px 18px;font-size:12.5px;color:var(--t2);line-height:1.7">${d.valor.map(v=>`<li>${v}</li>`).join('')}</ul>`:''}
       <div style="text-align:right"><button class="btn btn-pr btn-sm" data-req="${m.name}">Solicitar a mi consultora</button></div>
-    `,{onMount:(ov,close)=>ov.querySelector('[data-req]').addEventListener('click',()=>{close();ui.toast('Solicitud enviada a tu consultora: '+m.name,'ok',2800);})});
+    `,{onMount:(ov,close)=>{
+      const button=ov.querySelector('[data-req]');
+      button.disabled=!openedScope||!['cliente','client'].includes(openedScope.role)||CX.session?.user?.clientPreviewReadOnly===true;
+      const sameSession=()=>JSON.stringify(authority.clientCollaborationScope())===JSON.stringify(openedScope)&&CX.session?.user?.clientPreviewReadOnly!==true;
+      button.addEventListener('click',async()=>{
+        if(button.disabled)return;
+        button.disabled=true;
+        try{
+          if(!sameSession())throw Error('CLIENT_SESSION_CHANGED');
+          const before=await authority.listClientCollaboration({servicesOnly:true});
+          if(!sameSession())throw Error('CLIENT_SESSION_CHANGED');
+          const previous=before.entries.find(x=>x.requesterUid===openedScope.actorUid&&x.subject===m.name);
+          if(previous?.status==='pending'){close();ui.toast('Ya hay una solicitud pendiente para este servicio.','ok');return;}
+          const bytes=new TextEncoder().encode(JSON.stringify([openedScope.tenantId,openedScope.projectId,openedScope.periodId,openedScope.actorUid,m.name,previous?.id||'']));
+          const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+          if(!sameSession())throw Error('CLIENT_SESSION_CHANGED');
+          const ack=await data.requestClientService({subject:m.name,clientRequestId:key},{ackAware:true});
+          if(!sameSession()||ack?.status!=='committed'||ack.providerAck!==true||ack.readbackVerified!==true||ack.successUiAllowed!==true||
+             !['tenantId','projectId','periodId','actorUid'].every(k=>ack[k]===openedScope[k]))throw Error('CLIENT_ACK_PENDING');
+          const after=await authority.listClientCollaboration({servicesOnly:true});
+          if(!sameSession()||!after.entries.some(x=>x.id===ack.entityId&&x.kind==='service'&&x.subject===m.name&&x.requesterUid===openedScope.actorUid))throw Error('CLIENT_READBACK_PENDING');
+          close();ui.toast('Solicitud registrada para tu consultora.','ok');
+        }catch(_){ui.toast('No fue posible confirmar la solicitud. Puedes volver a consultarla.','warn');}
+        finally{button.disabled=false;}
+      });
+    }});
   };
   setTimeout(()=>{ CX.cliUI.wirePersona();
-    document.querySelectorAll('[data-svc]').forEach(b=>b.addEventListener('click',()=>detail(C.marketplace.find(x=>x.name===b.dataset.svc))));
+    document.querySelectorAll('[data-svc]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();detail(C.marketplace.find(x=>x.name===b.dataset.svc));}));
     document.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>detail(C.marketplace.find(x=>x.name===b.dataset.card))));
   },0);
   const card=(m)=>`<div class="card card-p hov" data-card="${m.name}" style="cursor:pointer">

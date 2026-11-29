@@ -69,6 +69,8 @@ window.CX=window.CX||{};
     return [...ordinary,...best.values()];
   }
   function visible(item,scope){
+    // Calendar content has its own scoped read through the same resources authority.
+    if(item?.resourceType==='marketing_content')return false;
     if(!item||item.status!=='active'||str(item.projectId)!==scope.projectId||
       str(item.tenantId||scope.tenantId)!==scope.tenantId)return false;
     if(item.periodId&&scope.periodId&&str(item.periodId)!==scope.periodId&&
@@ -157,6 +159,13 @@ window.CX=window.CX||{};
       if(readId===latestLoadId)pendingKey='';
     }
   };
+  api.marketingEntries=async function(){
+    const scope=currentScope(),c=resourcesCol(),key=cacheKey(scope);
+    if(!connected()||!isOperator()||!uid()||!scope.projectId||!scope.periodId||!c)throw Error('MARKETING_SCOPE_UNAVAILABLE');
+    const snapshot=await c.where('projectId','==',scope.projectId).where('resourceType','==','marketing_content').get({source:'server'});
+    if(snapshot.metadata?.fromCache!==false||snapshot.metadata?.hasPendingWrites!==false||key!==cacheKey(currentScope()))throw Error('MARKETING_SERVER_READ_REQUIRED');
+    return snapshot.docs.map(d=>d.data()).filter(row=>row.status==='active'&&row.resourceType==='marketing_content'&&row.tenantId===scope.tenantId&&row.projectId===scope.projectId&&row.periodId===scope.periodId);
+  };
   api.saveMetadata=async function(item={},options={}){
     if(!connected())return blocked('RESOURCE_CONNECTED_AUTHORITY_DISABLED');
     if(!isOperator())return blocked('RESOURCE_WRITE_ROLE_DENIED');
@@ -169,7 +178,9 @@ window.CX=window.CX||{};
     let output=null,replay=false;
     await db().runTransaction(async tx=>{
       const snap=await tx.get(ref),prior=snap.exists?(snap.data()||{}):null;
+      if(options.expectedType&&prior&&(prior.resourceType!==options.expectedType||prior.projectId!==scope.projectId||prior.periodId!==scope.periodId||prior.tenantId!==scope.tenantId))throw Error('RESOURCE_SCOPE_MISMATCH');
       if(prior&&prior.lastIdempotencyKey===idem){output=Object.assign({id:rid},prior);replay=true;return;}
+      if(options.createOnly&&prior)throw Error('RESOURCE_EXPECTED_ABSENT');
       const expected=options.expectedVersion;
       if(expected!==undefined&&expected!==null&&(!prior||String(prior.version||0)!==String(expected)))throw new Error('RESOURCE_EXPECTED_VERSION_CONFLICT');
       const version=Number(prior?.version||0)+1;
@@ -206,12 +217,20 @@ window.CX=window.CX||{};
     let output=null,replay=false;
     await db().runTransaction(async tx=>{
       const ref=c.doc(rid),snap=await tx.get(ref);if(!snap.exists){output={id:rid,status:'deleted'};replay=true;return;}
-      const prior=snap.data()||{};if(prior.lastIdempotencyKey===idem&&prior.status==='deleted'){output=Object.assign({id:rid},prior);replay=true;return;}
+      const prior=snap.data()||{};
+      if(options.expectedType&&(prior.resourceType!==options.expectedType||prior.tenantId!==scope.tenantId||prior.projectId!==scope.projectId||prior.periodId!==scope.periodId))throw Error('RESOURCE_SCOPE_MISMATCH');
+      if(prior.lastIdempotencyKey===idem&&prior.status==='deleted'){output=Object.assign({id:rid},prior);replay=true;return;}
+      if(options.expectedVersion!==undefined&&Number(prior.version)!==options.expectedVersion)throw Error('RESOURCE_EXPECTED_VERSION_CONFLICT');
       if(str(prior.projectId)!==scope.projectId)throw new Error('RESOURCE_PROJECT_SCOPE_MISMATCH');
       output=Object.assign({},prior,{status:'deleted',version:Number(prior.version||0)+1,lastIdempotencyKey:idem,deletedAt:now(),deletedByUid:uid(),updatedAt:now(),updatedByUid:uid()});
       tx.set(ref,output,{merge:false});
     });
     await api.load(scope);
+    if(options.requireReadback){
+      const snap=await c.doc(rid).get({source:'server'}),row=snap.data();
+      if(!row||snap.metadata?.fromCache!==false||snap.metadata?.hasPendingWrites!==false||row.status!=='deleted'||row.lastIdempotencyKey!==idem||row.version!==output.version||row.projectId!==scope.projectId||row.periodId!==scope.periodId||row.tenantId!==scope.tenantId||row.resourceType!==options.expectedType)throw Error('RESOURCE_DELETE_READBACK_PENDING');
+      return ack(output,{idempotencyKey:idem,idempotentReplay:replay,readback:{confirmed:true,source:'firestore-server',item:row}});
+    }
     return ack(output,{idempotencyKey:idem,idempotentReplay:replay});
   };
   api.storageStatus=function(){

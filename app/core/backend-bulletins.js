@@ -294,7 +294,7 @@ window.CX = window.CX || {};
     return scope;
   }
 
-  async function listClientCollaboration(){
+  async function listClientCollaboration({servicesOnly=false}={}){
     const scope=clientCollaborationScope(),database=db();
     if(!database)throw new Error('CLIENT_COLLABORATION_SERVER_UNAVAILABLE');
     const c=database.collection(col.tenants||'tenants').doc(scope.tenantId).collection(col.bulletins||'bulletins');
@@ -306,7 +306,7 @@ window.CX = window.CX || {};
     const entries=[];
     snapshot.forEach(doc=>{
       const row=doc.data()||{};
-      if(row.entityType!=='client_collaboration'||row.status!=='active'||row.tenantId!==scope.tenantId||row.projectId!==scope.projectId||row.periodId!==scope.periodId||!['nps','note','meeting'].includes(row.kind)||(client&&row.requesterUid!==scope.actorUid))return;
+      if(row.entityType!=='client_collaboration'||row.status!=='active'||row.tenantId!==scope.tenantId||row.projectId!==scope.projectId||row.periodId!==scope.periodId||!(servicesOnly?row.kind==='service':['nps','note','meeting'].includes(row.kind))||(client&&row.requesterUid!==scope.actorUid))return;
       const fields=['kind','tenantId','projectId','periodId','requesterUid','requesterName','createdAt','version','score','comment','subject','detail','date','time','mode','timeZone'];
       const value={id:doc.id,status:String(row.collaborationStatus||'pending')};
       fields.forEach(k=>{if(row[k]!==undefined)value[k]=row[k];});entries.push(value);
@@ -421,7 +421,7 @@ window.CX = window.CX || {};
     setTimeout(()=>{ if(!loaded) load().catch(()=>{}); }, 2500);
   }
 
-  CX.backendBulletins = {load, markRead, markAllRead, isRead, readIds, refreshReads, createBulletin, listSupportTickets, cachedSupportTickets, listClientCollaboration, pushDurable:(n)=>CX.notif?.pushDurable?.(n)};
+  CX.backendBulletins = {load, markRead, markAllRead, isRead, readIds, refreshReads, createBulletin, listSupportTickets, cachedSupportTickets, clientCollaborationScope, listClientCollaboration, pushDurable:(n)=>CX.notif?.pushDurable?.(n)};
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

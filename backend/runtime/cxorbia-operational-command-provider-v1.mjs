@@ -13,7 +13,7 @@ export const COMMAND_TYPES=Object.freeze([
   ...IMPORT_COMMANDS,
   'application.create','application.status.update','application.delete','reservation.create','reservation.status.update','reservation.delete',
   'visit.assign','visit.reassign','visit.hr.fields.update','visit.state.update','visit.reschedule','visit.cancel','visit.questionnaire.submit','visit.checkin.evidence','resource.read.receipt','visit.sync.confirm',
-  'support.ticket.create','support.ticket.update','client.nps.submit','client.note.create','client.meeting.request'
+  'support.ticket.create','support.ticket.update','client.nps.submit','client.note.create','client.meeting.request','client.service.request'
 ]);
 export const OPERATOR_ROLES=Object.freeze(['super','admin','ops','coordinador']);
 export const APPLICATION_STATES=Object.freeze(['pendiente','aprobada','rechazada','standby','cancelada']);
@@ -38,6 +38,7 @@ const HR_FIELD_COMMANDS=new Set(['visit.assign','visit.reassign','visit.hr.field
 const CLIENT_COLLABORATION=Object.freeze({
   'client.nps.submit':{entityType:'clientNps',kind:'nps',fields:['score','comment']},
   'client.note.create':{entityType:'clientNote',kind:'note',fields:['subject','detail']},
+  'client.service.request':{entityType:'clientServiceRequest',kind:'service',fields:['subject']},
   'client.meeting.request':{entityType:'clientMeeting',kind:'meeting',fields:['subject','date','time','mode']}
 });
 
@@ -794,10 +795,10 @@ async function transactionExecute(db,command,actor,hrSnapshot,hrRevision,hrField
       entityId='client-'+spec.kind+'-'+sha([command.tenantId,command.projectId,command.periodId,actor.uid,command.commandType,command.idempotencyKey]).slice(0,32);
       const ref=r.bulletins.doc(entityId),existing=await tx.get(ref);
       if(existing.exists)throw new Error('OPS_CLIENT_ENTITY_WITHOUT_RECEIPT');
-      const titles={nps:'Calificación del programa',note:'Anotación del cliente',meeting:'Solicitud de reunión del cliente'};
+      const titles={nps:'Calificación del programa',note:'Anotación del cliente',meeting:'Solicitud de reunión del cliente',service:'Solicitud de servicio del cliente'};
       const values=Object.fromEntries(spec.fields.filter(k=>payload[k]!==undefined).map(k=>[k,typeof payload[k]==='string'?str(payload[k]):payload[k]]));
       const requesterName=str(clientContext.member.name||clientContext.member.displayName)||actor.uid;
-      const body=requesterName+' · '+(spec.kind==='nps'?('Calificación: '+payload.score+'/10'+(str(payload.comment)?' · '+str(payload.comment):'')):str(payload.subject)+' · '+(spec.kind==='note'?str(payload.detail):payload.date+' '+payload.time+' · '+payload.mode+' · '+str(clientContext.project.timeZone||clientContext.project.timezone||'UTC')+' · Pendiente de confirmación'));
+      const body=spec.kind==='service'?requesterName+' · '+str(payload.subject):requesterName+' · '+(spec.kind==='nps'?('Calificación: '+payload.score+'/10'+(str(payload.comment)?' · '+str(payload.comment):'')):str(payload.subject)+' · '+(spec.kind==='note'?str(payload.detail):payload.date+' '+payload.time+' · '+payload.mode+' · '+str(clientContext.project.timeZone||clientContext.project.timezone||'UTC')+' · Pendiente de confirmación'));
       tx.create(ref,{id:entityId,entityId,entityType:'client_collaboration',kind:spec.kind,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,
         status:'active',collaborationStatus:'pending',type:'request',title:titles[spec.kind],body,
         targetUserIds:[actor.uid],targetRoles:['admin'],actionRoute:'tablon',requesterUid:actor.uid,requesterName,

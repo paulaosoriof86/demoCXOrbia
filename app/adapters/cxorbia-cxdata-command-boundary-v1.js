@@ -381,7 +381,7 @@
       const cmd=buildBase('finance.budget.delete','financeBudget',id,{budgetId:id},versionOf(current),Object.assign({permission:'finance.budget.delete'},meta));
       return execute(cmd,meta);
     };
-    [['submitClientNps','client.nps.submit','clientNps',['score','comment']],['createClientNote','client.note.create','clientNote',['subject','detail']],['requestClientMeeting','client.meeting.request','clientMeeting',['subject','date','time','mode']]].forEach(([method,type,entityType,fields])=>{
+    [['submitClientNps','client.nps.submit','clientNps',['score','comment']],['createClientNote','client.note.create','clientNote',['subject','detail']],['requestClientService','client.service.request','clientServiceRequest',['subject']],['requestClientMeeting','client.meeting.request','clientMeeting',['subject','date','time','mode']]].forEach(([method,type,entityType,fields])=>{
       D[method]=function(rec,meta){
         rec=rec||{};meta=commandMeta(meta);const c=ctx();
         const payload={clientRequestId:str(rec.clientRequestId)};
@@ -389,7 +389,7 @@
         const cmd=buildBase(type,entityType,null,payload,'absent',{permission:type});
         const actorUid=str(root.firebase?.auth?.()?.currentUser?.uid);
         cmd.actor.actorId=actorUid;
-        cmd.idempotencyKey=type+':'+hash([c.tenantId,c.projectId,c.periodId,actorUid,payload.clientRequestId]);
+        cmd.idempotencyKey=type+':'+(type==='client.service.request'?payload.clientRequestId:hash([c.tenantId,c.projectId,c.periodId,actorUid,payload.clientRequestId]));
         return execute(cmd,meta);
       };
     });

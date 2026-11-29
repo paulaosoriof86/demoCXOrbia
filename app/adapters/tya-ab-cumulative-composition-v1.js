@@ -111,6 +111,9 @@
   function sanitizeMarketing(){
     const s=CX.mktStore;
     if(!s)return {wrapped:false,visibleItems:0};
+    if(typeof s.save==='function'&&typeof s.load==='function'){
+      return {wrapped:true,visibleItems:s.list().length,month:s._month||null};
+    }
     if(!s.__abCompositionOriginals){
       s.__abCompositionOriginals={
         seed:s.seed&&s.seed.bind(s),
