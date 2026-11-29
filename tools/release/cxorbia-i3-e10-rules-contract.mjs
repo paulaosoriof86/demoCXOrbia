@@ -37,10 +37,13 @@ export const E10 = Object.freeze({
 
 // This accumulated artifact is authorized only for isolated execution. A full
 // paired request or seal must not fall through the historical zero-rules path.
-const isolatedOnlySource = '46a993ac054cbb3f05424a2d0b737590cdc639af';
+const isolatedOnlySources = new Set([
+  '46a993ac054cbb3f05424a2d0b737590cdc639af',
+  '17d5a65a942f585c580a792d45201f0c2cb61977',
+]);
 
 export function exactPendingRules(pending, gitBlob, gitRead) {
-  if (pending.sourceSha === isolatedOnlySource) return false;
+  if (isolatedOnlySources.has(pending.sourceSha)) return false;
   if (pending.sourceSha === '5d681a6e3012d8651c39513a3fb2cc867ba2cd08') return false;
   if (pending.sourceSha !== E10.source)
     return pending.rulesDeploys === 0 && pending.rulesAuthority === undefined;
@@ -53,7 +56,7 @@ export function exactPendingRules(pending, gitBlob, gitRead) {
 }
 
 export function validateRulesSeal(result, runId) {
-  if (result.sourceSha === isolatedOnlySource) return false;
+  if (isolatedOnlySources.has(result.sourceSha)) return false;
   const proof = result.firestoreRulesTransition;
   const rulesTree = result.sourceSha === E10.source ? E10.tree :
     result.sourceSha === '5d681a6e3012d8651c39513a3fb2cc867ba2cd08' ? '86adc4486fca8bda3a9f997f756142f8379912ef' : null;

@@ -1355,6 +1355,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
       "gitBlob": "ff78588401e12ed59d27e20a003f2b69892851ae",
       "sha256": "5da3b3e37556b92c126836460e45033b7f11b84bde630129bb243bb82b4144ec"
+    },
+    "isolatedFinanceAndD07Image": {
+      "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
+      "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
+      "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
     }
   },
   "lastChromeConnection": {
@@ -1396,20 +1401,20 @@
       },
       "pendingArtifactReconciliation": {
         "receipt": {
-          "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
-          "gitBlob": "ff78588401e12ed59d27e20a003f2b69892851ae",
-          "sha256": "5da3b3e37556b92c126836460e45033b7f11b84bde630129bb243bb82b4144ec"
+          "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
+          "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
+          "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
         },
-        "source": "46a993ac054cbb3f05424a2d0b737590cdc639af",
-        "tree": "db4aaf954c163732a77be31374a62a597ee10208",
+        "source": "17d5a65a942f585c580a792d45201f0c2cb61977",
+        "tree": "a65c0489e68c07e586514954fddf218c5eb3e07e",
         "sourceHasImage": true,
-        "imageBuild": "b021fd02-53e3-410b-89fa-597991b238b1",
-        "digest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
+        "imageBuild": "015c28de-558a-4ff1-bb1c-9e74a67b12b7",
+        "digest": "sha256:2e76ad1b268e3b3a93d56aa66633184e4e39f8ea1a47f8730fb384540641cefe",
         "activeWindowSpent": false,
         "authorizedScope": "ISOLATED_QA_ONLY",
         "pairedReleaseAuthorizedForDigest": false,
         "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
-        "next": "Cross-role compatibility and served frontend acceptance remain outstanding. Reconcile the live rules selector and new digest with focal deployment authority before any public bytes, rules or traffic change."
+        "next": "Approve exact cumulative digest and resource rules for one monitored DEV window. Open only after independent provider recovery gates and shared budget have been verified."
       }
     },
     "recoveryOnReconnect": {
@@ -1427,12 +1432,12 @@
     },
     "contractActions": {
       "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
-      "gitBlob": "bfa603da9e689e5cc7dfbb9702977880b76b1339",
-      "sha256": "edc42e57b34f9687b45f6077eb851763370e12b963ceed14b32a1fa06b65d10b",
+      "gitBlob": "f7dcc06426973579e20896fb90cb100978d26491",
+      "sha256": "04e4a7c7c000845a0ec36d0f693bc7fd164dbddf5f382a409e1e4d23acb51c2c",
       "latestScopedResult": {
-        "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
-        "gitBlob": "ff78588401e12ed59d27e20a003f2b69892851ae",
-        "sha256": "5da3b3e37556b92c126836460e45033b7f11b84bde630129bb243bb82b4144ec"
+        "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
+        "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
+        "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
       },
       "decemberOriginalWorkbookAccess": {
         "contract": "B11/B12/B14",

@@ -514,6 +514,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 
 **Disposición vigente.** Evidencia existente pendiente de incorporación o traslado. **Dependencia de la siguiente acción.** Incorporación.
 
+**Evidencia incorporada el 28 de noviembre.** RUN1962 conserva el cambio real de una de quince preguntas, versión 1 a 2, ACK del servidor y coincidencia de contenido en sesión Admin independiente. B4 conserva la publicación y el ciclo Shopper dentro de su alcance original. [Recibo del sucesor financiero](CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json).
+
 **Prueba discriminante y condición de cierre.** Vincular RUN1962, versión y contenido editado por Admin al readback independiente y a B4. Identificar únicamente dependencias con drift. El resultado se contrasta con la aceptación original consignada arriba.
 
 ### D05 · Publicación y vigencia
@@ -562,6 +564,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 - **Vigente en el alcance D07.** PDF sintético, metadatos, versión, retiro y denegación fuera de proyecto. Pendiente el ACK Shopper ligado a la visita y revisión exactas.
 
 **Disposición vigente.** Residual contractual. **Dependencia de la siguiente acción.** Sucesor.
+
+**Evidencia incorporada el 28 de noviembre.** Un Shopper autenticado obtuvo ACK de la visita, el documento y la revisión 2. Otra sesión verificó el resultado. Una revisión obsoleta, una visita ajena y otro actor produjeron cero escrituras. Falta el recorrido Shopper en el Hosting que sirva el sucesor. [Recibo del sucesor financiero](CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json).
 
 **Prueba discriminante y condición de cierre.** Obtener el ACK de Shopper sobre la visita, documento y revisión vigentes. Cambiar uno de esos campos en un fixture propio y comprobar denegación o invalidación según el contrato. El resultado se contrasta con la aceptación original consignada arriba.
 
@@ -681,6 +685,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 
 **Disposición vigente.** Residual contractual. **Dependencia de la siguiente acción.** Servido.
 
+**Evidencia incorporada el 28 de noviembre.** En el proveedor de la imagen exacta, una visita sintética generó un solo egreso interno. El replay hizo cero escrituras. Admin leyó el importe en Chromium. La confirmación bancaria quedó en falso. [Recibo del sucesor financiero](CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json).
+
 **Prueba discriminante y condición de cierre.** Ejercitar una liquidación sintética elegible y una bloqueada. Leer soporte y estado en nueva sesión, distinguiendo registro interno y confirmación externa. El resultado se contrasta con la aceptación original consignada arriba.
 
 ### C07 · Lotes de pago
@@ -696,6 +702,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 - Prior financial command and source-backed benefits scopes retained. H6, H22.
 
 **Disposición vigente.** Residual contractual. **Dependencia de la siguiente acción.** Servido.
+
+**Evidencia incorporada el 28 de noviembre.** Dos alias de una visita se rechazaron antes de escribir. Se conservaron los lotes, los subtotales por moneda y ambas auditorías de proyectos distintos. Dos solicitudes concurrentes generaron un solo movimiento. [Recibo del sucesor financiero](CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json).
 
 **Prueba discriminante y condición de cierre.** Contrastar selección, exclusiones y moneda del mismo lote en Admin y Shopper. Comprobar replay y ausencia de pago en las filas excluidas. El resultado se contrasta con la aceptación original consignada arriba.
 

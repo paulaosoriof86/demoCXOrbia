@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "cxorbia.i3.finance-settlement-and-document-ack.isolated.v1",
+  "iteration": "I3",
+  "state": "HOLD",
+  "controlParent": "b96199b1c39b3d7a8523273488db5a282f6571c9",
+  "source": "17d5a65a942f585c580a792d45201f0c2cb61977",
+  "tree": "a65c0489e68c07e586514954fddf218c5eb3e07e",
+  "parentProduct": "46a993ac054cbb3f05424a2d0b737590cdc639af",
+  "productChangedOwner": "backend/runtime/cxorbia-finance-command-provider-v1.mjs",
+  "productOwnerBefore": "0c0f4831be972c7fb1caf94cd9b4d3aa7c6f2204",
+  "productOwnerAfter": "da15672dfa22e969ed8e701267a5f90d7b67392a",
+  "chatHandoff": {
+    "name": "CX_RECOVERY_CHAT_FIN_20261128.zip",
+    "archiveSHA256": "35d5079de21d9ab2c2d52d2fec70dd54462a99ccf665fc5fc4796570817f9840",
+    "manifestFiles": 4,
+    "patchSHA256": "d5cfcf335cbc7f8632fef79cc436de47fbaefbcfe4827ba96e63214590c78f3b",
+    "checkedCompleteCheckout": true,
+    "priorChatReproduction": "Two logical rows, one physical visit, two Q100 internal movements in the supplied simulation. No bank operation.",
+    "workCausalReadOnly": {
+      "logicalRows": 2,
+      "distinctFirestoreDocuments": 1,
+      "movementsBefore": 0
+    }
+  },
+  "additionalProvenResiduals": {
+    "classification": "FUNCTIONAL_DEFECT",
+    "evidenceBefore": {
+      "GT_country_summary": {
+        "monto": 87,
+        "n": 2,
+        "cur": "GTQ"
+      },
+      "sameKeyAcrossProjects": {
+        "audits": [
+          "beta"
+        ],
+        "distinctReceipts": 2
+      }
+    },
+    "oldReceiptReplay": "Existing committed receipts are returned unchanged before reads of target visits or any write. Existing movements and historical advances were not migrated."
+  },
+  "native": {
+    "receipt": "gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/015c28de-558a-4ff1-bb1c-9e74a67b12b7/isolated-finance-readback.json#1795921038920904",
+    "sha256": "e44b13cf789b4d223a069be097f2435c830b28ee02f980c38be626a9c225e468",
+    "readback": {
+      "schemaVersion": "cxorbia.i3.google-isolated-image-functional-readback.v1",
+      "image": {
+        "id": "015c28de-558a-4ff1-bb1c-9e74a67b12b7",
+        "status": "SUCCESS",
+        "project": "cxorbia-backend-dev",
+        "location": "global",
+        "serviceAccount": "projects/cxorbia-backend-dev/serviceAccounts/87461567267-compute@developer.gserviceaccount.com",
+        "sourceObject": {
+          "bucket": "cxorbia-backend-dev_cloudbuild",
+          "name": "source/1795920509.209974-0d687bb101be493a8b0204da339f20d7.tgz",
+          "generation": "1795920509398544"
+        },
+        "productSource": "17d5a65a942f585c580a792d45201f0c2cb61977",
+        "productTree": "a65c0489e68c07e586514954fddf218c5eb3e07e",
+        "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-17d5a65a942f-google-1795920496747815",
+        "digest": "sha256:2e76ad1b268e3b3a93d56aa66633184e4e39f8ea1a47f8730fb384540641cefe",
+        "startedAt": "2026-11-29T02:48:35.327493716Z",
+        "completedAt": "2026-11-29T02:49:34.411800Z",
+        "archiveSha256": "4899248d12ffa6bb43cdc3efe8195a77227e28ccf3a7a0f642fe6c3c9a46912f",
+        "bothSourceGenerationsIdentical": true
+      },
+      "registryDigest": "sha256:2e76ad1b268e3b3a93d56aa66633184e4e39f8ea1a47f8730fb384540641cefe",
+      "financeAndD07": {
+        "decision": "PASS",
+        "failure": null,
+        "synthetic": true,
+        "fixtureRemoved": true,
+        "evidence": {
+          "readOnlyCausalReproduction": {
+            "logicalRows": 2,
+            "distinctFirestoreDocuments": 1,
+            "movementsBefore": 0
+          },
+          "aliasRejectedBeforeWrites": true,
+          "single": {
+            "amount": 100,
+            "currency": "GTQ",
+            "movements": 1,
+            "replayWrites": 0,
+            "newPasswordSession": true,
+            "bankConfirmed": false
+          },
+          "previouslySettledIgnored": true,
+          "batch": {
+            "lots": [
+              {
+                "country": "GT",
+                "currency": "GTQ",
+                "amount": 75
+              },
+              {
+                "country": "HN",
+                "currency": "HNL",
+                "amount": 320
+              },
+              {
+                "country": "GT",
+                "currency": "USD",
+                "amount": 12
+              }
+            ],
+            "externalPaidExcluded": true,
+            "unselectedUntouched": true,
+            "summary": {
+              "GT": {
+                "monto": null,
+                "cur": null,
+                "n": 2,
+                "porMoneda": {
+                  "GTQ": {
+                    "monto": 75,
+                    "n": 1,
+                    "cur": "GTQ"
+                  },
+                  "USD": {
+                    "monto": 12,
+                    "n": 1,
+                    "cur": "USD"
+                  }
+                }
+              },
+              "HN": {
+                "monto": 320,
+                "n": 1,
+                "cur": "HNL"
+              }
+            }
+          },
+          "concurrent": {
+            "attempts": 2,
+            "newMovements": 1
+          },
+          "sameKeyInTwoProjects": {
+            "audits": [
+              "alpha",
+              "beta"
+            ],
+            "distinctReceipts": 2
+          },
+          "outsideProjectDenied": true,
+          "totalMovementCount": 6,
+          "bankWrites": 0,
+          "D07": {
+            "shopperPasswordSessions": 2,
+            "visit": "d07-visit",
+            "document": "d07-resource",
+            "revision": "2",
+            "providerAck": true,
+            "independentReadback": true,
+            "replayWrites": 0,
+            "staleRevisionWrites": 0,
+            "foreignVisitWrites": 0,
+            "foreignActorWrites": 0
+          }
+        }
+      },
+      "chromium": {
+        "browser": "134.0.6998.35",
+        "admin": {
+          "role": "admin",
+          "doc": "d07-resource",
+          "revision": "2",
+          "amount": -100,
+          "bank": false
+        },
+        "shopper": {
+          "role": "shopper",
+          "doc": "d07-resource",
+          "revision": "2",
+          "refusal": "permission-denied"
+        }
+      },
+      "isolation": {
+        "productNetwork": "none",
+        "containerUser": "node",
+        "readonlyRoot": true,
+        "caps": [],
+        "hostPorts": 0,
+        "productMounts": 0,
+        "ownedContainersRemoved": 4,
+        "remaining": 0,
+        "makeCalls": 0,
+        "bankWrites": 0
+      },
+      "servingReadback": {
+        "revision": "cxorbia-live-hr-dev-00395-lnc",
+        "source": "72874c08560addf5d0bc4a23573d65ce86481c95",
+        "trafficPercent": 100,
+        "runtimeDigest": "sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+        "hostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
+        "hostingRelease": "sites/cxorbia-backend-dev/channels/live/releases/1795708904199000",
+        "firestoreRuleset": "projects/cxorbia-backend-dev/rulesets/25cb3df2-fa16-4804-9124-38d0a8fac057",
+        "firestoreRulesSHA256": "0708af825d2baaad974285acd8d72df0a7861105e453da26199f08fd5a985d3e"
+      }
+    }
+  },
+  "imageEscrow": [
+    {
+      "build": "b021fd02-53e3-410b-89fa-597991b238b1",
+      "digest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
+      "receipt": {
+        "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
+        "gitBlob": "ff78588401e12ed59d27e20a003f2b69892851ae",
+        "sha256": "5da3b3e37556b92c126836460e45033b7f11b84bde630129bb243bb82b4144ec"
+      }
+    },
+    {
+      "build": "abda5252-5455-44d3-b21d-67d76126e1e3",
+      "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa"
+    }
+  ],
+  "compatibility": {
+    "proposedRulesGitBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
+    "proposedRulesSHA256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+    "emulatorQueries": {
+      "decision": "PASS",
+      "rulesHash": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+      "cases": [
+        {
+          "role": "super",
+          "case": "served project-active query",
+          "allowed": true
+        },
+        {
+          "role": "super",
+          "case": "successor Marketing own query",
+          "allowed": true
+        },
+        {
+          "role": "super",
+          "case": "own guide get",
+          "allowed": true
+        },
+        {
+          "role": "super",
+          "case": "outside Marketing get",
+          "allowed": true
+        },
+        {
+          "role": "admin",
+          "case": "served project-active query",
+          "allowed": true
+        },
+        {
+          "role": "admin",
+          "case": "successor Marketing own query",
+          "allowed": true
+        },
+        {
+          "role": "admin",
+          "case": "own guide get",
+          "allowed": true
+        },
+        {
+          "role": "admin",
+          "case": "outside Marketing get",
+          "allowed": false
+        },
+        {
+          "role": "ops",
+          "case": "served project-active query",
+          "allowed": true
+        },
+        {
+          "role": "ops",
+          "case": "successor Marketing own query",
+          "allowed": true
+        },
+        {
+          "role": "ops",
+          "case": "own guide get",
+          "allowed": true
+        },
+        {
+          "role": "ops",
+          "case": "outside Marketing get",
+          "allowed": false
+        },
+        {
+          "role": "coordinador",
+          "case": "served project-active query",
+          "allowed": true
+        },
+        {
+          "role": "coordinador",
+          "case": "successor Marketing own query",
+          "allowed": true
+        },
+        {
+          "role": "coordinador",
+          "case": "own guide get",
+          "allowed": true
+        },
+        {
+          "role": "coordinador",
+          "case": "outside Marketing get",
+          "allowed": false
+        },
+        {
+          "role": "shopper",
+          "case": "served project-active query",
+          "allowed": false
+        },
+        {
+          "role": "shopper",
+          "case": "successor Marketing own query",
+          "allowed": false
+        },
+        {
+          "role": "shopper",
+          "case": "own guide get",
+          "allowed": false
+        },
+        {
+          "role": "shopper",
+          "case": "outside Marketing get",
+          "allowed": false
+        },
+        {
+          "role": "cliente",
+          "case": "served project-active query",
+          "allowed": false
+        },
+        {
+          "role": "cliente",
+          "case": "successor Marketing own query",
+          "allowed": false
+        },
+        {
+          "role": "cliente",
+          "case": "own guide get",
+          "allowed": false
+        },
+        {
+          "role": "cliente",
+          "case": "outside Marketing get",
+          "allowed": false
+        }
+      ],
+      "roles": 6,
+      "checks": 24
+    },
+    "E10HistoricalAccessCases": 13,
+    "historicalScope": {
+      "path": "docs/checkpoints/CXORBIA_I3_E10_FEEA0C34_AND_E08_SEPTEMBER_20261126.json",
+      "gitBlob": "e0ecb4bb83a53921cc64ad8f4355bfbad16e8819",
+      "sha256": "34e22a6dc8f62df3a135d048f9abd9593cbe65e5e0627807220ad1a38ec9090a"
+    },
+    "ruleChangesFromE10": "Marketing scope inside tenants/{tenantId}/resources only. Rules identical to previously tested isolated image.",
+    "inheritedE09_E10": {
+      "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
+      "gitBlob": "ff78588401e12ed59d27e20a003f2b69892851ae",
+      "sha256": "5da3b3e37556b92c126836460e45033b7f11b84bde630129bb243bb82b4144ec"
+    },
+    "servedAndSuccessorProjectQuery": "projectId+status in both client versions; successor adds projectId+resourceType for Marketing.",
+    "classification": "ISOLATED_QA_ONLY"
+  },
+  "originalContracts": {
+    "reused": {
+      "A02": {
+        "unchangedTraceOwners": {
+          "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
+          "app/modules/shoppers.js": "0b6585b25eba379b27c938f388dc698a4afb41cf",
+          "tools/hr-source/tya-build-live-hr-source-safe-r20.mjs": "80b20c768b7826fc95889a3a20ad911dfeca7235"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "A03": {
+        "unchangedTraceOwners": {
+          "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
+          "app/modules/beneficios.js": "c7060562558f307b9b037e929a6fa7e179db1826",
+          "app/modules/operacion-extra.js": "5675754961d29e2784e04553bc08f651b51ba2b6",
+          "app/modules/shoppers.js": "0b6585b25eba379b27c938f388dc698a4afb41cf",
+          "backend/runtime/cxorbia-shopper-command-provider-v1.mjs": "e5e6ab0bc8850d4a9f5c7a5aa9774973d1465070",
+          "tools/hr-source/tya-build-live-hr-source-safe-r20.mjs": "80b20c768b7826fc95889a3a20ad911dfeca7235"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "A04": {
+        "unchangedTraceOwners": {
+          "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
+          "app/modules/operacion-extra.js": "5675754961d29e2784e04553bc08f651b51ba2b6",
+          "backend/runtime/cxorbia-shopper-command-provider-v1.mjs": "e5e6ab0bc8850d4a9f5c7a5aa9774973d1465070"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "D02": {
+        "unchangedTraceOwners": {
+          "app/core/automations.js": "1bf04186e2461340e2852a7608b98d1d510a71a0",
+          "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "D03": {
+        "unchangedTraceOwners": {
+          "app/core/automations.js": "1bf04186e2461340e2852a7608b98d1d510a71a0",
+          "app/core/backend-ai.js": "45b05a50b058ed66d98aa41db6abdbceec1f399f",
+          "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56",
+          "backend/runtime/hr-live-service/certification-runtime.mjs": "190e87fb97a8c60ee89b625470595ec2008fa900"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "D04": {
+        "unchangedTraceOwners": {
+          "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "D05": {
+        "unchangedTraceOwners": {
+          "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "D06": {
+        "unchangedTraceOwners": {
+          "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56",
+          "app/modules/misvisitas.js": "f8ff9ea2dd188a7ffa4009389a7f696a125411c3"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "D08": {
+        "unchangedTraceOwners": {
+          "app/core/automations.js": "1bf04186e2461340e2852a7608b98d1d510a71a0",
+          "app/modules/academia.js": "4c3e7aa2228899af24011cb20597892bcd1f37e4",
+          "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56",
+          "app/modules/cliente-extra.js": "fda3453720cf4db83edb08ee4dc6e1fb9422cfae"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "E01": {
+        "unchangedTraceOwners": {
+          "app/core/ui.js": "4947c325a17c95086ae6006615b651aa39097d7c",
+          "app/modules/marca.js": "a53957b4fb74dfe62c3ea2cb03cff758c7238ea0",
+          "app/styles/layout.css": "6f5b9bb04fbe4f21660e59aae6eb3d92e2a6bf7d",
+          "app/styles/theme.css": "90284e3c4cf1305d2523b596234772529ee5bdaf"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      },
+      "E04": {
+        "unchangedTraceOwners": {
+          "app/modules/cliente-insights.js": "f0f5f278117738eae1bf19453c144c95c536a341",
+          "app/modules/cliente.js": "c3802b25e05851d1abff99adab793d323b52b0f0"
+        },
+        "scope": "Retained exact dispositions and residuals in original view. Shared rules compatibility assessed separately."
+      }
+    },
+    "D04HistoricalPhysicalEvidence": [
+      {
+        "path": "docs/checkpoints/CXORBIA_I3_C02_D04_SCOPED_PASS_RUN1962_20261029.json",
+        "gitBlob": "80cbc5a2a1c09402227ee3b0ac179d2cc707727c",
+        "sha256": "e06ad2e57a10c7ea95b904a0abff2bbac596f105297649ad8cbabb641b8a05bd"
+      },
+      {
+        "path": "docs/checkpoints/CXORBIA_I3_B4_B5_B6_FUNCTIONAL_BLOCK_ACCEPTANCE_20261110.json",
+        "gitBlob": "d30a2bf0d4fca2968310c7405a77d5c278516a31",
+        "sha256": "6d5678a616376e6a4d9ec769afef668bbec7832ac37b5791dcc811bddbf28fae"
+      }
+    ],
+    "D07": "New exact provider/Firestore ACK, two Shopper password sessions and Chromium independent client read. Served interaction not observed. Previously accepted PDF retained.",
+    "C06": "Individual internal recording, duplicate rejection, reload/replay and independent Admin browser read. Exact served form, support and full reconciliation states remain.",
+    "C07": "Scoped per-currency selection, prior payment exclusion, concurrent serialization, independent project receipts and audit. Support/export, reconciliation and served role projections remain.",
+    "newWholeTaskClosures": [],
+    "newDomainMatches": []
+  },
+  "authorizationRequest": {
+    "scope": "ONE monitored paired DEV publication using existing job, contingent on existing independent stop, revocation, observability and budget.",
+    "newRuleAuthorityRequired": true,
+    "newDigestAuthorityRequired": true,
+    "recoveryRules": "Keep active rule protections whenever successor-created records might exist. Restore only components safe for records actually created.",
+    "probes": 5,
+    "maxMakeCredits": 90,
+    "recoveryReserve": 100,
+    "preventiveMargin": 202,
+    "additionalDebits": "plus scheduled, concurrent and pending shared usage",
+    "maxPublicationMinutes": 15,
+    "maxCredentialMinutes": 60,
+    "makeReadOnlyObservation": {
+      "unusedCenticredits": 180500,
+      "credits": 1805,
+      "organizationPaused": false,
+      "timeScope": "28 Nov Guatemala, after isolated execution; meter must be revalidated at opening",
+      "notPhysicallyReserved": true
+    },
+    "currentDigestEligibleForPublicRelease": false,
+    "makeWindowUsed": false,
+    "I4Authorized": false
+  },
+  "external": {
+    "oauth": "Official submission already acknowledged; no approval or credential established. Targeted inbox search yielded no matching issuer response.",
+    "registrationReceipt": {
+      "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+      "gitBlob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
+      "sha256": "3bf9aeba3059d5cf037eca8a030f85163487e68a78f122730eb9e1f44aa2168f"
+    },
+    "originalHR": "Corporate Microsoft profile confirmed. Search of its shared drive for Cinépolis returned no items; prior denial on original workbooks not retried. No claim of December sheet absence. Workbook owner must share only the two bound originals read-only.",
+    "originalHRReceipt": {
+      "path": "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json",
+      "gitBlob": "4ebf8a3dd1ae3f549fb80215089a1f708d13118d",
+      "sha256": "04eff1e908c5de5cabe56a0465ac076b62a25adc26ec77670505ba28c0f10470"
+    }
+  },
+  "gates": {
+    "I3": "HOLD",
+    "C3": "PENDING",
+    "Gate20": "PENDING",
+    "Gate21": "PENDING",
+    "I4": "NO_AUTHORIZATION"
+  },
+  "production": "DO_NOT_TOUCH"
+}
