@@ -14,8 +14,9 @@ CX.mktStore = CX.mktStore || {
   },
   list(){try{return this.loadedScope===this.scope()?this._p||[]:[];}catch(_){return [];}},
   async load(){
-    const scope=this.scope(), rows=await CX.backendResources.marketingEntries();
+    const scope=this.scope(), readId=(this._loadSeq=(this._loadSeq||0)+1), rows=await CX.backendResources.marketingEntries();
     if(this.scope()!==scope)throw Error('MARKETING_SCOPE_CHANGED');
+    if(readId!==this._loadSeq)return;
     this._p=rows.map(row=>({...row.content,id:row.id,version:row.version}));
     if(this.loadedScope!==scope){
       const period=CX.data?.period?.()||{},month=String(period.periodKey||period.id||'').match(/(?:^|-)(\d{4}-(?:0[1-9]|1[0-2]))$/);
