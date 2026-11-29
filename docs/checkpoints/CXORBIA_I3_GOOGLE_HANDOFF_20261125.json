@@ -1360,6 +1360,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
       "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
       "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
+    },
+    "d07ExplicitRevision": {
+      "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
+      "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
+      "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
     }
   },
   "lastChromeConnection": {
@@ -1401,20 +1406,20 @@
       },
       "pendingArtifactReconciliation": {
         "receipt": {
-          "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
-          "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
-          "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
+          "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
+          "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
+          "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
         },
-        "source": "17d5a65a942f585c580a792d45201f0c2cb61977",
-        "tree": "a65c0489e68c07e586514954fddf218c5eb3e07e",
-        "sourceHasImage": true,
-        "imageBuild": "015c28de-558a-4ff1-bb1c-9e74a67b12b7",
-        "digest": "sha256:2e76ad1b268e3b3a93d56aa66633184e4e39f8ea1a47f8730fb384540641cefe",
+        "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+        "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+        "sourceHasImage": false,
+        "imageBuild": null,
+        "digest": null,
         "activeWindowSpent": false,
-        "authorizedScope": "ISOLATED_QA_ONLY",
+        "authorizedScope": "IMAGE_PREPARATION_ONLY",
         "pairedReleaseAuthorizedForDigest": false,
         "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
-        "next": "Approve exact cumulative digest and resource rules for one monitored DEV window. Open only after independent provider recovery gates and shared budget have been verified."
+        "next": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits."
       }
     },
     "recoveryOnReconnect": {
@@ -1432,12 +1437,12 @@
     },
     "contractActions": {
       "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
-      "gitBlob": "f7dcc06426973579e20896fb90cb100978d26491",
-      "sha256": "04e4a7c7c000845a0ec36d0f693bc7fd164dbddf5f382a409e1e4d23acb51c2c",
+      "gitBlob": "37e41fe9467a464f36884d23e0d9775420c211e6",
+      "sha256": "2026eaf559bbef26cad30462db0cd4022cf521f8101a7a15a9b5cbddbeabfdd2",
       "latestScopedResult": {
-        "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
-        "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
-        "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
+        "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
+        "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
+        "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
       },
       "decemberOriginalWorkbookAccess": {
         "contract": "B11/B12/B14",

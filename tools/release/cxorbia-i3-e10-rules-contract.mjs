@@ -40,6 +40,7 @@ export const E10 = Object.freeze({
 const isolatedOnlySources = new Set([
   '46a993ac054cbb3f05424a2d0b737590cdc639af',
   '17d5a65a942f585c580a792d45201f0c2cb61977',
+  '50dbfaefe8fb9cda70bb763902cbeaa2409a1e12',
 ]);
 
 export function exactPendingRules(pending, gitBlob, gitRead) {

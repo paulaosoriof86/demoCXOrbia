@@ -1,0 +1,69 @@
+{
+  "dateGuatemala": "2026-11-29",
+  "iteration": "I3",
+  "task": "D07",
+  "controlBase": "ff80df2295caeaa05784cad6214ff439bf5b598a",
+  "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+  "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+  "parent": "17d5a65a942f585c580a792d45201f0c2cb61977",
+  "parentTree": "a65c0489e68c07e586514954fddf218c5eb3e07e",
+  "changedProductPaths": [
+    "backend/runtime/cxorbia-operational-command-provider-v1.mjs"
+  ],
+  "ownerBefore": "a5f8dc24f1a01a714060d6769d09a59a1f7c1eda",
+  "ownerAfter": "4c243b2df53695663d3da508641deb9a56ea75e0",
+  "packageSHA256": "2090c44f0f4eae709e85a8555682084bc7e024566d4ffa9970da55333075cca5",
+  "patchSHA256": "30ec9f41d7a02bf9aaf7c5d194752806eeffe66282390a19368cecba66415842",
+  "manifestEntriesVerified": 18,
+  "testEnvironment": "Node ESM, corrected product owner with real module dependencies and synthetic in-memory transaction",
+  "discriminator": {
+    "decision": "PASS",
+    "scope": "D07.missing-revision",
+    "actual": {
+      "ok": false,
+      "code": "OPS_RESOURCE_REVISION_REQUIRED",
+      "writes": 0,
+      "receipts": 0,
+      "revision": null,
+      "visitVersion": 1,
+      "replayWrites": 0,
+      "replay": false
+    }
+  },
+  "scope": "Missing explicit document revision rejected before writes; live authenticated Shopper ACK still pending.",
+  "priorArtifactAuthority": {
+    "source": "17d5a65a942f585c580a792d45201f0c2cb61977",
+    "digest": "sha256:2e76ad1b268e3b3a93d56aa66633184e4e39f8ea1a47f8730fb384540641cefe",
+    "granted": "2026-11-29",
+    "windowUsed": false,
+    "rulesPredecessor": "25cb3df2-fa16-4804-9124-38d0a8fac057",
+    "rulesBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
+    "rulesSHA256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+    "probes": 5,
+    "publicationCredits": 90,
+    "recoveryCredits": 100,
+    "marginCredits": 202,
+    "sharedDebitsAdditional": true,
+    "windowMinutes": 15,
+    "credentialMinutes": 60
+  },
+  "newArtifact": {
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "build": null,
+    "digest": null,
+    "rulesBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
+    "rulesSHA256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+    "allowed": "Prepare image only. Fresh express ratification required for new digest.",
+    "served": false
+  },
+  "environment": "Work lost its connected Chrome before any new Google build submission. No build ID observed. Resume image-only recipe after checking native jobs.",
+  "independentRecovery": "Existing supervisor requires OAuth credentials and verifies provider-side revocation. No independently revocable dedicated Make API token demonstrated; none issued. Existing registration remains in review.",
+  "operations": {
+    "newPublication": false,
+    "makeCalls": 0,
+    "newContractClosures": [],
+    "I3": "HOLD",
+    "I4Authorized": false
+  }
+}

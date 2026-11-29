@@ -552,6 +552,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 
 ### D07 · Recursos y documentos
 
+El sucesor `50dbfaefe8fb9cda70bb763902cbeaa2409a1e12` exige la revisión explícita para confirmar el documento. El discriminador aislado obtuvo `OPS_RESOURCE_REVISION_REQUIRED`, cero escrituras y cero recibos. El ACK autenticado en Hosting sigue pendiente. [Recibo D07](CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json).
+
 **Acción original.** Probar abrir PDF real, alta, metadatos, versión, lectura confirmada, permisos y retiro seguro. Conservar upload/delete TXT probado sin extrapolarlo al PDF.
 
 **Aceptación original.** Archivo y metadato coinciden; no binario huérfano; documento ajeno denegado; vínculo a visita y revisión correcto.

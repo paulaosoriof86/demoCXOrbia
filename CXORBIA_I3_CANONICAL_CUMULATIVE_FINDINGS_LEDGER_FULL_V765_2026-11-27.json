@@ -1290,7 +1290,7 @@
       "sourceTestsFail": 0,
       "production": false
     },
-    "nextExactAction": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+    "nextExactAction": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "historicalActiveMaterializationBeforeRun2581": {
       "state": "SOURCE_FIXED_NODE_PROVEN_PENDING_EXACT_DEV",
       "status": "HOLD_I3_VRM350_DEV_MATERIALIZATION_REQUIRED",
@@ -1380,7 +1380,7 @@
       "sourceTestsFail": 0,
       "production": false
     },
-    "exactNextAction": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+    "exactNextAction": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "manualHrRefreshSourceProof": {
       "path": "docs/checkpoints/CXORBIA_I3_HR_CUMULATIVE_9117F6EBEB16_SOURCE.json",
       "gitBlob": "795666daa0259d68df7d91654346dff680966926",
@@ -31108,7 +31108,7 @@
     "noNewBranch": true,
     "production": false
   },
-  "exactNextAction": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+  "exactNextAction": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
   "supersedesGitBlob": "25c37e46025c6152b742cb41b2a1d38be69e1375",
   "vrm328TwoShopperChromeNov2026Readback": {
     "findingId": "VRM-328",
@@ -34809,7 +34809,7 @@
     "vrm168RootCause": "PROVEN_VISIT_ONLY_IDENTITY_RELATION_NOT_PROMOTED"
   },
   "lastUpdatedAt": "2026-11-24T08:37:37.751972+00:00",
-  "nextExactAction": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+  "nextExactAction": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
   "run946TechnicalClosure": {
     "runId": 37128494088,
     "runNumber": 946,
@@ -35105,7 +35105,7 @@
   },
   "currentTruth": {
     "moduleTruthPath": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-    "moduleTruthGitBlob": "d01eaf0db0c5bf5f446b58b96443dd3a98ef20f4",
+    "moduleTruthGitBlob": "333469116ee58b8ae440eae8e2c4ffcd9a26b8bd",
     "productSourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "productTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
     "moduleTruthCurrent": true,
@@ -61317,7 +61317,7 @@
       "FINANCE_SECOND_ADVANCE_METADATA",
       "A08_HN_PASSWORD"
     ],
-    "exactPending": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+    "exactPending": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
     "production": false
   },
@@ -61419,7 +61419,7 @@
       "G20",
       "G21"
     ],
-    "immediateAction": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+    "immediateAction": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "noProduction": true,
     "latestFunctionalReadback": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
@@ -62393,8 +62393,8 @@
   "currentOriginalContractExecutionView": {
     "view": {
       "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
-      "gitBlob": "f7dcc06426973579e20896fb90cb100978d26491",
-      "sha256": "04e4a7c7c000845a0ec36d0f693bc7fd164dbddf5f382a409e1e4d23acb51c2c"
+      "gitBlob": "37e41fe9467a464f36884d23e0d9775420c211e6",
+      "sha256": "2026eaf559bbef26cad30462db0cd4022cf521f8101a7a15a9b5cbddbeabfdd2"
     },
     "syntheticProjectReceipt": {
       "path": "docs/checkpoints/CXORBIA_I3_PROJECT_INTAKE_ISOLATION_20261127.json",
@@ -62463,9 +62463,9 @@
       }
     },
     "latestIntegratedScopedResult": {
-      "path": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
-      "gitBlob": "551843ccb2f084918020f45184d5262f23f5c45d",
-      "sha256": "697ee1eb8db89417fea607631eb51621be65286dda3fbb84b43bec81d6d4cb24"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
+      "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
+      "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
     }
   },
   "currentMonitoredDevWindow": {
