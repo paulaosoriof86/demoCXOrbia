@@ -1433,6 +1433,19 @@
         "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
         "gitBlob": "ff78588401e12ed59d27e20a003f2b69892851ae",
         "sha256": "5da3b3e37556b92c126836460e45033b7f11b84bde630129bb243bb82b4144ec"
+      },
+      "decemberOriginalWorkbookAccess": {
+        "contract": "B11/B12/B14",
+        "currentSharePointProfileChecked": true,
+        "normalizedPrincipalSha256": "9b663847979724e9491e1c655da32a7cb17a5f6ed26dba352de1eb811254b23f",
+        "priorCountryReadbacks": [
+          "docs/checkpoints/CXORBIA_I3_HR_SYNC_AND_DIRECT_MS_GT_20261126.json",
+          "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json"
+        ],
+        "classification": "AUTH_FAILURE",
+        "currentFileCalls": 0,
+        "result": "Direct metadata access on the configured GT/HN originals previously returned accessDenied. The current profile is identified. No fresh grant or new December observation is evidenced.",
+        "next": "The workbook owner can grant read-only access to these two existing originals to the identified corporate profile. After an effective permission change, read worksheet names and original December headers; apply the project-specific mapping."
       }
     }
   },
