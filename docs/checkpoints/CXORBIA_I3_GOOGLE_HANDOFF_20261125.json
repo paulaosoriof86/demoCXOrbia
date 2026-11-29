@@ -1377,15 +1377,15 @@
   "next": {
     "finance": "Preserve the two-session C09/C10 Finance UI, XLSX and PDF proof on the predecessor. Cover remaining roles, liquidation and HR-bound KPIs.",
     "academy": "25 scoped obligations consumed; retire this native request. Honor remaining original process clauses.",
-    "deployment": "I3 HOLD. Dirección granted one monitored DEV window for 7f78a8fa and image abda5252. Before any operational mutation, demonstrate independent Make reader shutdown and native recovery after disconnect. Keep Insurance active. Reconcile the meter, live jobs, four registered sheets, queues and schedules. Once armed, close and verify the QA writer, protect 90 publication + 100 recovery + 202 preventive credits plus shared debits, use the existing paired job and drain the predecessor before reader activation. Stop new reads on an unexplained debit, lost observability or recovery risk. Consume the five probe receipts and complete the served acceptance using the existing 52-task reconciliation.",
+    "deployment": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
     "production": "Require I3 GO and Paula approval of the exact I4 artifact.",
     "f3": "Preserve the GT escenario L2 focal certification on the d727 pair and its completed cleanup. Continue only the outstanding original B14/F3 clauses. The two physical PATCHes, independent reads, replays, rejections and cleanup are sealed for this attempt.",
     "googleExecution": {
       "project": "cxorbia-backend-dev",
       "job": "vrm154-156-dev-materialization",
-      "imageReceipt": "docs/checkpoints/CXORBIA_I3_GOOGLE_IMAGE_BUILD_ABDA5252_20261127.json",
+      "imageReceipt": null,
       "servedReceipt": "docs/checkpoints/CXORBIA_I3_GOOGLE_BUILD_6050930a-71a6-46c2-b2bc-9cce75d46099_AUTOMATIC_DEV_RECEIPT.json",
-      "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1",
+      "launchTag": null,
       "preflight": "docs/checkpoints/CXORBIA_I3_CONTROLLED_WINDOW_STAGE_READBACK_20261127.json",
       "monitoredAuthority": {
         "path": "docs/checkpoints/CXORBIA_I3_MONITORED_WINDOW_149B_AUTHORITY_AND_INTERRUPTION_20261127.json",
@@ -1420,6 +1420,11 @@
         "pairedReleaseAuthorizedForDigest": false,
         "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
         "next": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits."
+      },
+      "priorUnusedImageRequest": {
+        "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+        "imageReceipt": "docs/checkpoints/CXORBIA_I3_GOOGLE_IMAGE_BUILD_ABDA5252_20261127.json",
+        "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1"
       }
     },
     "recoveryOnReconnect": {
@@ -1456,6 +1461,27 @@
         "currentFileCalls": 0,
         "result": "Direct metadata access on the configured GT/HN originals previously returned accessDenied. The current profile is identified. No fresh grant or new December observation is evidenced.",
         "next": "The workbook owner can grant read-only access to these two existing originals to the identified corporate profile. After an effective permission change, read worksheet names and original December headers; apply the project-specific mapping."
+      },
+      "carriedScopesAtProductSource": {
+        "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+        "parent": "17d5a65a942f585c580a792d45201f0c2cb61977",
+        "sourceReceipt": "docs/checkpoints/CXORBIA_I3_C06_C07_D07_ISOLATED_IMAGE_20261128.json",
+        "taskIds": [
+          "A02",
+          "A03",
+          "A04",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D08",
+          "E01",
+          "E04"
+        ],
+        "distinctTraceOwnersVerified": 19,
+        "scope": "The prior per-task traced blobs are present at both product commits. All prior receipt limitations apply, including served acceptance where required.",
+        "newFullTaskClosures": []
       }
     }
   },
