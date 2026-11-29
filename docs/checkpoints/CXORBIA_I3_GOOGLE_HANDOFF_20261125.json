@@ -1501,6 +1501,29 @@
           "passed": 78,
           "failed": 0,
           "scope": "offline publication and historical receipt controls, no served acceptance"
+        },
+        "googleReadback": {
+          "controlSha": "6c02fe4f6e42bcb6c5395b01092a97a1b4f0b7a2",
+          "project": "cxorbia-backend-dev",
+          "imageVerifier": "tools/qa/cxorbia-i3-paired-google.py#verified_image",
+          "executor": "Google Cloud Shell, read-only gcloud calls and immutable Git refs",
+          "build": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+          "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+          "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+          "verifiedImageDigest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+          "checkedArchiveSize": 431352,
+          "verifiedSourceObjectGenerations": [
+            "1795976631378295",
+            "1795976636173868"
+          ],
+          "observedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
+          "observedRuntimeDigest": "sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+          "observedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
+          "observedFirestoreRuleset": "25cb3df2-fa16-4804-9124-38d0a8fac057",
+          "publicationRunId": null,
+          "newProductBuilds": 0,
+          "verifiedStopReceipt": false,
+          "verifiedIssuerRevocation": false
         }
       }
     },
