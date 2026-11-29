@@ -12,7 +12,6 @@
   function canonicalPeriod(){return str(CX.data?.period?.()?.periodKey||CX.data?.period?.()?.key||CX.data?.currentPeriodId).replace(/^cinepolis-/,'');}
   function canonicalPeriodId(){return str(CX.data?.currentPeriodId);}
   function canonicalProjectId(){return str(CX.data?.currentProjectId||CX.BACKEND?.defaultProjectId);}
-  function branchId(v){return str((str(v?.sucursal)+'|'+str(v?.ciudad)).toLowerCase().replace(/\s+/g,'-'));}
   function records(){
     const project=canonicalProjectId(),periodId=canonicalPeriodId(),period=canonicalPeriod();
     return arr(CX.data?.__protectedReservations).filter(r=>
@@ -58,7 +57,10 @@
     CX.reservas.list=()=>records();
     CX.reservas._persist=()=>false;
     CX.reservas.reservar=async(_pid,rec)=>{
-      const duplicate=records().find(r=>str(r.sucursalId||r.branchId)===str(rec?.sucursalId||rec?.branchId)&&str(r.periodo||canonicalPeriod())===str(rec?.periodo||canonicalPeriod())&&str(r.shopperId)===str(rec?.shopperId));
+      const duplicate=records().find(r=>(r.visitId||r.visitaId||r.hrRowId
+        ? (str(r.visitId||r.visitaId)===str(rec?.visitId)&&(!r.hrRowId||str(r.hrRowId)===str(rec?.hrRowId)))
+          ||(!!r.hrRowId&&str(r.hrRowId)===str(rec?.hrRowId)&&(!r.visitId&&!r.visitaId))
+        : str(r.sucursalId||r.branchId)===str(rec?.sucursalId||rec?.branchId))&&str(r.periodo||canonicalPeriod())===str(rec?.periodo||canonicalPeriod())&&str(r.shopperId)===str(rec?.shopperId));
       if(duplicate)return {dup:true,r:duplicate};
       const result=assertAck(await CX.data.createReservation(Object.assign({},rec,{periodo:rec?.periodo||canonicalPeriod()}),{ackAware:true,reason:'reservation_create'}));
       await refresh('reservation_create_ack');
@@ -77,9 +79,9 @@
     CX.reservas.cruzar=async(_pid,periodo)=>{
       let cruzadas=0;
       for(const r of records().filter(r=>str(r.periodo)===str(periodo)&&['asignada','aprobada'].includes(str(r.estado||r.status)))){
-        const v=arr(CX.data?._visitas).find(v=>str(v.projectId)===canonicalProjectId()&&str(v.periodId)===canonicalPeriodId()&&branchId(v)===str(r.sucursalId||r.branchId)&&(!v.shopperId||str(v.estado)==='disponible'));
+        const v=CX.reservas.visitaReservada(canonicalPeriodId(),r);
         if(!v||!r.shopperId)continue;
-        await CX.reservas.setEstado(null,r.id||r.reservationId,'cruzada',{visitId:v.id||v.visitId,shopperId:r.shopperId,shopper:r.shopper});
+        await CX.reservas.setEstado(null,r.id||r.reservationId,'cruzada',{visitId:v.visitId||v.id,hrRowId:v.hrRowId,shopperId:r.shopperId,shopper:r.shopper});
         cruzadas++;
       }
       return {cruzadas,providerAck:true};
