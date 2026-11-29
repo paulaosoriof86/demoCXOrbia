@@ -186,7 +186,54 @@
       "stageScriptSHA256": "2a3fc87f5396107f15054ce139396f42c4a5a9ff19e781538d103df4369be98f"
     },
     "servingChanged": false,
-    "sourceArchiveSize": 438263
+    "sourceArchiveSize": 438263,
+    "authenticatedFrontend": {
+      "nativeReceiptUri": "gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/b021fd02-53e3-410b-89fa-597991b238b1/isolated-browser-readback.json#1795917081991685",
+      "nativeReceiptSha256": "c0949a185e0fbd379858404387c08b2c8c12173bd505f05f0c6011b91da233b0",
+      "readback": {
+        "schemaVersion": "cxorbia.i3.google-isolated-browser-readback.v1",
+        "source": "46a993ac054cbb3f05424a2d0b737590cdc639af",
+        "tree": "db4aaf954c163732a77be31374a62a597ee10208",
+        "build": "b021fd02-53e3-410b-89fa-597991b238b1",
+        "digest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
+        "browser": {
+          "browser": "134.0.6998.35",
+          "E09": {
+            "passwordSignIns": 2,
+            "createFromForm": true,
+            "secondSession": true,
+            "serverReadback": true,
+            "foreignProject": "permission-denied",
+            "softDeleteVerified": true
+          },
+          "E10": {
+            "fileMappingForm": true,
+            "authenticatedHttp": true,
+            "previewWrites": 0,
+            "explicitConfirmation": true,
+            "ack": true,
+            "providerWrites": 5,
+            "secondSessionReadback": true
+          }
+        },
+        "owners": {
+          "app/modules/marketing.js": "12125d5327ec6a05f1a014d6a3ea93e5cd8c0ff6",
+          "app/core/backend-resources.js": "67b07c8f5bb8912f94c008102c7894da70df2d31",
+          "app/core/backend-bulletins.js": "526472704a347a6422c2313f2846d331919b017a",
+          "app/modules/importador.js": "3b67ae3f6d7949183465e1acf41dea25b6d81241",
+          "app/core/importador.js": "324bfb16d2a995f7a03dae57bbea3834e16f0c51",
+          "app/adapters/cxorbia-command-adapter-v1.js": "d29f664022397de814dc78bde03382d3d51a0bdb",
+          "app/adapters/cxorbia-command-http-transport-v1.js": "72bdfcdaa5667b62b52962396631e1665506ba13"
+        },
+        "fixture": "two Marketing coordinator sessions and two importer admin sessions. Password via Firebase Auth Emulator and durable Firestore Emulator. Original UI modules loaded into an isolated component fixture in Chromium. The normal authenticated HTTP transport calls the unmodified runtime pinned by digest.",
+        "runtimeNetwork": "none",
+        "publishedPorts": 0,
+        "publicHostingChanged": false,
+        "ownedContainersRemoved": 4,
+        "remaining": 0,
+        "makeCalls": 0
+      }
+    }
   },
   "original52": {
     "newTerminalContracts": [],

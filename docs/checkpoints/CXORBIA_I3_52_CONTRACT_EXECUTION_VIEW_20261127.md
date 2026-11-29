@@ -496,6 +496,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 
 **Disposición vigente.** Evidencia existente pendiente de incorporación o traslado. **Dependencia de la siguiente acción.** Incorporación.
 
+**Evidencia del sucesor aislado del 28 de noviembre.** En la imagen acumulativa, la ruta HTTP autenticada rechazó la entrada vacía con HTTP 400 y sin ACK. Continúa vigente la evidencia histórica de generación válida. [Recibo de la imagen y del navegador](CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json).
+
 **Prueba discriminante y condición de cierre.** Vincular RUN1778 con quince preguntas, decisión de revisión, ACK, replay y limpieza en la fuente probada. El resultado se contrasta con la aceptación original consignada arriba.
 
 ### D04 · Editor y revisión del banco
@@ -932,6 +934,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 
 **Disposición vigente.** Residual contractual. **Dependencia de la siguiente acción.** Servido.
 
+**Evidencia del sucesor aislado del 28 de noviembre.** En Chromium, un coordinador creó contenido en el formulario de Marketing. Un segundo inicio por contraseña recuperó el documento desde Firestore, recibió permission-denied al consultar otro proyecto y confirmó el retiro. El parche conservó V2 frente a la respuesta tardía V1. La aceptación de servicios y acciones ofrecidas conserva su alcance previo. [Recibo de la imagen y del navegador](CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json).
+
 **Prueba discriminante y condición de cierre.** Contrastar las acciones ofrecidas por calendario y servicios con su persistencia o proveedor. Documentar funcionalidades futuras sólo bajo su autoridad vigente. El resultado se contrasta con la aceptación original consignada arriba.
 
 ### E10 · Importador y mapeos
@@ -951,6 +955,8 @@ Alcances registrados el 25 de noviembre. Los recibos posteriores y la acción vi
 - **Vigente en el alcance E10.** E10 nativo de feea0c34, ejecución 2f54ef2415ac49b2b08d7e4881bb4e30, 104 pruebas técnicas y 13/13 casos de reglas y consultas. Pendiente aceptación con el frontend servido.
 
 **Disposición vigente.** Residual contractual. **Dependencia de la siguiente acción.** Sucesor.
+
+**Evidencia del sucesor aislado del 28 de noviembre.** En Chromium, el formulario original mapeó la entrada sintética y llamó por HTTP al runtime exacto. La vista previa hizo cero escrituras. El usuario de prueba confirmó el plan, obtuvo ACK y otra sesión leyó la visita en Firestore. La prueba nativa de replay registró cero escrituras. Queda la aceptación desde el Hosting DEV publicado bajo las reglas reconciliadas. [Recibo de la imagen y del navegador](CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json).
 
 **Prueba discriminante y condición de cierre.** Desde el frontend autenticado efectuar dry-run sin escrituras, confirmar, importar fixture sintético, releer en sesión nueva, repetir sin duplicados, denegar fuera de scope y limpiar. El resultado se contrasta con la aceptación original consignada arriba.
 
