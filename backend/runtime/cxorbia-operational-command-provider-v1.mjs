@@ -13,7 +13,7 @@ export const COMMAND_TYPES=Object.freeze([
   ...IMPORT_COMMANDS,
   'application.create','application.status.update','application.delete','reservation.create','reservation.status.update','reservation.delete',
   'visit.assign','visit.reassign','visit.hr.fields.update','visit.state.update','visit.reschedule','visit.cancel','visit.questionnaire.submit','visit.checkin.evidence','resource.read.receipt','visit.sync.confirm',
-  'support.ticket.create','support.ticket.update','client.nps.submit','client.note.create','client.meeting.request'
+  'support.ticket.create','support.ticket.update','client.nps.submit','client.note.create','client.meeting.request','client.service.request'
 ]);
 export const OPERATOR_ROLES=Object.freeze(['super','admin','ops','coordinador']);
 export const APPLICATION_STATES=Object.freeze(['pendiente','aprobada','rechazada','standby','cancelada']);
@@ -38,6 +38,7 @@ const HR_FIELD_COMMANDS=new Set(['visit.assign','visit.reassign','visit.hr.field
 const CLIENT_COLLABORATION=Object.freeze({
   'client.nps.submit':{entityType:'clientNps',kind:'nps',fields:['score','comment']},
   'client.note.create':{entityType:'clientNote',kind:'note',fields:['subject','detail']},
+  'client.service.request':{entityType:'clientServiceRequest',kind:'service',fields:['subject']},
   'client.meeting.request':{entityType:'clientMeeting',kind:'meeting',fields:['subject','date','time','mode']}
 });
 
@@ -794,10 +795,10 @@ async function transactionExecute(db,command,actor,hrSnapshot,hrRevision,hrField
       entityId='client-'+spec.kind+'-'+sha([command.tenantId,command.projectId,command.periodId,actor.uid,command.commandType,command.idempotencyKey]).slice(0,32);
       const ref=r.bulletins.doc(entityId),existing=await tx.get(ref);
       if(existing.exists)throw new Error('OPS_CLIENT_ENTITY_WITHOUT_RECEIPT');
-      const titles={nps:'Calificación del programa',note:'Anotación del cliente',meeting:'Solicitud de reunión del cliente'};
+      const titles={nps:'Calificación del programa',note:'Anotación del cliente',meeting:'Solicitud de reunión del cliente',service:'Solicitud de servicio del cliente'};
       const values=Object.fromEntries(spec.fields.filter(k=>payload[k]!==undefined).map(k=>[k,typeof payload[k]==='string'?str(payload[k]):payload[k]]));
       const requesterName=str(clientContext.member.name||clientContext.member.displayName)||actor.uid;
-      const body=requesterName+' · '+(spec.kind==='nps'?('Calificación: '+payload.score+'/10'+(str(payload.comment)?' · '+str(payload.comment):'')):str(payload.subject)+' · '+(spec.kind==='note'?str(payload.detail):payload.date+' '+payload.time+' · '+payload.mode+' · '+str(clientContext.project.timeZone||clientContext.project.timezone||'UTC')+' · Pendiente de confirmación'));
+      const body=spec.kind==='service'?requesterName+' · '+str(payload.subject):requesterName+' · '+(spec.kind==='nps'?('Calificación: '+payload.score+'/10'+(str(payload.comment)?' · '+str(payload.comment):'')):str(payload.subject)+' · '+(spec.kind==='note'?str(payload.detail):payload.date+' '+payload.time+' · '+payload.mode+' · '+str(clientContext.project.timeZone||clientContext.project.timezone||'UTC')+' · Pendiente de confirmación'));
       tx.create(ref,{id:entityId,entityId,entityType:'client_collaboration',kind:spec.kind,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,
         status:'active',collaborationStatus:'pending',type:'request',title:titles[spec.kind],body,
         targetUserIds:[actor.uid],targetRoles:['admin'],actionRoute:'tablon',requesterUid:actor.uid,requesterName,
@@ -876,15 +877,32 @@ async function transactionExecute(db,command,actor,hrSnapshot,hrRevision,hrField
       if(actor.role==='shopper'&&shopperId!==actor.shopperId)throw new Error('OPS_RESERVATION_SHOPPER_SCOPE_DENIED');
       const resolved=await resolveVisitDocument(tx,r.visits,visitId,hrRowId,{command,snapshot:hrSnapshot}),v=resolved.data;assertPeriod(command,v);
       if(!isAvailable(v))throw new Error('OPS_RESERVATION_VISIT_NOT_AVAILABLE');
-      if(branchKey(v)!==branchId)throw new Error('OPS_RESERVATION_BRANCH_NOT_ELIGIBLE');
+      const branch=branchKey(v),cut=str(v.executionCut||v.quincena||v.cut||v.executionWindow);
+      const slot=('slot|'+resolved.logicalVisitId+'|'+cut).toLowerCase().replace(/\s+/g,'-');
+      if((branchId!==branch&&branchId!==slot)||(payload.executionCut&&str(payload.executionCut)!==cut))
+        throw new Error('OPS_RESERVATION_BRANCH_NOT_ELIGIBLE');
       const projectSnap=await tx.get(r.project),projectData=projectSnap.exists?(projectSnap.data()||{}):{};
       if(!reservationFutureEligible(v,projectData))throw new Error('OPS_RESERVATION_FUTURE_WINDOW_REQUIRED');
       const status=str(payload.status||payload.estado||'solicitada').toLowerCase();
       if(!RESERVATION_STATES.includes(status))throw new Error('OPS_RESERVATION_STATUS_INVALID');
-      entityId=entityId||('rsv-'+sha(`${command.tenantId}\0${command.projectId}\0${command.periodId}\0${shopperId}\0${branchId}`).slice(0,28));
+      const prefix=[command.tenantId,command.projectId,command.periodId,shopperId].join('\0')+'\0';
+      const legacyId='rsv-'+sha(prefix+branch).slice(0,28);
+      const slotId='rsv-'+sha(prefix+'visit\0'+resolved.durableVisitId).slice(0,28);
+      // Previous clients used one default record per shopper and branch. Respect
+      // an existing reservation on this visit while allowing a different cut.
+      for(const id of new Set([legacyId,slotId])){
+        if(id===entityId)continue;
+        const previous=await tx.get(r.reservations.doc(id));
+        if(!previous.exists)continue;
+        const old=previous.data(),row=str(old.hrRowId),visit=str(old.visitId||old.visitaId);
+        if(id===slotId||row===hrRowId||[resolved.logicalVisitId,resolved.durableVisitId].includes(visit))
+          throw new Error('OPS_RESERVATION_ALREADY_EXISTS');
+        if(!row&&!visit)throw new Error('OPS_RESERVATION_LEGACY_TARGET_UNRESOLVED');
+      }
+      entityId=entityId||slotId;
       const reservationRef=r.reservations.doc(entityId),reservationSnap=await tx.get(reservationRef);
       if(reservationSnap.exists)throw new Error('OPS_RESERVATION_ALREADY_EXISTS');
-      tx.create(reservationRef,{id:entityId,reservationId:entityId,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,periodo:payload.periodo||null,branchId,sucursalId:branchId,sucursal:v.sucursal||payload.sucursal||null,ciudad:v.ciudad||payload.ciudad||null,pais:v.pais||v.country||payload.pais||null,visitId:resolved.logicalVisitId||visitId,visitaId:resolved.logicalVisitId||visitId,hrRowId:str(v.hrRowId)||hrRowId,sourceRevision:str(payload.sourceRevision)||null,shopperId,shopper:payload.shopper||null,status,estado:status,source:'platform',eligibilitySource:'live_hr_exact_visit',version:1,createdAt:now(),updatedAt:now()});providerWrites++;
+      tx.create(reservationRef,{id:entityId,reservationId:entityId,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,periodo:payload.periodo||null,branchId:branch,sucursalId:branchId,executionCut:cut||null,sucursal:v.sucursal||payload.sucursal||null,ciudad:v.ciudad||payload.ciudad||null,pais:v.pais||v.country||payload.pais||null,visitId:resolved.logicalVisitId||visitId,visitaId:resolved.logicalVisitId||visitId,hrRowId:str(v.hrRowId)||hrRowId,sourceRevision:str(payload.sourceRevision)||null,shopperId,shopper:payload.shopper||null,status,estado:status,source:'platform',eligibilitySource:'live_hr_exact_visit',version:1,createdAt:now(),updatedAt:now()});providerWrites++;
       auditEntityType='reservation';
     }
     else if(command.commandType==='reservation.status.update'){
@@ -895,7 +913,13 @@ async function transactionExecute(db,command,actor,hrSnapshot,hrRevision,hrField
       const shopperId=str(payload.shopperId||reservation.shopperId),visitId=str(payload.visitId||payload.visitaId);
       if(!shopperId)throw new Error('OPS_RESERVATION_SHOPPER_REQUIRED');
       if(visitId){
-        const resolved=await resolveVisitDocument(tx,r.visits,visitId,payload.hrRowId||reservation.hrRowId,{command,snapshot:hrSnapshot}),vRef=resolved.ref,v=resolved.data;assertPeriod(command,v);
+        if(!['asignada','aprobada','cruzada'].includes(status))throw new Error('OPS_RESERVATION_ASSIGNMENT_STATUS_REQUIRED');
+        const boundRow=str(reservation.hrRowId),boundVisit=str(reservation.visitId||reservation.visitaId);
+        if(boundRow&&payload.hrRowId&&boundRow!==str(payload.hrRowId))throw new Error('OPS_RESERVATION_VISIT_MISMATCH');
+        const resolved=await resolveVisitDocument(tx,r.visits,visitId,boundRow||payload.hrRowId,{command,snapshot:hrSnapshot}),vRef=resolved.ref,v=resolved.data;assertPeriod(command,v);
+        if((boundVisit&&![resolved.logicalVisitId,resolved.durableVisitId,v.id,v.visitId,...arr(v.durableAliasIds)].map(str).includes(boundVisit))||
+          (boundRow&&boundRow!==str(v.hrRowId))||(!boundVisit&&!boundRow&&branchKey(v)!==str(reservation.branchId||reservation.sucursalId)))
+          throw new Error('OPS_RESERVATION_VISIT_MISMATCH');
         const assigned=str(v.shopperId);if(assigned&&assigned!==shopperId)throw new Error('OPS_VISIT_ALREADY_ASSIGNED_OTHER_SHOPPER');
         if(!assigned&&!isAvailable(v))throw new Error('OPS_VISIT_NOT_AVAILABLE');
         tx.set(vRef,{shopperId,estado:'asignada',status:'asignada',assignmentSource:'platform',assignmentSyncStatus:'pending_hr',lastSyncedAt:null,updatedAt:now(),version:Number(v.version||0)+1},{merge:true});providerWrites++;
@@ -1115,7 +1139,8 @@ async function transactionExecute(db,command,actor,hrSnapshot,hrRevision,hrField
       if(resource.periodId&&str(resource.periodId)!==command.periodId)throw new Error('OPS_RESOURCE_PERIOD_MISMATCH');
       const roles=arr(resource.visibleRoles).map(str);if(resource.targetAll!==true&&!roles.includes('shopper'))throw new Error('OPS_RESOURCE_SHOPPER_VISIBILITY_DENIED');
       const revision=str(resource.contentRevision||resource.version||resource.updatedAt||'source-current');
-      if(str(payload.resourceRevision)&&str(payload.resourceRevision)!==revision)throw new Error('OPS_RESOURCE_REVISION_CONFLICT');
+      if(!str(payload.resourceRevision))throw new Error('OPS_RESOURCE_REVISION_REQUIRED');
+      if(str(payload.resourceRevision)!==revision)throw new Error('OPS_RESOURCE_REVISION_CONFLICT');
       const visitKeys=[resolved.logicalVisitId,resolved.durableVisitId,v.id,v.visitId,v.hrRowId].filter(Boolean).map(str);
       if([resource.visitaId,resource.visitId,resource.assignedVisitId].filter(Boolean).some(id=>!visitKeys.includes(str(id))))throw new Error('OPS_RESOURCE_VISIT_SCOPE_MISMATCH');
       const receiptKey=sha([command.tenantId,command.projectId,command.periodId,actor.shopperId,visitId,resourceId,revision]).slice(0,36),readAt=str(payload.readAt)||now();

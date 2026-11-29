@@ -2,23 +2,46 @@
    estados, importador inteligente, creación manual/IA, edición y reprogramación.
    Genérico (mystery shopping / investigación / consultoría). */
 CX.mktStore = CX.mktStore || {
-  _p:null, _month:'2026-06',
+  _p:null, _month:'',
   CANALES:['Instagram','Facebook','LinkedIn','WhatsApp','Correo','TikTok','Blog'],
   TIPOS:['Texto','Imagen','Video','Carrusel','Reel','Encuesta'],
   ENFOQUES:['Convocatoria de shoppers','Caso de éxito','Tip de servicio','Promoción de servicio','Reclutamiento','Investigación de mercados','Institucional'],
   ESTADOS:[['idea','Idea','n'],['borrador','Borrador','a'],['programado','Programado','b'],['publicado','Publicado','g']],
-  seed(){ return [
-    {id:'m1',titulo:'Mystery Shopping bien hecho = mejoras reales',enfoque:'Caso de éxito',canal:'LinkedIn',tipo:'Texto',estado:'publicado',fecha:'2026-06-09',hora:'09:00',alc:3200,interac:214,leads:11,copy:'Medir la experiencia real cambia decisiones. Te contamos cómo.'},
-    {id:'m2',titulo:'Tendencias 2026 en servicio al cliente',enfoque:'Investigación de mercados',canal:'Blog',tipo:'Texto',estado:'publicado',fecha:'2026-06-11',hora:'08:00',alc:1450,interac:96,leads:6},
-    {id:'m3',titulo:'¿Tu personal saluda en los primeros 30s?',enfoque:'Tip de servicio',canal:'Instagram',tipo:'Reel',estado:'publicado',fecha:'2026-06-15',hora:'18:00',alc:5400,interac:430,leads:18},
-    {id:'m4',titulo:'Buscamos evaluadores incógnitos en Capital',enfoque:'Convocatoria de shoppers',canal:'Facebook',tipo:'Imagen',estado:'programado',fecha:'2026-06-16',hora:'12:00',alc:0,interac:0,leads:0},
-    {id:'m5',titulo:'Auditoría de experiencia para retail',enfoque:'Promoción de servicio',canal:'Correo',tipo:'Texto',estado:'programado',fecha:'2026-06-17',hora:'10:00',alc:0,interac:0,leads:0},
-    {id:'m6',titulo:'3 señales de mal servicio que pierdes ventas',enfoque:'Tip de servicio',canal:'TikTok',tipo:'Video',estado:'borrador',fecha:'2026-06-24',hora:'17:00',alc:0,interac:0,leads:0},
-  ]; },
-  list(){ if(!this._p) this._p=this.seed(); return this._p; },
-  add(o){ this.list().unshift(Object.assign({id:'m'+Date.now().toString(36),estado:'idea',hora:'09:00',alc:0,interac:0,leads:0},o)); CX.bus&&CX.bus.emit('mkt'); },
-  update(id,patch){ const o=this.list().find(x=>x.id===id); if(o){Object.assign(o,patch);CX.bus&&CX.bus.emit('mkt');} },
-  del(id){ this._p=this.list().filter(x=>x.id!==id); CX.bus&&CX.bus.emit('mkt'); },
+  scope(){
+    const c=CX.backendBulletins.clientCollaborationScope();
+    if(!['super','admin','ops','coordinador'].includes(c.role))throw Error('MARKETING_OPERATOR_REQUIRED');
+    return JSON.stringify(c);
+  },
+  list(){try{return this.loadedScope===this.scope()?this._p||[]:[];}catch(_){return [];}},
+  async load(){
+    const scope=this.scope(), readId=(this._loadSeq=(this._loadSeq||0)+1), rows=await CX.backendResources.marketingEntries();
+    if(this.scope()!==scope)throw Error('MARKETING_SCOPE_CHANGED');
+    if(readId!==this._loadSeq)return;
+    this._p=rows.map(row=>({...row.content,id:row.id,version:row.version}));
+    if(this.loadedScope!==scope){
+      const period=CX.data?.period?.()||{},month=String(period.periodKey||period.id||'').match(/(?:^|-)(\d{4}-(?:0[1-9]|1[0-2]))$/);
+      this._month=month?.[1]||new Date().toISOString().slice(0,7);
+    }
+    this.loadedScope=scope;
+  },
+  async save(id,content,version,openedScope){
+    if(this.scope()!==openedScope)throw Error('MARKETING_SCOPE_CHANGED');
+    const ctx=CX.backendResources.scope(),resourceType='marketing_content';
+    const bytes=new TextEncoder().encode(JSON.stringify([id,version??null,content]));
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    const idempotencyKey='marketing:'+Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+    if(this.scope()!==openedScope)throw Error('MARKETING_SCOPE_CHANGED');
+    const ack=await CX.backendResources.saveMetadata({...ctx,id,resourceType,visibleRoles:[],targetAll:false,content},
+      {expectedType:resourceType,expectedVersion:version,createOnly:version==null,requireReadback:true,idempotencyKey});
+    if(this.scope()!==openedScope||ack?.providerAck!==true||ack.readback?.confirmed!==true||ack.readback.item?.id!==id)throw Error('MARKETING_ACK_PENDING');
+    await this.load();
+  },
+  async remove(item,openedScope){
+    if(this.scope()!==openedScope)throw Error('MARKETING_SCOPE_CHANGED');
+    const ack=await CX.backendResources.deleteMetadata(item.id,{expectedType:'marketing_content',expectedVersion:item.version,requireReadback:true,idempotencyKey:'marketing.delete:'+item.id+':'+item.version});
+    if(this.scope()!==openedScope||ack?.readback?.confirmed!==true||ack.providerAck!==true)throw Error('MARKETING_DELETE_PENDING');
+    await this.load();
+  },
   tone(e){ return (this.ESTADOS.find(x=>x[0]===e)||[])[2]||'n'; },
   estLbl(e){ return (this.ESTADOS.find(x=>x[0]===e)||[])[1]||e; },
   canalIcon(c){ return {Instagram:'📸',Facebook:'📘',LinkedIn:'💼',WhatsApp:'📲',Correo:'✉️',TikTok:'🎵',Blog:'📝'}[c]||'📣'; },
@@ -26,6 +49,13 @@ CX.mktStore = CX.mktStore || {
 
 CX.module('marketing', ({data,ui})=>{
   const S=CX.mktStore, host=ui.el('div');
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const submit=async(button,write,done)=>{
+    if(button.disabled)return;
+    button.disabled=true;
+    try{await write();done();}catch(_){ui.toast('No se pudo confirmar el cambio en el calendario. Vuelve a consultar o reintenta.','warn');}
+    finally{button.disabled=false;}
+  };
   const shift=(ym,d)=>{let[y,m]=ym.split('-').map(Number);m+=d;if(m<1){m=12;y--}if(m>12){m=1;y++}return y+'-'+String(m).padStart(2,'0');};
   const monthLabel=(ym)=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('es-GT',{month:'long',year:'numeric'});};
 
@@ -57,7 +87,7 @@ CX.module('marketing', ({data,ui})=>{
     for(let d=1;d<=days;d++){const items=byDay[d]||[];
       cells.push(`<div class="mk-cell" data-day="${d}">
         <div class="mk-daynum">${d}</div>
-        ${items.map(x=>`<div class="mk-chip" data-piece="${x.id}" title="${x.titulo}"><span>${S.canalIcon(x.canal)}</span><span class="mk-chip-t">${x.titulo}</span><i class="mk-dot" style="background:var(--${S.tone(x.estado)})"></i></div>`).join('')}
+        ${items.map(x=>`<div class="mk-chip" data-piece="${esc(x.id)}" title="${esc(x.titulo)}"><span>${S.canalIcon(x.canal)}</span><span class="mk-chip-t">${esc(x.titulo)}</span><i class="mk-dot" style="background:var(--${S.tone(x.estado)})"></i></div>`).join('')}
       </div>`);
     }
 
@@ -99,25 +129,25 @@ CX.module('marketing', ({data,ui})=>{
     host.querySelectorAll('.mk-cell[data-day]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('[data-piece]'))return;const d=c.dataset.day;editor(null,ym+'-'+String(d).padStart(2,'0'));}));
     const km={all:['Contenidos del mes',mes],alc:['Por alcance',pub],int:['Por interacción',pub],leads:['Por leads',pub]};
     host.querySelectorAll('#mkKpis [data-mk]').forEach(el=>el.addEventListener('click',()=>{const d=km[el.dataset.mk];
-      ui.modal(d[0]+' ('+d[1].length+')',d[1].length?`<table class="tbl"><thead><tr><th>Pieza</th><th>Canal</th><th>Estado</th><th>Alcance</th><th>Leads</th></tr></thead><tbody>${d[1].map(x=>`<tr class="hov" data-pk="${x.id}" style="cursor:pointer"><td><b>${x.titulo}</b></td><td style="font-size:12px">${S.canalIcon(x.canal)} ${x.canal}</td><td>${ui.bdg(S.estLbl(x.estado),S.tone(x.estado))}</td><td>${x.alc?x.alc.toLocaleString():'—'}</td><td>${x.leads||'—'}</td></tr>`).join('')}</tbody></table>`:ui.empty('📣','Sin contenidos.'),{onMount:(ov,close)=>ov.querySelectorAll('[data-pk]').forEach(tr=>tr.addEventListener('click',()=>{close();editor(S.list().find(x=>x.id===tr.dataset.pk));}))});
+      ui.modal(d[0]+' ('+d[1].length+')',d[1].length?`<table class="tbl"><thead><tr><th>Pieza</th><th>Canal</th><th>Estado</th><th>Alcance</th><th>Leads</th></tr></thead><tbody>${d[1].map(x=>`<tr class="hov" data-pk="${esc(x.id)}" style="cursor:pointer"><td><b>${esc(x.titulo)}</b></td><td style="font-size:12px">${S.canalIcon(x.canal)} ${esc(x.canal)}</td><td>${ui.bdg(S.estLbl(x.estado),S.tone(x.estado))}</td><td>${esc(x.alc?x.alc.toLocaleString():'—')}</td><td>${esc(x.leads||'—')}</td></tr>`).join('')}</tbody></table>`:ui.empty('📣','Sin contenidos.'),{onMount:(ov,close)=>ov.querySelectorAll('[data-pk]').forEach(tr=>tr.addEventListener('click',()=>{close();editor(S.list().find(x=>x.id===tr.dataset.pk));}))});
     }));
   };
 
-  const editor=(x,presetFecha)=>{ const isNew=!x; x=x||{fecha:presetFecha||(S._month+'-15'),hora:'09:00',canal:'LinkedIn',tipo:'Texto',enfoque:'Tip de servicio',estado:'idea'};
+  const editor=(x,presetFecha)=>{ const isNew=!x,scope=S.scope(),id=x?.id||'mkt-'+crypto.randomUUID(); x=x||{fecha:presetFecha||(S._month+'-15'),hora:'09:00',canal:'LinkedIn',tipo:'Texto',enfoque:'Tip de servicio',estado:'idea'};
     ui.modal(isNew?'＋ Nuevo contenido':'Editar contenido',`
       <div class="grid g2" style="gap:10px 12px">
-        <div><label class="lbl">Fecha</label><input class="inp" id="ed_f" type="date" value="${x.fecha||''}"></div>
-        <div><label class="lbl">Hora</label><input class="inp" id="ed_h" type="time" value="${x.hora||'09:00'}"></div>
+        <div><label class="lbl">Fecha</label><input class="inp" id="ed_f" type="date" value="${esc(x.fecha||'')}"></div>
+        <div><label class="lbl">Hora</label><input class="inp" id="ed_h" type="time" value="${esc(x.hora||'09:00')}"></div>
         <div><label class="lbl">Canal</label><select class="sel" id="ed_canal">${S.CANALES.map(c=>`<option ${c===x.canal?'selected':''}>${c}</option>`).join('')}</select></div>
         <div><label class="lbl">Tipo</label><select class="sel" id="ed_tipo">${S.TIPOS.map(t=>`<option ${t===x.tipo?'selected':''}>${t}</option>`).join('')}</select></div>
         <div><label class="lbl">Enfoque</label><select class="sel" id="ed_enf">${S.ENFOQUES.map(e=>`<option ${e===x.enfoque?'selected':''}>${e}</option>`).join('')}</select></div>
         <div><label class="lbl">Estado</label><select class="sel" id="ed_est">${S.ESTADOS.map(e=>`<option value="${e[0]}" ${e[0]===x.estado?'selected':''}>${e[1]}</option>`).join('')}</select></div>
       </div>
-      <label class="lbl" style="margin-top:10px">Título</label><input class="inp" id="ed_tit" value="${(x.titulo||'').replace(/"/g,'&quot;')}">
-      <label class="lbl" style="margin-top:10px">Copy (cuerpo)</label><textarea class="inp" id="ed_copy" rows="4">${x.copy||''}</textarea>
+      <label class="lbl" style="margin-top:10px">Título</label><input class="inp" id="ed_tit" value="${esc(x.titulo)}">
+      <label class="lbl" style="margin-top:10px">Copy (cuerpo)</label><textarea class="inp" id="ed_copy" rows="4">${esc(x.copy||'')}</textarea>
       <div class="grid g2" style="gap:10px 12px;margin-top:10px">
-        <div><label class="lbl">CTA</label><input class="inp" id="ed_cta" value="${(x.cta||'').replace(/"/g,'&quot;')}" placeholder="Ej. Agenda una demo"></div>
-        <div><label class="lbl">Hashtags</label><input class="inp" id="ed_tags" value="${(x.tags||'').replace(/"/g,'&quot;')}" placeholder="#CX #MysteryShopping"></div>
+        <div><label class="lbl">CTA</label><input class="inp" id="ed_cta" value="${esc(x.cta)}" placeholder="Ej. Agenda una demo"></div>
+        <div><label class="lbl">Hashtags</label><input class="inp" id="ed_tags" value="${esc(x.tags)}" placeholder="#CX #MysteryShopping"></div>
       </div>
       <div class="flex wrap" style="gap:8px;margin-top:12px">
         <button class="btn btn-soft btn-sm" id="ed_ia">✨ Generar copy con IA</button>
@@ -131,16 +161,16 @@ CX.module('marketing', ({data,ui})=>{
       ov.querySelector('#ed_ia').addEventListener('click',()=>{ov.querySelector('#ed_copy').value=iaCopy(ov.querySelector('#ed_enf').value,ov.querySelector('#ed_canal').value);ui.toast('Copy generado (heurística local, sin proveedor de IA real conectado)','ok',3200);});
       ov.querySelector('#ed_pieza').addEventListener('click',()=>ui.toast('Pieza visual: borrador listo · generación real pendiente de conexión (Canva)','ok',3200));
       ov.querySelector('#ed_prog').addEventListener('click',()=>{ov.querySelector('#ed_est').value='programado';ui.toast('Programación preparada (preview) para '+ov.querySelector('#ed_canal').value+' · publicación real pendiente backend/Make','ok');});
-      const del=ov.querySelector('#ed_del'); if(del)del.addEventListener('click',()=>{S.del(x.id);close();draw();ui.toast('Contenido eliminado','');});
-      ov.querySelector('#ed_save').addEventListener('click',()=>{
+      const del=ov.querySelector('#ed_del'); if(del)del.addEventListener('click',()=>submit(del,()=>S.remove(x,scope),()=>{close();draw();ui.toast('Contenido eliminado','ok');}));
+      ov.querySelector('#ed_save').addEventListener('click',e=>{
         const patch={fecha:ov.querySelector('#ed_f').value,hora:ov.querySelector('#ed_h').value,canal:ov.querySelector('#ed_canal').value,tipo:ov.querySelector('#ed_tipo').value,enfoque:ov.querySelector('#ed_enf').value,estado:ov.querySelector('#ed_est').value,titulo:ov.querySelector('#ed_tit').value.trim()||'(sin título)',copy:ov.querySelector('#ed_copy').value,cta:ov.querySelector('#ed_cta').value,tags:ov.querySelector('#ed_tags').value};
-        if(isNew)S.add(patch);else S.update(x.id,patch);
-        close();draw();ui.toast(isNew?'Contenido creado':'Contenido actualizado · reprogramado','ok');
+        const {id:previousId,version,...existing}=x;
+        submit(e.currentTarget,()=>S.save(id,{...existing,...patch},version,scope),()=>{close();draw();ui.toast(isNew?'Contenido creado':'Contenido actualizado','ok');});
       });
     }});
   };
 
-  const genMonth=()=>ui.modal('✨ Generar mes con IA',`
+  const genMonth=()=>{const scope=S.scope(),ids=Array.from({length:20},()=>'mkt-'+crypto.randomUUID());return ui.modal('✨ Generar mes con IA',`
     <p style="font-size:12.5px;color:var(--t2);margin-bottom:10px">La IA arma un calendario del mes con criterios estratégicos: objetivo del embudo, temáticas, CTA, hashtags y herramienta de generación.</p>
     <div class="grid g2" style="gap:10px 12px;margin-bottom:8px">
       <div><label class="lbl">Nº de piezas</label><input class="inp" id="gm_n" type="number" value="8"></div>
@@ -154,7 +184,7 @@ CX.module('marketing', ({data,ui})=>{
     <label class="lbl">Hashtags base</label><input class="inp" id="gm_hash" value="#ExperienciaCliente #MysteryShopping #CX" style="margin-bottom:8px">
     <label class="flex" style="gap:8px;font-size:12px;margin-bottom:6px"><input type="checkbox" id="gm_wa" checked> Incluir enlace/CTA a WhatsApp en piezas de conversión</label>
     <div style="text-align:right;margin-top:10px"><button class="btn btn-green btn-sm" id="gm_ok">Generar calendario</button></div>
-  `,{onMount:(ov,close)=>ov.querySelector('#gm_ok').addEventListener('click',()=>{
+  `,{onMount:(ov,close)=>ov.querySelector('#gm_ok').addEventListener('click',e=>submit(e.currentTarget,async()=>{
     const n=Math.max(1,Math.min(20,+ov.querySelector('#gm_n').value||8));
     const fun=ov.querySelector('#gm_fun').value, tool=ov.querySelector('#gm_tool').value, cta=ov.querySelector('#gm_cta').value||'Conoce más', hash=ov.querySelector('#gm_hash').value||'';
     const temas=(ov.querySelector('#gm_tema').value||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -162,9 +192,8 @@ CX.module('marketing', ({data,ui})=>{
     const[y,m]=S._month.split('-').map(Number);const days=new Date(y,m,0).getDate();
     for(let i=0;i<n;i++){const enf=temas.length?{titulo:temas[i%temas.length]}:null;const ef=enf?enf.titulo:S.ENFOQUES[i%S.ENFOQUES.length];const canal=S.CANALES[i%S.CANALES.length];const d=Math.floor((i+1)*days/(n+1));
       let copy=iaCopy(S.ENFOQUES[i%S.ENFOQUES.length],canal)+'\n\n👉 '+cta+(wa&&i%3===0?' · WhatsApp: wa.me/':'')+'\n'+hash;
-      S.add({titulo:(ef.charAt(0).toUpperCase()+ef.slice(1))+' · '+fun.split(' ')[0],enfoque:S.ENFOQUES[i%S.ENFOQUES.length],canal,tipo:S.TIPOS[i%S.TIPOS.length],estado:'borrador',fecha:S._month+'-'+String(d).padStart(2,'0'),hora:'09:00',copy,tool,cta,embudo:fun});}
-    close();draw();ui.toast(n+' piezas generadas ('+tool+' · '+fun.split(' ')[0]+') · revisa y programa'+(CX.ai&&CX.ai.ready()?'':' (conecta IA para contenido a medida)'),'ok',4500);
-  })});
+      await S.save(ids[i],{titulo:(ef.charAt(0).toUpperCase()+ef.slice(1))+' · '+fun.split(' ')[0],enfoque:S.ENFOQUES[i%S.ENFOQUES.length],canal,tipo:S.TIPOS[i%S.TIPOS.length],estado:'borrador',fecha:S._month+'-'+String(d).padStart(2,'0'),hora:'09:00',copy,tool,cta,embudo:fun},undefined,scope);}
+  },()=>{close();draw();ui.toast('Calendario guardado.','ok');}))});};
 
   const importCal=()=>ui.modal('⤒ Importar calendario de contenidos',`
     <p style="font-size:12.5px;color:var(--t2);margin-bottom:10px">Sube tu calendario (Excel/CSV/Sheets) o pégalo. La IA mapea columnas (fecha, canal, tipo, título, copy, estado) — sirve para cualquier formato.</p>
@@ -182,7 +211,7 @@ CX.module('marketing', ({data,ui})=>{
     <div style="text-align:right;margin-top:12px"><button class="btn btn-pr btn-sm" onclick="CX.ui.toast('Preferencia de automatización registrada · pendiente de conexión (Make)','ok',3600);this.closest('.cx-ov').remove()">Registrar preferencia</button></div>
   `);
 
-  draw();
-  CX.bus.on('mkt',()=>draw());
+  host.textContent='Consultando el calendario…';
+  S.load().then(draw).catch(()=>{host.textContent='No se pudo consultar el calendario de este proyecto.';});
   return host;
 });

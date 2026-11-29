@@ -1370,6 +1370,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
       "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
       "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
+    },
+    "latestPairedDigestRatification": {
+      "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+      "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
     }
   },
   "lastChromeConnection": {
@@ -1382,7 +1387,7 @@
   "next": {
     "finance": "Preserve the two-session C09/C10 Finance UI, XLSX and PDF proof on the predecessor. Cover remaining roles, liquidation and HR-bound KPIs.",
     "academy": "25 scoped obligations consumed; retire this native request. Honor remaining original process clauses.",
-    "deployment": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+    "deployment": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
     "production": "Require I3 GO and Paula approval of the exact I4 artifact.",
     "f3": "Preserve the GT escenario L2 focal certification on the d727 pair and its completed cleanup. Continue only the outstanding original B14/F3 clauses. The two physical PATCHes, independent reads, replays, rejections and cleanup are sealed for this attempt.",
     "googleExecution": {
@@ -1390,14 +1395,12 @@
       "job": "vrm154-156-dev-materialization",
       "imageReceipt": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
       "servedReceipt": "docs/checkpoints/CXORBIA_I3_GOOGLE_BUILD_6050930a-71a6-46c2-b2bc-9cce75d46099_AUTOMATIC_DEV_RECEIPT.json",
-      "launchTag": null,
+      "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
       "preflight": "docs/checkpoints/CXORBIA_I3_CONTROLLED_WINDOW_STAGE_READBACK_20261127.json",
       "monitoredAuthority": {
-        "path": "docs/checkpoints/CXORBIA_I3_MONITORED_WINDOW_149B_AUTHORITY_AND_INTERRUPTION_20261127.json",
-        "gitBlob": "c22372cc658067912b11f58cf16a209fa2314f48",
-        "sha256": "8f9ad2843a6f3823b6a006fb1142704034f5c82cd4108a52fa36486f0dbacf17",
-        "state": "AUTHORIZED_NOT_OPENED",
-        "independentRecoveryVerified": false
+        "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+        "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+        "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
       },
       "independentRecovery": {
         "path": "docs/checkpoints/CXORBIA_I3_READER_RECOVERY_IDENTITY_AND_DURABLE_DEADLINE_20261128.json",
@@ -1421,10 +1424,16 @@
         "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
         "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
         "activeWindowSpent": false,
-        "authorizedScope": "IMAGE_VERIFIED_AWAITING_DIGEST_RATIFICATION",
-        "pairedReleaseAuthorizedForDigest": false,
+        "authorizedScope": "ONE_CONDITIONAL_PAIRED_DEV_PUBLICATION",
+        "pairedReleaseAuthorizedForDigest": true,
         "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
-        "next": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits."
+        "next": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
+        "ratification": {
+          "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+          "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+          "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
+        },
+        "launchReady": false
       },
       "priorUnusedImageRequest": {
         "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
@@ -1443,6 +1452,56 @@
         "googleCreatedBuildObserved": true,
         "sameSourceBytesComputedFromGit": true,
         "mayRedispatch": false
+      },
+      "controlledWindowReadback": {
+        "dateGuatemala": "2026-11-29",
+        "scope": "tya/cinepolis",
+        "from": "Firestore project country bindings and both enabled integrationSettings periodSheets. Metadata projections only.",
+        "registryEntries": {
+          "GT": 19,
+          "HN": 19
+        },
+        "authorizedPeriodWindow": [
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ],
+        "registeredSheetsInWindow": {
+          "GT": [
+            1,
+            1,
+            0
+          ],
+          "HN": [
+            1,
+            1,
+            0
+          ]
+        },
+        "matchedEarlierScopedRegistry": true,
+        "excelInventoryVerified": false,
+        "makePaidExecutions": 0,
+        "readerActive": false,
+        "qaWriterActive": true,
+        "incompleteExecutions": {
+          "reader": 0,
+          "writer": 0
+        },
+        "availableCenticredits": "164800",
+        "autoPurchasing": false,
+        "activeNativeGlobalBuilds": 0,
+        "recoverySecretListed": false,
+        "newRelease": false,
+        "focusedControlTests": {
+          "files": [
+            "tools/qa/cxorbia-i3-e10-paired-rules.test.mjs",
+            "tools/qa/cxorbia-i3-reader-stop-native.test.mjs",
+            "tools/qa/cxorbia-i3-google-materialization.test.mjs"
+          ],
+          "passed": 78,
+          "failed": 0,
+          "scope": "offline publication and historical receipt controls, no served acceptance"
+        }
       }
     },
     "recoveryOnReconnect": {

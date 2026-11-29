@@ -1,7 +1,7 @@
 // Independent close-only execution on Cloud Build. It shares the paired
 // publisher's result journal; it cannot start a Make scenario or deploy.
 import fs from 'node:fs';
-import {recoveryBuildSpecDigest} from '../release/cxorbia-i3-e10-rules-contract.mjs';
+import {E10,recoveryBuildSpecDigest} from '../release/cxorbia-i3-e10-rules-contract.mjs';
 import {execFileSync} from 'node:child_process';
 import {createHash,generateKeyPairSync,randomBytes} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -10,8 +10,7 @@ import {newRecoveryRecipient,sealRecoveryEnvelope,prepareRecoveryConsent,createR
 
 const project='cxorbia-backend-dev', secret='cxorbia-dev-make-reader-stop';
 const root='gs://'+project+'_cloudbuild/cxorbia-i3-paired-dev/results/';
-const source='7f78a8fac2ea366860cf41211f8ebc894f7837e6', digest='sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa';
-const launchTag='cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1',grant='dfef949c937fa2013daf0fcb324a6fb3da51d23b';
+const {source,digest,launchTag,authorityBlob:grant}=E10;
 const operator='cxorbia-c6-runner-dev@'+project+'.iam.gserviceaccount.com';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(v);
 const sum=v=>createHash('sha256').update(v).digest('hex');
@@ -294,7 +293,7 @@ run("/workspace/reader-node/bin/node","tools/qa/cxorbia-i3-reader-stop-google.mj
 export function recoveryDefinition(head,generation,native='$BUILD_ID'){
   must(/^[a-f0-9]{40}$/.test(head)&&/^[1-9]\d*$/.test(generation)&&(native==='$BUILD_ID'||uuid(native)),'SOURCE_FAILURE:RECOVERY_DEFINITION');
   return {serviceAccount:'projects/'+project+'/serviceAccounts/'+operator,timeout:'3600s',options:{machineType:'E2_MEDIUM',logging:'CLOUD_LOGGING_ONLY'},
-    tags:['cxorbia-dev-reader-stop-7f78a8fa'],substitutions:{_CXORBIA_CONTROL_SHA:head,_CXORBIA_SOURCE_SHA:source,_CXORBIA_SCOPE:'I3_READER_STOP_RECOVERY'},
+    tags:['cxorbia-dev-reader-stop-'+source.slice(0,8)],substitutions:{_CXORBIA_CONTROL_SHA:head,_CXORBIA_SOURCE_SHA:source,_CXORBIA_SCOPE:'I3_READER_STOP_RECOVERY'},
     steps:[
       {id:'cxorbia-reader-recipient',name:builder,entrypoint:'python3',args:['-c',bootstrap,head,generation,native]},
       {id:'cxorbia-reader-stop-recovery',name:builder,entrypoint:node,dir:checkout,args:[nativeFile,'--watch',native,generation]}

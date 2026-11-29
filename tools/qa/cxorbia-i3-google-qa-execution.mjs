@@ -127,7 +127,7 @@ for i in z.infolist():
  if i.filename.endswith('.json') and not i.is_dir():
   dst=root/i.filename;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(z.read(i))
 `,zip,out],{stdio:['ignore','pipe','pipe'],timeout:45000});
-  if(expected.sourceSha===E10.source){
+  if([E10.source,'7f78a8fac2ea366860cf41211f8ebc894f7837e6'].includes(expected.sourceSha)){
     const result=JSON.parse(fs.readFileSync(path.join(out,'result.json'),'utf8'));
     const proof=fs.readFileSync(path.join(out,'e10-rules-readback.json'));
     const uri='gs://'+bucket+'/cxorbia-i3-paired-dev/results/'+buildId+'/e10-rules-readback.json';
@@ -139,7 +139,7 @@ for i in z.infolist():
       validateRulesSeal(result,buildId),'E10_NATIVE_RULES_SEAL');
     const key=JSON.parse(fs.readFileSync(path.join(out,'e08-key-binding.json'),'utf8'));
     need(key.keyMounted===true && key.keyVersion==='1' && key.secret==='cxorbia-dev-user-mailbox-credential-key' &&
-      key.sendEnabled===false && key.externalAck===false && key.runId===buildId && key.sourceSha===E10.source &&
+      key.sendEnabled===false && key.externalAck===false && key.runId===buildId && key.sourceSha===expected.sourceSha &&
       key.sourceTree===E10.tree && key.runtimeRevision===result.runtimeRevision,'E08_EXACT_SECRET_BINDING');
   }
   const externalExecution=deepFreeze({executionProvider:'GOOGLE_CLOUD_BUILD',runId:buildId,runAttempt:1,runNumber:null,project,...projectNumberBinding,location,resourceName:resource,serviceAccount:build.serviceAccount,stepId:step.id,jobConclusion:'success',workflow:structuredClone(expected.workflow),nativeStepSha256:hash(JSON.stringify(executableStep(step))),producerControlHead:expected.controlSha,sourceSha:expected.sourceSha,sourceTree:expected.sourceTree,request:structuredClone(expected.request),predecessorReceiptPath:expected.predecessorReceiptPath,predecessorReceiptBlob:expected.predecessorReceiptBlob,predecessorExecution:structuredClone(expected.predecessorExecution),startedAt:build.startTime,completedAt:build.finishTime,buildMetadataSha256:hash(buildBytes),nativeLogsSha256:hash(logs),sourceObject:{...source.pin,uri:source.uri},evidenceObject:{...archive.pin,uri:archive.uri},artifactManifest:{uri:manifestUri,sha256:hash(manifestBytes)},artifactDigest:'sha256:'+archive.pin.sha256,nativeBuildVerified:true,scope:'I3_PAIRED_DEV',production:false});

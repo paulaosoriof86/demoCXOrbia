@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {selectHrPeriodWindow} from '../../backend/runtime/cxorbia-excel-operational-snapshot-v1.mjs';
 import {reviewedRecipient} from '../qa/cxorbia-i3-reader-stop-google.mjs';
-import {E10, exactPendingRules, validateMakeAdmission, coldReaderMinimum, recoveryBuildSpecDigest} from './cxorbia-i3-e10-rules-contract.mjs';
+import {E10, exactPendingRules, validateMakeAdmission, coldReaderMinimum, monitoredSheetRegistry, recoveryBuildSpecDigest} from './cxorbia-i3-e10-rules-contract.mjs';
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 const git = (...args) => execFileSync('git', args, {encoding:'utf8',maxBuffer:8*1024*1024});
 const demand = (ok, label) => { if (!ok) throw Error(label); };
@@ -87,7 +87,7 @@ const beforeRuleset = await request(token.access_token, 'GET', `https://firebase
 if (!beforeRuleset.ok) fail('current_ruleset_unavailable', beforeRuleset);
 const beforeFile = (beforeRuleset.payload?.source?.files || []).find(f => f?.name === 'firestore.rules') || (beforeRuleset.payload?.source?.files || [])[0] || {};
 const beforeSourceSha256 = sha(beforeFile.content || '');
-if (execute && expectedProject === E10.project && (sourceSha256 === E10.targetHash || beforeSourceSha256 === E10.targetHash)) {
+if (execute && expectedProject === E10.project && ([E10.targetHash,'751b1074d76704a972926dcf6df8593c30ac19c5baf7a2d87d71f8b6bb52b22d'].some(hash => hash === sourceSha256 || hash === beforeSourceSha256))) {
   throw Error('RELEASE_COMPOSITION_FAILURE:E10_PAIRED_OWNER_REQUIRED');
 }
 const alreadyCurrent = beforeSourceSha256 === sourceSha256;
@@ -158,11 +158,11 @@ console.log(JSON.stringify({projectId:expectedProject,decision:report.decision,e
 
 const monitored = Object.freeze({
   mode: 'DIRECCION_SINGLE_MONITORED_DEV_WINDOW',
-  grant: 'dfef949c937fa2013daf0fcb324a6fb3da51d23b',
+  grant: E10.authorityBlob,
   window: 'c22372cc658067912b11f58cf16a209fa2314f48',
-  launchTag: 'cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1',
-  image: 'abda5252-5455-44d3-b21d-67d76126e1e3',
-  digest: 'sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa',
+  launchTag: E10.launchTag,
+  image: E10.image,
+  digest: E10.digest,
   operator: 'projects/cxorbia-backend-dev/serviceAccounts/cxorbia-c6-runner-dev@cxorbia-backend-dev.iam.gserviceaccount.com'
 });
 const uuid = value => typeof value === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
@@ -335,7 +335,7 @@ export async function bindPaidReaderWindow({control,id,launchTag,serviceAccount,
   const min=coldReaderMinimum({projectId:control.projectId,timeZone,now:new Date(now),countryPeriods,probeCount:purposes.length});
   const window=selectHrPeriodWindow({projectId:control.projectId,timeZone,now:new Date(now),periodIds:[]});
   const registered=countryPeriods.every(periods=>
-    (control.mode !== monitored.mode || periods.length === 2) &&
+    (control.mode !== monitored.mode || monitoredSheetRegistry(control.projectId,timeZone,new Date(now),periods)) &&
     periods.filter(p=>p===window.previousPeriodId).length===1&&
     periods.filter(p=>p===window.currentPeriodId).length===1&&
     !periods.includes(window.nextPeriodId));
@@ -411,7 +411,7 @@ export async function pairedRules(mode, dependencies={}) {
   const prefix='gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/';
   const record = (name,data,global=false) => {
     const path=e.FOCAL_OUT+'/'+name+'.json';
-    const uri=prefix+(global?'e10-rules-'+E10.authorityBlob:id)+'/'+name+'.json';
+    const uri=prefix+(global?'e10-rules-ad1a88d898ba0374a3a177fc23f0c69ffce506e3':id)+'/'+name+'.json';
     fs.writeFileSync(path,JSON.stringify(data,null,2)+'\n',{mode:0o600});
     cloud('storage','cp','--if-generation-match=0',path,uri);
     demand(cloud('storage','cat',uri)===fs.readFileSync(path,'utf8').trim(),'PERSISTENCE_FAILURE:E10_RULES_JOURNAL');
@@ -431,7 +431,7 @@ export async function pairedRules(mode, dependencies={}) {
       demand(costControl.mode === monitored.mode, 'RELEASE_COMPOSITION_FAILURE:MONITORED_DEV_MODE_REQUIRED');
     }
     if (costControl.mode === monitored.mode) {
-      const grant = 'docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json';
+      const grant = E10.authorityPath;
       const recoveryHead=costControl.recoveryArm?.controlHead;
       demand(typeof recoveryHead==='string' && /^[0-9a-f]{40}$/.test(recoveryHead),'AUTH_FAILURE:RECOVERY_CODE_IDENTITY');
       readGit('merge-base','--is-ancestor',recoveryHead,'HEAD');
@@ -490,6 +490,12 @@ export async function pairedRules(mode, dependencies={}) {
       select:{fields:[{fieldPath:'__name__'}]},limit:1}});
     demand(query.ok&&Array.isArray(query.payload)&&query.payload.length>0&&query.payload.every(r=>!r.document&&r.readTime),
       'E10_ROLLBACK_IMPORT_RECORDS_OR_UNKNOWN');
+    const marketing=await http(token,'POST','https://firestore.googleapis.com/v1/projects/'+E10.project+
+      '/databases/(default)/documents:runQuery',{structuredQuery:{from:[{collectionId:'resources',allDescendants:true}],
+      where:{fieldFilter:{field:{fieldPath:'resourceType'},op:'EQUAL',value:{stringValue:'marketing_content'}}},
+      select:{fields:[{fieldPath:'__name__'}]},limit:1}});
+    demand(marketing.ok && Array.isArray(marketing.payload) && marketing.payload.length>0 &&
+      marketing.payload.every(row=>!row.document && row.readTime),'E10_ROLLBACK_MARKETING_RECORDS_OR_UNKNOWN');
     await patch(E10.prior);
     const restored=await state();
     demand(restored.rulesetName===before.rulesetName && restored.sourceSha256===before.sourceSha256,'E10_ROLLBACK_READBACK');

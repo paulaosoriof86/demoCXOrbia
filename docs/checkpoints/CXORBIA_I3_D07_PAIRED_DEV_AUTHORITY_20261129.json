@@ -1,0 +1,136 @@
+{
+  "decision": "DIRECCION_RATIFIED_SINGLE_PAIRED_DEV_D07_20261129",
+  "controlParent": "9d4a9483bf8af25240d3c6be7b0c748d2e9a00dc",
+  "project": "cxorbia-backend-dev",
+  "job": "vrm154-156-dev-materialization",
+  "identity": {
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "rulesBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
+    "rulesSha256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+    "predecessorRuleset": "25cb3df2-fa16-4804-9124-38d0a8fac057"
+  },
+  "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
+  "windowAuthority": {
+    "path": "docs/checkpoints/CXORBIA_I3_MONITORED_WINDOW_149B_AUTHORITY_AND_INTERRUPTION_20261127.json",
+    "gitBlob": "c22372cc658067912b11f58cf16a209fa2314f48"
+  },
+  "limits": {
+    "maximumPublicationMinutes": 15,
+    "maximumCredentialMinutes": 60,
+    "publicationCredits": 90,
+    "probes": 5,
+    "recoveryCredits": 100,
+    "preventiveMargin": 202,
+    "additionalCover": "all known shared scheduled, concurrent and pending debits",
+    "insurance": "KEEP_ACTIVE",
+    "readerClosedUntilPredecessorDrained": true,
+    "qaWriterClosedDuringWindow": true,
+    "automaticPurchasing": false,
+    "physicalIsolationClaim": false
+  },
+  "recovery": {
+    "identity": "cxorbia-c6-runner-dev@cxorbia-backend-dev.iam.gserviceaccount.com",
+    "secret": "cxorbia-dev-make-reader-stop",
+    "zone": "eu2.make.com",
+    "organizationId": 4090072,
+    "readerId": 10200465,
+    "writerId": 10199316,
+    "scopes": [
+      "scenarios:read",
+      "scenarios:write",
+      "organizations:read"
+    ],
+    "soleScenarioMutation": "POST /api/v2/scenarios/10200465/stop",
+    "allowedReads": [
+      "reader status and pending execution counts",
+      "QA writer status",
+      "organization balance"
+    ],
+    "custody": "Only the verified recovery code and native execution may use the credential. Pre-arm before mutation. Close admission, stop, read back and compensate independently of Work or Chrome. Revoke at the issuer, disable the version and remove secret IAM with readback.",
+    "maximumComputeUSD": 0.18,
+    "compute": "e2-medium, plus minimal Secret Manager, storage and logging"
+  },
+  "issuanceAtDecision": {
+    "credentialIssued": false,
+    "issuedAt": null,
+    "expiresAt": null,
+    "nativeRecoveryId": null,
+    "nativePublicationId": null,
+    "windowOpened": false
+  },
+  "state": "HOLD",
+  "classification": "AUTH_FAILURE",
+  "nextAction": "Arm and rehearse the independent supervisor with issuer revocation, then verify current preflight and run the same paired job.",
+  "ordinaryOperationsAuthorized": false,
+  "production": "DO_NOT_TOUCH",
+  "authorizationI4": false,
+  "priorRecoveryAuthority": {
+    "path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json",
+    "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b",
+    "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"
+  },
+  "imageReceipt": {
+    "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+    "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+    "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
+  },
+  "allowedProductFiles": [
+    "app/adapters/cxorbia-command-adapter-v1.js",
+    "app/adapters/cxorbia-cxdata-command-boundary-v1.js",
+    "app/adapters/tya-ab-cumulative-composition-v1.js",
+    "app/adapters/tya-canonical-reservations-guard-v2.js",
+    "app/adapters/tya-live-source-inplace-apply.js",
+    "app/adapters/tya-live-source-refresh-watch-v2.js",
+    "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+    "app/core/backend-bulletins.js",
+    "app/core/backend-corte4-empty-shell-guard.js",
+    "app/core/backend-resources.js",
+    "app/core/data-source.js",
+    "app/core/importador.js",
+    "app/core/router.js",
+    "app/modules/cert.js",
+    "app/modules/cliente-extra.js",
+    "app/modules/importador.js",
+    "app/modules/marketing.js",
+    "app/modules/misvisitas.js",
+    "app/modules/reservas.js",
+    "backend/runtime/cxorbia-finance-command-provider-v1.mjs",
+    "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
+    "backend/runtime/cxorbia-visit-import.mjs",
+    "backend/runtime/hr-live-service/Dockerfile",
+    "backend/runtime/hr-live-service/certification-runtime.mjs",
+    "backend/runtime/hr-live-service/cxorbia-command-runtime-v1.mjs",
+    "backend/runtime/hr-live-service/hr-read-admission.mjs",
+    "backend/runtime/hr-live-service/hr-read-model.mjs",
+    "backend/runtime/hr-live-service/package.json",
+    "backend/runtime/hr-live-service/server.mjs",
+    "firestore.rules"
+  ],
+  "authorityScope": "One existing DEV window for this exact image, superseding earlier image selectors; no additional window or spend.",
+  "newContractClosures": [],
+  "decisionLineage": {
+    "path": "docs/checkpoints/CXORBIA_I3_D07_EXPLICIT_REVISION_AND_ARTIFACT_AUTHORITY_20261129.json",
+    "gitBlob": "721aed0cc498961851a7e12de6c46b834a0692d4",
+    "sha256": "ca7482b388f2e13423a86e8b69776d91e8ca2c06e1fc8a466c8cdcf08a89e9bf"
+  },
+  "observedPreflight": {
+    "googleGlobalOngoingBuilds": 0,
+    "latestBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "readerActive": false,
+    "writerActive": true,
+    "readerIncomplete": 0,
+    "writerIncomplete": 0,
+    "availableCenticredits": "164800",
+    "automaticPurchasing": false,
+    "recoverySecretListMatched": 0,
+    "hosting": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
+    "trafficRevision": "cxorbia-live-hr-dev-00395-lnc",
+    "trafficPercent": 100,
+    "activeFirestoreRuleset": "25cb3df2-fa16-4804-9124-38d0a8fac057",
+    "eligibleToLaunch": false,
+    "physicalPublication": false
+  }
+}

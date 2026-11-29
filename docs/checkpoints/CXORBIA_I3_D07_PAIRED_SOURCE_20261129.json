@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "cxorbia.i3.paired-source-proof.v1",
+  "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+  "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+  "predecessorProductSourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
+  "allowedProductFiles": [
+    "app/adapters/cxorbia-command-adapter-v1.js",
+    "app/adapters/cxorbia-cxdata-command-boundary-v1.js",
+    "app/adapters/tya-ab-cumulative-composition-v1.js",
+    "app/adapters/tya-canonical-reservations-guard-v2.js",
+    "app/adapters/tya-live-source-inplace-apply.js",
+    "app/adapters/tya-live-source-refresh-watch-v2.js",
+    "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+    "app/core/backend-bulletins.js",
+    "app/core/backend-corte4-empty-shell-guard.js",
+    "app/core/backend-resources.js",
+    "app/core/data-source.js",
+    "app/core/importador.js",
+    "app/core/router.js",
+    "app/modules/cert.js",
+    "app/modules/cliente-extra.js",
+    "app/modules/importador.js",
+    "app/modules/marketing.js",
+    "app/modules/misvisitas.js",
+    "app/modules/reservas.js",
+    "backend/runtime/cxorbia-finance-command-provider-v1.mjs",
+    "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
+    "backend/runtime/cxorbia-visit-import.mjs",
+    "backend/runtime/hr-live-service/Dockerfile",
+    "backend/runtime/hr-live-service/certification-runtime.mjs",
+    "backend/runtime/hr-live-service/cxorbia-command-runtime-v1.mjs",
+    "backend/runtime/hr-live-service/hr-read-admission.mjs",
+    "backend/runtime/hr-live-service/hr-read-model.mjs",
+    "backend/runtime/hr-live-service/package.json",
+    "backend/runtime/hr-live-service/server.mjs",
+    "firestore.rules"
+  ],
+  "allowedTestFiles": [
+    "backend/runtime/hr-live-service/test/cxorbia-b1-transversal-shopper-actions.test.mjs",
+    "backend/runtime/hr-live-service/test/cxorbia-client-collaboration-provider.test.mjs",
+    "backend/runtime/hr-live-service/test/cxorbia-e10-visit-import.test.mjs",
+    "backend/runtime/hr-live-service/test/cxorbia-finance-command-provider-v1.test.mjs",
+    "backend/runtime/hr-live-service/test/cxorbia-gate7-operational-assignment.test.mjs",
+    "backend/runtime/hr-live-service/test/cxorbia-vrm134-runtime-latency.test.mjs",
+    "backend/runtime/hr-live-service/test/hr-read-model-integration.test.mjs",
+    "backend/runtime/hr-live-service/test/hr-read-model.test.mjs"
+  ],
+  "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+  "scopeReceiptBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+  "sourceTestsPass": 1,
+  "sourceTestsFail": 0,
+  "findings": [
+    {
+      "priority": "P0_PROVEN",
+      "id": "D07_EXPLICIT_DOCUMENT_REVISION",
+      "evidence": {
+        "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+        "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+        "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
+      }
+    }
+  ],
+  "testScope": "One missing-revision discriminator on the exact isolated image. The parent and historical proofs retain their original scope.",
+  "priorAcceptedProof": {
+    "path": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
+    "gitBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
+    "sha256": "4b1c60c0399bd393cd23c2b1ffedbe407e61f570ea2dfdcfd012179382293db1",
+    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SCOPE_20261127.json",
+    "sourceTestsPass": 342,
+    "sourceTestsFail": 0,
+    "production": false
+  },
+  "production": false
+}

@@ -44,7 +44,18 @@ def verified_image(build, config, source, tree):
     pin = config["sourceObject"]
     expected = {"bucket": pin["bucket"], "object": pin["name"], "generation": str(pin["generation"])}
     source_object = build.get("sourceProvenance", {}).get("resolvedStorageSource", {})
-    require(all(str(source_object.get(k)) == v for k, v in expected.items()), "IMAGE_STORAGE_SOURCE_CHANGED")
+    if source == "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12":
+        require(tree == "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1" and image["id"] == "39312bf0-18a7-48cc-8f86-b634ca09a89c" and image["digest"] == "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62", "IMAGE_RATIFICATION_CHANGED")
+        require(expected == {"bucket":"cxorbia-backend-dev_cloudbuild","object":"cxorbia-i3-paired-dev/sources/50dbfaefe8fb9cda70bb763902cbeaa2409a1e12/499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5.tgz","generation":"1795976631378295"}, "IMAGE_CANONICAL_SOURCE_CHANGED")
+        native_source = {"bucket":expected["bucket"], "object":"source/1795976635.986217-e660247b1a094d1285179c4b40ac593e.tgz", "generation":"1795976636173868"}
+        require(all(str(source_object.get(k)) == v for k, v in native_source.items()), "IMAGE_STORAGE_SOURCE_CHANGED")
+        import hashlib
+        for obj in (expected, native_source):
+            uri = "gs://{bucket}/{object}#{generation}".format(**obj)
+            archive = subprocess.check_output(["gcloud","storage","cat",uri])
+            require(len(archive) == pin["size"] and hashlib.sha256(archive).hexdigest() == "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5", "IMAGE_STORAGE_BYTES_CHANGED")
+    else:
+        require(all(str(source_object.get(k)) == v for k, v in expected.items()), "IMAGE_STORAGE_SOURCE_CHANGED")
     require(build.get("id") == image["id"] and build.get("projectId") == project and build.get("status") == "SUCCESS"
             and build.get("serviceAccount") == config["serviceAccount"], "IMAGE_BUILD_IDENTITY")
     original = yaml.safe_load(output("git", "show", source + ":backend/runtime/hr-live-service/cloudbuild.yaml"))
@@ -273,12 +284,18 @@ def main():
     q = d["pendingDevSuccessor"]
     config = q["pairedCloudBuild"]
     partial = q.get("publicationReadback")
+    if q["sourceSha"] == "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12":
+        require(d.get("currentReaderRecoveryAuthorization") == q.get("makeEconomicControl", {}).get("recoveryAuthority")
+                and d.get("currentReaderRecoveryAuthorization", {}).get("gitBlob") == "eb30ff45cbd652503cb9cb0984c0c90a7effa573"
+                and q["makeEconomicControl"].get("mode") == "DIRECCION_SINGLE_MONITORED_DEV_WINDOW"
+                and q["makeEconomicControl"].get("state") == "READY",
+                "AUTH_FAILURE:INDEPENDENT_RECOVERY_REQUIRED")
     if partial:
         require(partial.get("verifiedMappingReadback"),"MAPPING_FAILURE:EXACT_ORIGINAL_HEADER_READBACK_PENDING")
     source, tree = d["productSourceSha"], d["productTreeAuthority"]
     require(source not in {"46a993ac054cbb3f05424a2d0b737590cdc639af",
                            "17d5a65a942f585c580a792d45201f0c2cb61977",
-                           "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12"},
+                           "7f78a8fac2ea366860cf41211f8ebc894f7837e6"},
             "RELEASE_COMPOSITION_FAILURE:ISOLATED_IMAGE_ONLY_NO_PAIRED_RULES_AUTHORITY")
     require(q["sourceSha"] == source and q["sourceTree"] == tree and q["production"] is False
             and not q["devPublished"] and q["scope"] == "RUNTIME_AND_HOSTING"
@@ -389,7 +406,7 @@ def main():
     write(out/"build.json",{"sourceSha":source,"sourceTree":tree,"imageTag":digest_uri,
                            "requestedTag":image["tag"],"builds":0 if resume else 1,"production":False,"imageBuildId":image["id"]})
     write(out/"build-resume.json",image)
-    focal_rules = source == "7f78a8fac2ea366860cf41211f8ebc894f7837e6"
+    focal_rules = source == "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12"
     def rules(action):
         subprocess.run(["node","tools/release/cxorbia-corte6-firestore-rules-deploy.mjs","--i3-paired",action],check=True)
     reader_permitted = False

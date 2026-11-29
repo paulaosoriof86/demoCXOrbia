@@ -221,11 +221,11 @@
   "iteration": "I3_FUNCTIONAL_CLOSURE_PRE_I4",
   "repository": "paulaosoriof86/demoCXOrbia",
   "branch": "recovery/cxorbia-phase-a-20260831",
-  "productSourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-  "productTreeAuthority": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+  "productSourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+  "productTreeAuthority": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
   "predecessorProductSourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
   "findingsLedgerPath": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
-  "findingsLedgerExpectedGitBlob": "a286f0839496dc4d2b222b788e3c57cd1387225e",
+  "findingsLedgerExpectedGitBlob": "094540e7be14e63047b5f1bed5b301dbd1115478",
   "c3ExactSourceProofRunRequest20261113": {
     "iteration": "I3",
     "trigger": "[c3-preterminal-module-truth]",
@@ -250,9 +250,9 @@
   "terminalCertificationAllowed": false,
   "activeBlocker": "AUTH_FAILURE_INDEPENDENT_READER_CUSTODY_AND_PROVIDER_STOP_UNVERIFIED",
   "currentReaderRecoveryAuthorization": {
-    "path": "docs/checkpoints/CXORBIA_I3_READER_STOP_FOCAL_AUTHORITY_20261128.json",
-    "gitBlob": "dfef949c937fa2013daf0fcb324a6fb3da51d23b",
-    "sha256": "4ca002f1f50cfbbeced571b8efd0fc7fb83e9b1db960970365e3bbfd4a0d049d"
+    "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+    "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+    "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
   },
   "november2026AutomaticPeriodI3": {
     "sourceSha": "1d24d706e263f256849644f2aa3586eca7900949",
@@ -368,7 +368,7 @@
     "humanSemanticPredecessor": "dad7cdda3758d9e86d76513acba6f7ca7edca4ba"
   },
   "historicalExactNextActionPreS1": "NEW REAL CHROME SHOPPER ROLE E2E 2026-11-04: Stiven and Julissa login PASS. Julissa profile 10 visits/9 realized/9 submitted/7 paid, Nov active 1, Oct benefits Q205, cert valid. Stiven Admin canonical 10 vs Shopper profile/Mis Visitas/Mis Beneficios 0 reproducible crossmodule P0 MAPPING_FAILURE suspected; exact Auth→canonical alias→HR visit owner not yet proven. Julissa future Nov assigned appears in Oct history. Protected PDF read fails on isolated firebaseapp.com origin; same-origin web.app reproof required. Receipt docs/checkpoints/CXORBIA_I3_REAL_SHOPPER_STIVEN_JULISSA_ROLE_READBACK_20261104.json. Keep I3 HOLD, 5/21 MATCH, Gate20/21 HOLD, no I4 authorization, do not remerge or reset credentials. Next: prove Stiven exact crosswalk and repair one P0 owner with same-artifact QA then recheck canonical 21 module matrix. PRIOR COMPLETED CONTEXT PRESERVED: I3 HOLD 5/21 MATCH. VRM-303 single source bc685392 canonical CI run 41819202716 PASS, DEV Hosting run 41819336084 exact 11 files PASS version aed73e33f55ce916 (previous b163f88f064004e9), live Admin 94 active tile = 94 modal; visible 211=94+117, review 22, technical identity cases/aliases 275 (not 275 people/fusions); Stiven merge provider ACK, canonical profile 10 visits (9 realized, 1 ongoing). Shopper role post-merge login and Julissa pattern login still PENDING; do not reset or remerge without demonstrated AUTH_FAILURE. OCT #728 agendada, #727 realizada sin cuestionario, #733 fuera de rango, no HR-managed edits. NOV 44 visits, 26 assigned, 18 unassigned. Approved fusion cohort historical 32/83 verified, 51/83 pending; Stiven separately approved ACK, no automatic cohort recount claim. G03 historical DEV Hosting 231186c337bcd0ba verified prior only; current DEV aed73e33f55ce916, same Cloud Run revision. Independent HR live revision parity and finanzas provider/payment ACK HOLD. Continue exact role Admin/Shopper/Cliente E2E, current HR revision readback and remaining modules; Gate20/21 HOLD, I4 not authorized, production DO_NOT_TOUCH. ACTUALIZACIÓN VRM-304 04/11: source focal adjudicated-supersession 64/64 PASS, composicion 616 visitas x3 PASS; DEV y HR live mismo revision, Shopper Stiven/Julissa y beneficios/documento aún pendientes. I3 HOLD 5/21, Gate20/21 HOLD; G03 y finanzas siguen en plan congelado.",
-  "exactNextAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+  "exactNextAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
   "lastDiagnosticRequest": {
     "findingIds": [
       "VRM-037",
@@ -903,7 +903,7 @@
     "decision": "Mishael De Paz nonexistent; Milton De Paz canonical",
     "authorityType": "tenant_adjudication"
   },
-  "productSourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+  "productSourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
   "lastLiveReproof": {
     "runId": 37038509911,
     "runNumber": 866,
@@ -3046,7 +3046,7 @@
     ],
     "production": false
   },
-  "moduleTruthExpectedGitBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005",
+  "moduleTruthExpectedGitBlob": "17bef877b5511a0fa47c92c1dad233bcd0be8676",
   "humanAcceptanceForensicReadback": {
     "runId": 37049822507,
     "jobId": 110980211939,
@@ -3816,13 +3816,13 @@
   "shopperIdentityGovernanceLockPath": "CXORBIA_I3_SHOPPER_IDENTITY_GOVERNANCE_LOCK_2026-10-04.json",
   "queuedBlocker": "15 strict domains remain: close only uncovered B14, D08, C09/C10 and other owner-specific clauses; Benefits domain complete, prior human PASS preserved.",
   "currentSourceProof": {
-    "path": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
-    "gitBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
-    "sha256": "4b1c60c0399bd393cd23c2b1ffedbe407e61f570ea2dfdcfd012179382293db1",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
-    "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SCOPE_20261127.json",
-    "sourceTestsPass": 342,
+    "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_SOURCE_20261129.json",
+    "gitBlob": "bdae8d6f45e15ff50ee5f1223ed3e7872267455d",
+    "sha256": "51a1df5328c7facee5ebe8a2c524652346eff99a650d306a2f1b7502cabaa8de",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+    "sourceTestsPass": 1,
     "sourceTestsFail": 0,
     "production": false
   },
@@ -15530,8 +15530,8 @@
       "FINANCE_SECOND_ADVANCE_METADATA",
       "A08_HN_PASSWORD"
     ],
-    "exactPending": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "exactPending": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
     "production": false
   },
   "previousExecutionReceiptBeforeRun1992Serialization": {
@@ -17289,7 +17289,7 @@
     "qaContinuityGuardState": "V23_INITIAL_CONTROL_FAIL_CORRECTION_PENDING"
   },
   "priorStatusBeforeRootRun2222": "HOLD_VRM309_DEV_MATERIALIZED_ROLE_E2E_PENDING",
-  "nextExactAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+  "nextExactAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
   "i3Nov06SourceOnlyFocal": {
     "sourceSha": "a290acf84fe71891747e4dae8b62cd952e094c71",
     "predecessorDevSourceSha": "5b359435a2e0b71b0ab2fd5bf9c2561aa64fa947",
@@ -18795,11 +18795,11 @@
     "descriptor": "CXORBIA_I3_CANONICAL_CANDIDATE_DESCRIPTOR_2026-09-24.json",
     "matrix": {
       "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
-      "gitBlob": "af46f23b36e092c1a56c8d5fc3c69548d3db0005"
+      "gitBlob": "17bef877b5511a0fa47c92c1dad233bcd0be8676"
     },
     "ledger": {
       "path": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
-      "gitBlob": "a286f0839496dc4d2b222b788e3c57cd1387225e"
+      "gitBlob": "094540e7be14e63047b5f1bed5b301dbd1115478"
     },
     "receipt": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2676_C3_PAIRED_DEV_AUDIT_20261122.json",
@@ -36023,8 +36023,8 @@
     "schemaVersion": "cxorbia.i3.mailbox-environment-hold.v1",
     "state": "HOLD_MAIL_UNCONFIGURED",
     "classification": "ENVIRONMENT_FAILURE",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
     "failedRunId": 45420999212,
     "runtimeRevision": "cxorbia-live-hr-dev-00395-lnc",
     "reason": "Mailbox environment observation only; authenticated functional E08 proof remains required.",
@@ -36462,7 +36462,7 @@
         "productionChanged": false
       }
     },
-    "immediateAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+    "immediateAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
     "latestModuleCertificationReceipt": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
       "gitBlob": "710bfcc03e10070cd365d90ed52ff71f26bc72ff",
@@ -36613,7 +36613,7 @@
       "G20",
       "G21"
     ],
-    "immediateAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+    "immediateAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
     "noProduction": true,
     "latestFunctionalReadback": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
@@ -37672,22 +37672,31 @@
   "pendingDevSuccessor": {
     "state": "P0_PROVEN_PENDING_DEV_MATERIALIZATION",
     "scope": "RUNTIME_AND_HOSTING",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
     "predecessorProductSourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
-    "sourceTestsPass": 342,
+    "sourceTestsPass": 1,
     "sourceTestsFail": 0,
     "allowedProductFiles": [
       "app/adapters/cxorbia-command-adapter-v1.js",
+      "app/adapters/cxorbia-cxdata-command-boundary-v1.js",
+      "app/adapters/tya-ab-cumulative-composition-v1.js",
+      "app/adapters/tya-canonical-reservations-guard-v2.js",
       "app/adapters/tya-live-source-inplace-apply.js",
       "app/adapters/tya-live-source-refresh-watch-v2.js",
       "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+      "app/core/backend-bulletins.js",
       "app/core/backend-corte4-empty-shell-guard.js",
+      "app/core/backend-resources.js",
       "app/core/data-source.js",
       "app/core/importador.js",
       "app/core/router.js",
+      "app/modules/cert.js",
+      "app/modules/cliente-extra.js",
       "app/modules/importador.js",
+      "app/modules/marketing.js",
       "app/modules/misvisitas.js",
+      "app/modules/reservas.js",
       "backend/runtime/cxorbia-finance-command-provider-v1.mjs",
       "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
       "backend/runtime/cxorbia-visit-import.mjs",
@@ -37702,6 +37711,7 @@
     ],
     "allowedTestFiles": [
       "backend/runtime/hr-live-service/test/cxorbia-b1-transversal-shopper-actions.test.mjs",
+      "backend/runtime/hr-live-service/test/cxorbia-client-collaboration-provider.test.mjs",
       "backend/runtime/hr-live-service/test/cxorbia-e10-visit-import.test.mjs",
       "backend/runtime/hr-live-service/test/cxorbia-finance-command-provider-v1.test.mjs",
       "backend/runtime/hr-live-service/test/cxorbia-gate7-operational-assignment.test.mjs",
@@ -37709,12 +37719,12 @@
       "backend/runtime/hr-live-service/test/hr-read-model-integration.test.mjs",
       "backend/runtime/hr-live-service/test/hr-read-model.test.mjs"
     ],
-    "proofReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
-    "proofReceiptBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
+    "proofReceiptPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_SOURCE_20261129.json",
+    "proofReceiptBlob": "bdae8d6f45e15ff50ee5f1223ed3e7872267455d",
     "rulesDeploys": 1,
     "rulesAuthority": {
-      "path": "docs/checkpoints/CXORBIA_I3_E10_FOCAL_RULES_AUTHORITY_20261126.json",
-      "gitBlob": "ad1a88d898ba0374a3a177fc23f0c69ffce506e3"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573"
     },
     "storageRulesDeploys": 0,
     "devPublished": false,
@@ -37942,41 +37952,41 @@
       },
       "sourceObject": {
         "bucket": "cxorbia-backend-dev_cloudbuild",
-        "name": "cxorbia-i3-paired-dev/sources/7f78a8fac2ea366860cf41211f8ebc894f7837e6/80a26604edd6d7b95e1186d97e086b456afbbb5cd963d845ed4bbac141bf3dae.tgz",
-        "generation": "1795762970819031",
-        "sha256": "80a26604edd6d7b95e1186d97e086b456afbbb5cd963d845ed4bbac141bf3dae",
-        "size": 5986834
+        "name": "cxorbia-i3-paired-dev/sources/50dbfaefe8fb9cda70bb763902cbeaa2409a1e12/499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5.tgz",
+        "generation": "1795976631378295",
+        "sha256": "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5",
+        "size": 431352
       },
       "imageBuild": {
-        "id": "abda5252-5455-44d3-b21d-67d76126e1e3",
-        "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-7f78a8fac2ea-google-1795762970819031",
-        "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa"
+        "id": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+        "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-50dbfaefe8fb-google-1795976631378295",
+        "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62"
       },
-      "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1",
+      "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
       "step": {
         "id": "vrm154-156-dev-materialization",
         "name": "gcr.io/cloud-builders/gcloud@sha256:9c2b896ca8d587726aaaad99c83ba8bcf3f7495d82ae574906ede11d87dc31d0",
         "entrypoint": "python3",
         "args": [
           "-c",
-          "import base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport urllib.request\n\ndef run(*args):\n    subprocess.run(args,check=True)\n\ndef val(*args):\n    return subprocess.check_output(args,text=True).strip()\n\nproject=\"cxorbia-backend-dev\"\nlabel=\"cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1\"\nrows=json.loads(val(\"gcloud\",\"builds\",\"list\",\"--project=\"+project,\"--region=global\",\"--filter=tags=\"+label,\"--limit=3\",\"--format=json\"))\nactive=[r for r in rows if r[\"status\"]==\"WORKING\" and label in r.get(\"tags\",[])]\nif len(active)!=1:\n    raise RuntimeError(\"SOURCE_FAILURE:AMBIGUOUS_ACTIVE_PAIRED_BUILD\")\ncurrent=active[0]\nos.environ[\"CXORBIA_PAIRED_BUILD_ID\"]=current[\"id\"]\nhead=current[\"substitutions\"][\"_CXORBIA_CONTROL_SHA\"]\nif len(head)!=40 or any(c not in \"0123456789abcdef\" for c in head):\n    raise RuntimeError(\"SOURCE_FAILURE:CONTROL_SHA\")\ntmp=Path(tempfile.mkdtemp(prefix=\"cxorbia-control-\"))\nif not shutil.which(\"git\") or not shutil.which(\"jq\") or subprocess.run([\"/usr/bin/python3\",\"-c\",\"import yaml\"]).returncode:\n    os.environ[\"DEBIAN_FRONTEND\"]=\"noninteractive\"\n    run(\"apt-get\",\"-qq\",\"update\")\n    run(\"apt-get\",\"-qq\",\"install\",\"-y\",\"--no-install-recommends\",\"git\",\"jq\",\"python3-yaml\",\"curl\",\"xz-utils\")\nfor pkg,ver,digest in [\n    (\"node-linux-x64\",\"24.22.3\",\"KHsob+Fv9YerATvYujMbiyJqnRCvLtrcr/eTNqRqiOSGp97EOiRP1yP47+knGgQ/xnc3XY8xzkW587dlZzNqRA==\"),\n    (\"npm\",\"11.6.0\",\"d/P7DbvYgYNde9Ehfeq99+13/E7E82PfZPw8uYZASr9sQ3ZhBBCA9cXSJRA1COfJ6jDLJ0K36UJnXQWhCvLXuQ==\")]:\n    url=\"https://registry.npmjs.org/\"+pkg+\"/-/\"+pkg+\"-\"+ver+\".tgz\"\n    folder=tmp/pkg\n    folder.mkdir()\n    tar=tmp/(pkg+\".tgz\")\n    run(\"curl\",\"-fsSL\",\"--retry\",\"3\",\"-o\",str(tar),url)\n    if hashlib.sha512(tar.read_bytes()).digest()!=base64.b64decode(digest):\n        raise RuntimeError(\"SOURCE_FAILURE:NODE_PACKAGE_BYTES\")\n    run(\"tar\",\"xzf\",str(tar),\"-C\",str(folder),\"--strip-components=1\")\nbinpath=tmp/\"node-linux-x64/bin\"\nfor name in (\"npm\",\"npx\"):\n    (binpath/name).symlink_to(tmp/\"npm/bin\"/(name+\"-cli.js\"))\nos.environ[\"PATH\"]=str(binpath)+\":\"+os.environ[\"PATH\"]\nif val(\"node\",\"-v\")!=\"v24.22.3\" or val(\"npm\",\"-v\")!=\"11.6.0\":\n    raise RuntimeError(\"ENVIRONMENT_FAILURE:NODE_RUNTIME\")\nos.chdir(tmp)\nrun(\"git\",\"init\",\"-q\",\"control\")\nos.chdir(\"control\")\nrun(\"git\",\"remote\",\"add\",\"origin\",\"https://github.com/paulaosoriof86/demoCXOrbia.git\")\nrun(\"git\",\"fetch\",\"--no-tags\",\"--depth=95\",\"-q\",\"origin\",head)\nrun(\"git\",\"checkout\",\"--detach\",\"-q\",head)\nrun(\"/usr/bin/python3\",\"tools/qa/cxorbia-i3-paired-google.py\")\n"
+          "import base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport urllib.request\n\ndef run(*args):\n    subprocess.run(args,check=True)\n\ndef val(*args):\n    return subprocess.check_output(args,text=True).strip()\n\nproject=\"cxorbia-backend-dev\"\nlabel=\"cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1\"\nrows=json.loads(val(\"gcloud\",\"builds\",\"list\",\"--project=\"+project,\"--region=global\",\"--filter=tags=\"+label,\"--limit=3\",\"--format=json\"))\nactive=[r for r in rows if r[\"status\"]==\"WORKING\" and label in r.get(\"tags\",[])]\nif len(active)!=1:\n    raise RuntimeError(\"SOURCE_FAILURE:AMBIGUOUS_ACTIVE_PAIRED_BUILD\")\ncurrent=active[0]\nos.environ[\"CXORBIA_PAIRED_BUILD_ID\"]=current[\"id\"]\nhead=current[\"substitutions\"][\"_CXORBIA_CONTROL_SHA\"]\nif len(head)!=40 or any(c not in \"0123456789abcdef\" for c in head):\n    raise RuntimeError(\"SOURCE_FAILURE:CONTROL_SHA\")\ntmp=Path(tempfile.mkdtemp(prefix=\"cxorbia-control-\"))\nif not shutil.which(\"git\") or not shutil.which(\"jq\") or subprocess.run([\"/usr/bin/python3\",\"-c\",\"import yaml\"]).returncode:\n    os.environ[\"DEBIAN_FRONTEND\"]=\"noninteractive\"\n    run(\"apt-get\",\"-qq\",\"update\")\n    run(\"apt-get\",\"-qq\",\"install\",\"-y\",\"--no-install-recommends\",\"git\",\"jq\",\"python3-yaml\",\"curl\",\"xz-utils\")\nfor pkg,ver,digest in [\n    (\"node-linux-x64\",\"24.22.3\",\"KHsob+Fv9YerATvYujMbiyJqnRCvLtrcr/eTNqRqiOSGp97EOiRP1yP47+knGgQ/xnc3XY8xzkW587dlZzNqRA==\"),\n    (\"npm\",\"11.6.0\",\"d/P7DbvYgYNde9Ehfeq99+13/E7E82PfZPw8uYZASr9sQ3ZhBBCA9cXSJRA1COfJ6jDLJ0K36UJnXQWhCvLXuQ==\")]:\n    url=\"https://registry.npmjs.org/\"+pkg+\"/-/\"+pkg+\"-\"+ver+\".tgz\"\n    folder=tmp/pkg\n    folder.mkdir()\n    tar=tmp/(pkg+\".tgz\")\n    run(\"curl\",\"-fsSL\",\"--retry\",\"3\",\"-o\",str(tar),url)\n    if hashlib.sha512(tar.read_bytes()).digest()!=base64.b64decode(digest):\n        raise RuntimeError(\"SOURCE_FAILURE:NODE_PACKAGE_BYTES\")\n    run(\"tar\",\"xzf\",str(tar),\"-C\",str(folder),\"--strip-components=1\")\nbinpath=tmp/\"node-linux-x64/bin\"\nfor name in (\"npm\",\"npx\"):\n    (binpath/name).symlink_to(tmp/\"npm/bin\"/(name+\"-cli.js\"))\nos.environ[\"PATH\"]=str(binpath)+\":\"+os.environ[\"PATH\"]\nif val(\"node\",\"-v\")!=\"v24.22.3\" or val(\"npm\",\"-v\")!=\"11.6.0\":\n    raise RuntimeError(\"ENVIRONMENT_FAILURE:NODE_RUNTIME\")\nos.chdir(tmp)\nrun(\"git\",\"init\",\"-q\",\"control\")\nos.chdir(\"control\")\nrun(\"git\",\"remote\",\"add\",\"origin\",\"https://github.com/paulaosoriof86/demoCXOrbia.git\")\nrun(\"git\",\"fetch\",\"--no-tags\",\"--depth=95\",\"-q\",\"origin\",head)\nrun(\"git\",\"checkout\",\"--detach\",\"-q\",head)\nrun(\"/usr/bin/python3\",\"tools/qa/cxorbia-i3-paired-google.py\")\n"
         ]
       }
     },
     "imageReceipt": {
-      "path": "docs/checkpoints/CXORBIA_I3_GOOGLE_IMAGE_BUILD_ABDA5252_20261127.json",
-      "gitBlob": "2592b7eb7d6c5e4216c243a61af45b8c71f72b4e",
-      "sha256": "8ed71ef2d3f03b72475640021ab68c6c15f5cb85c3aef77fe620ea5ad66608ea",
-      "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
-      "imageBuildId": "abda5252-5455-44d3-b21d-67d76126e1e3",
-      "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+      "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+      "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25",
+      "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+      "imageBuildId": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62"
     },
     "makeEconomicControl": {
       "state": "HOLD",
       "readerScenarioId": 10200465,
-      "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1",
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
       "organizationId": 4090072,
       "plan": "Core",
       "organizationReserveEnforced": false,
@@ -37990,7 +38000,7 @@
         "gitBlob": "0f3619541714e5de94c511ce7b5a285bf1933c82",
         "sha256": "fb76974bda185a73a18c2512b725c0d9e61d7d14d5508d0cd2bc31bf20ad5f33"
       },
-      "unusedCenticredits": "198200",
+      "unusedCenticredits": "164800",
       "sharedPoolReserveEnforced": false,
       "purchaseRequested": false,
       "coldWindowReadback": {
@@ -38008,12 +38018,20 @@
       },
       "tenantId": "tya",
       "projectId": "cinepolis",
-      "balanceObservedAt": "2026-11-27T09:13:10.106Z",
       "insuranceCallerReadback": {
         "path": "docs/checkpoints/CXORBIA_I3_INSURANCE_CALLERS_WINDOW_READBACK_20261127.json",
         "gitBlob": "e65fb1ea2ca8a919c173e3701915469b4a895c90",
         "sha256": "3d2052e73cf5e7c475f6aad76c35d9d184f70842377d320acc76dec4e54e9a3b"
-      }
+      },
+      "authorityBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+      "mode": "DIRECCION_SINGLE_MONITORED_DEV_WINDOW",
+      "recoveryAuthority": {
+        "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+        "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+        "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
+      },
+      "balanceObservationDateGuatemala": "2026-11-29",
+      "openingBalanceReadbackRequired": true
     }
   },
   "currentControlledPublicationWindow": {
@@ -38107,6 +38125,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
       "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
       "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
+    },
+    "pairedPublicationAuthority": {
+      "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+      "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
     }
   },
   "currentMonitoredDevWindow": {

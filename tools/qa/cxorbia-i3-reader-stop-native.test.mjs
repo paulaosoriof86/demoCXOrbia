@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {newRecoveryRecipient,sealRecoveryEnvelope,prepareRecoveryConsent,createReaderRecoveryTransport,closeAndReadBack,revokeRecoveryOAuth} from './cxorbia-i3-reader-stop-native.mjs';
 
 const buildId='4d233f89-3fe3-4042-ac9f-ca1b2b99dbd8';
-const source='7f78a8fac2ea366860cf41211f8ebc894f7837e6';
+import {E10} from '../release/cxorbia-i3-e10-rules-contract.mjs';
+const source=E10.source;
 const json=(data,status=200)=>({status,ok:status>=200&&status<300,json:async()=>structuredClone(data)});
 
 test('encrypted recovery material remains unusable to another execution of the same runner',async()=>{

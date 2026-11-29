@@ -95,6 +95,27 @@ CX.reservas = {
     return result;
   },
 
+  visitaReservada(pid,r){
+    if(!r)return null;
+    const text=v=>String(v??'').trim(),project=text(CX.data.currentProjectId),period=text(pid);
+    const key=text(r.visitId||r.visitaId),row=text(r.hrRowId),country=text(r.pais||r.country);
+    if((r.projectId&&text(r.projectId)!==project)||(r.periodId&&text(r.periodId)!==period))return null;
+    const matches=(CX.data._visitas||[]).filter(v=>{
+      const scope=text(v.rootProjectId||v.projectId),periodOf=text(CX.data.recordPeriodId?CX.data.recordPeriodId(v):v.periodId);
+      if(scope!==project||periodOf!==period||
+        (country&&text(v.pais||v.country)!==country))return false;
+      if(key||row){
+        const ids=[v.id,v.visitId,v.hrRowId,...(v.durableAliasIds||[])].filter(Boolean).map(text);
+        return (!key||ids.includes(key))&&(!row||text(v.hrRowId)===row);
+      }
+      const branch=(text(v.sucursal)+'|'+text(v.ciudad)).toLowerCase().replace(/\s+/g,'-');
+      return branch===text(r.branchId||r.sucursalId);
+    });
+    if(matches.length!==1)return null;
+    const visit=matches[0],facets=CX.data.visitFacets?CX.data.visitFacets(visit):visit.canonicalFacets;
+    return facets?.available===true&&facets.assigned!==true&&facets.cancelled!==true&&!text(visit.shopperId)?visit:null;
+  },
+
   async cruzar(pid,periodo){
     pid=this._key(pid);
     const current=this.periodoActual();
@@ -102,13 +123,9 @@ CX.reservas = {
     const reservas=this.list(pid).filter(r=>String(r.periodo||'')===String(periodo)&&['asignada','aprobada'].includes(r.estado));
     let cruzadas=0;
     for(const r of reservas){
-      const v=(CX.data._visitas||[]).find(v=>{
-        const rowPeriod=String(CX.data.recordPeriodId?CX.data.recordPeriodId(v):(v.periodId||v.projectId)||'');
-        const f=CX.data.visitFacets?CX.data.visitFacets(v):(v.canonicalFacets||{});
-        return rowPeriod===String(pid)&&(v.sucursal+'|'+v.ciudad).toLowerCase().replace(/\s+/g,'-')===r.sucursalId&&f.available===true&&f.assigned!==true;
-      });
+      const v=this.visitaReservada(pid,r);
       if(!v||!r.shopperId)continue;
-      const result=await this.setEstado(pid,r.id,'aprobada',{visitId:v.id||v.visitId,shopperId:r.shopperId,shopper:r.shopper});
+      const result=await this.setEstado(pid,r.id,'aprobada',{visitId:v.visitId||v.id,hrRowId:v.hrRowId,shopperId:r.shopperId,shopper:r.shopper});
       if(this._committed(result))cruzadas++;
     }
     return {cruzadas,providerAck:true};
@@ -231,8 +248,9 @@ CX.module('reservas', ({data,role,ui})=>{
       try{
         let extra={};
         if(['asignada','aprobada'].includes(newEst)&&reservation?.shopperId){
-          const visit=(data._visitas||[]).find(x=>x.projectId===data.currentProjectId&&x.periodId===data.currentPeriodId&&(x.sucursal+'|'+x.ciudad).toLowerCase().replace(/\s+/g,'-')===reservation.sucursalId&&(!x.shopperId||x.estado==='disponible'));
-          if(visit)extra={visitId:visit.id||visit.visitId,shopperId:reservation.shopperId,shopper:reservation.shopper};
+          const visit=CX.reservas.visitaReservada(pid,reservation);
+          if(!visit)throw new Error('RESERVATION_EXACT_VISIT_REQUIRED');
+          extra={visitId:visit.visitId||visit.id,hrRowId:visit.hrRowId,shopperId:reservation.shopperId,shopper:reservation.shopper};
         }
         const saved=await CX.reservas.setEstado(pid,sel.dataset.id,newEst,extra);
         if(['aprobada','cruzada'].includes(String(newEst))){

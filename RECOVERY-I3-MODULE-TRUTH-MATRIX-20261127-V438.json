@@ -103,12 +103,12 @@
     }
   },
   "productSource": {
-    "sha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "treeSha": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "sha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "treeSha": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
     "predecessorProductSourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
     "authorityState": "SOURCE_ONLY_PROVEN_PENDING_RUNTIME_AND_HOSTING_DEV",
     "state": "HOLD_I3_GTHN_PENDING_DEV",
-    "message": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+    "message": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
     "production": false,
     "sourceProofReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
     "sourceProofReceiptBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
@@ -485,13 +485,13 @@
       "devMaterializationReceiptGitBlob": "045e8164956a2a89c832057adb7d8e89d5795ce0"
     },
     "sourceProof": {
-      "path": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
-      "gitBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
-      "sha256": "4b1c60c0399bd393cd23c2b1ffedbe407e61f570ea2dfdcfd012179382293db1",
-      "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
-      "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SCOPE_20261127.json",
-      "sourceTestsPass": 342,
+      "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_SOURCE_20261129.json",
+      "gitBlob": "bdae8d6f45e15ff50ee5f1223ed3e7872267455d",
+      "sha256": "51a1df5328c7facee5ebe8a2c524652346eff99a650d306a2f1b7502cabaa8de",
+      "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+      "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "sourceTestsPass": 1,
       "sourceTestsFail": 0,
       "production": false
     }
@@ -557,14 +557,14 @@
       "classification": "SOURCE_FIXED_DEV_MATERIALIZED_FOCAL_LIVE_E2E_PASS_PENDING_HUMAN",
       "actionRequired": "Only exact RUN2222 Auth exceptions shopper_gt_a092a0647f,shp-3669abbb015a and uncovered A08 API/Firestore/Storage role denials. PRESERVE: VRM217 bounded closure; Julissa approved topology; GT/HN keeper ordinary sessions and scope. No census,sweep or refusion. RUN2783 exact HN ordinary password, protected HR identity and restore/logout/relogin PASS preserved. RUN2760 four GET users denials for anonymous and the three exact exception shoppers PASS preserved; remaining API cells stay pending.",
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/core/backend-browser-auth.js": "1274e67e69a73fd619d81b0d01687e72894901e6",
         "app/core/backend-protected-dev-session-continuity.js": "00f2b3d1e92ad6154853282a8881163cf9e6ca5d",
@@ -1000,14 +1000,14 @@
         "4a0d1bd977a1b50586b0d94e17583123f8ba3b76",
         "4aeb41ca6dffb6e5b8324ca50531587539f5058e"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/app.js": "5c0fa4734c17ae57d2de46e17c1f0b796a885c07",
         "app/index-backend-dev.html": "fa042239619022043866dbdd9e5a86da77b433e5",
@@ -1450,7 +1450,7 @@
       "classification": "MATCH",
       "actionRequired": " PRESERVE: B5 human PASS and all historical accepted Benefits proofs; other finance-core/B8 clauses are not waived.",
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -1464,8 +1464,8 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "PASS_COMPLETE_BENEFITS_READONLY_DOMAIN_RUN2588",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/beneficios.js": "c7060562558f307b9b037e929a6fa7e179db1826"
       },
@@ -2177,7 +2177,7 @@
         "ab05415eb965404e1a6594df8533b8e0190aa0f7",
         "feea6ae6b00d36349ae66e43e034bc0b25516cfd"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -2191,8 +2191,8 @@
       "vrm168SourceReproof": "PASS_VRM168_SUCCESSOR_SOURCE_STATIC_REPROOF",
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
         "app/adapters/tya-cumulative-read-model-v2.js": "e75c1aa895f89ba0fcbfcb2d14c469ab8a5b9080",
@@ -3230,7 +3230,7 @@
       "preI4SuccessorCommits": [
         "61cf7120603aeff110e97632bb6c69f5c4809d62"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -3245,11 +3245,11 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "EXACT_DEV_MATERIALIZED__EXHAUSTIVE_CLICK_E2E_REQUIRED",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/academia.js": "4c3e7aa2228899af24011cb20597892bcd1f37e4",
-        "app/modules/cert.js": "337420953e88ea107b41db198df063e25c368274",
+        "app/modules/cert.js": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56",
         "app/data/tya-certification-carryover-source-safe.js": "8f987530e24ebe433e7f1c73a6036a37e563f074",
         "backend/runtime/hr-live-service/certification-runtime.mjs": "190e87fb97a8c60ee89b625470595ec2008fa900",
         "app/core/backend-certifications.js": "c935a483c5edcda08076c0b13e43bb6001053dc6"
@@ -4497,18 +4497,18 @@
       "classification": "SOURCE_FIXED_DEV_MATERIALIZED_PENDING_LIVE_E2E_HUMAN",
       "actionRequired": "Independent same-HR KPI parity, uncovered filters/drilldown/visual and role clauses; current-source C3 remains pending. PRESERVE: F09 three Client actions, Admin reception and role-negative PASS_RUN2543; historical C3 RUN2564 applies to its exact predecessor; F12 no fabricated benchmark, VRM331 heading and VRM235 clientAuth closure remain preserved.",
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/core/cliente-data.js": "ed808881dc9b1026244213bb531a5d160b766078",
         "app/modules/cliente.js": "c3802b25e05851d1abff99adab793d323b52b0f0",
-        "app/modules/cliente-extra.js": "b87de5036fab23c8f3f0633b0fd03f663ea4c755",
+        "app/modules/cliente-extra.js": "fda3453720cf4db83edb08ee4dc6e1fb9422cfae",
         "app/modules/cliente-insights.js": "f0f5f278117738eae1bf19453c144c95c536a341"
       },
       "humanVisualCheckpoint20261006": "NO_NEW_DRIFT_PROVEN",
@@ -4925,14 +4925,14 @@
         "feea6ae6b00d36349ae66e43e034bc0b25516cfd",
         "4a0d1bd977a1b50586b0d94e17583123f8ba3b76"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/core/config.js": "5446270196c99f01715f60d1ad65892d12a070db",
         "app/core/router.js": "b1fe4c14ea00e1c360a2ccf9e9571cf04caa052a",
@@ -5320,7 +5320,7 @@
       "preI4SuccessorCommits": [
         "feea6ae6b00d36349ae66e43e034bc0b25516cfd"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -5336,8 +5336,8 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "EXACT_DEV_MATERIALIZED__EXHAUSTIVE_CLICK_E2E_REQUIRED",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/dashboard.js": "7eb138b1e1912f9cc11a643d8de134336ab16a5d",
         "app/modules/midia.js": "b17a2224170d23c3a9152628003115a1edfbd471"
@@ -5934,7 +5934,7 @@
       "preI4SuccessorCommits": [
         "50b6a25d79713b0f165cffc4355c7b7ffd1d9e84"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -5950,15 +5950,15 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "PASS_RUN1348_SUPPORT_DURABLE__FULL_SAME_ARTIFACT_E2E_REQUIRED",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/novedades.js": "735f977d139415807938fd29f4e03b1ecb3edefe",
         "app/modules/tablon.js": "bb0da6c1e77cfa3a80df2fa00d2d5fd653433251",
         "app/modules/documentos.js": "7572b99223222f052824bdf075e76a5e7f53fea0",
-        "app/core/backend-resources.js": "53e498fe21c5aadc9aa3a736d1bf392a5d4bd299",
+        "app/core/backend-resources.js": "67b07c8f5bb8912f94c008102c7894da70df2d31",
         "app/modules/soporte.js": "ce46ad2fe4ad28e70588fae72e4d391dd372009e",
-        "app/core/backend-bulletins.js": "de066f9d684b203b62175ca5a675b9ffea4202f1"
+        "app/core/backend-bulletins.js": "526472704a347a6422c2313f2846d331919b017a"
       },
       "humanVisualCheckpoint20261006": "NO_NEW_DRIFT_PROVEN",
       "sourceProof": {
@@ -6755,7 +6755,7 @@
         "feea6ae6b00d36349ae66e43e034bc0b25516cfd",
         "4aeb41ca6dffb6e5b8324ca50531587539f5058e"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -6769,8 +6769,8 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "EXACT_DEV_MATERIALIZED__EXHAUSTIVE_CLICK_E2E_REQUIRED",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/core/finanzas-core.js": "6cab8b0e1138a2b736c014779f2c2500446843e1",
         "app/core/liquidacion.js": "b3f4d3fd387ad5dde454d115a7a3a8235fbfaaa3",
@@ -7437,14 +7437,14 @@
       "preI4SuccessorCommits": [
         "236b5f64e3a2c3016f278333e1bc20902fd71e28"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/historico.js": "842df3520ffa05d27e04b10c8fc225f023e4f304"
       },
@@ -7762,14 +7762,14 @@
       "preI4SuccessorCommits": [
         "f5b96e853698f9cf96e0752fd641e7e21e9e5ed0"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "sourceEvidence": {
         "honorariumAuthority": "PASS_RUN1052",
         "domainConsistencyBridge": "EXACT_VRM036_PROVEN_BLOB_PRESERVED",
@@ -8350,14 +8350,14 @@
       "classification": "MATCH",
       "actionRequired": "NONE__B1_CANONICAL_SESSION_OWNER_LIVE_REPROOF_PASS",
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/adapters/cxorbia-exact-identity-contract-v1.js": "9b2d465dfe4d77a0a30786b0d540903b0f014c32",
         "app/adapters/cxorbia-identity-roll-forward-v1.js": "89d1de9535ac4537c0309c8bf24483cceebc08e5",
@@ -8678,7 +8678,7 @@
       "preI4SuccessorCommits": [
         "672e7f624b1d0328ed1bb25b778ce4b44d52489c"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -8698,16 +8698,16 @@
       "latestFindingId": "VRM-355",
       "latestClassification": "PERSISTENCE_FAILURE",
       "latestSourceSuccessor": "66312f88a70bd123b137c7a031a1f456969465f5",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/adapters/cxorbia-canonical-write-firewall-v1.js": "93a33cc587ab3271a43cb1d50532ecdd138c5222",
-        "app/adapters/cxorbia-command-adapter-v1.js": "f056c9669a7e5999ba6c4ddbbb7fbe6786950092",
-        "app/adapters/cxorbia-cxdata-command-boundary-v1.js": "c51ef80db9d341465faeaf00ab4c65e15ddad1fb",
+        "app/adapters/cxorbia-command-adapter-v1.js": "d29f664022397de814dc78bde03382d3d51a0bdb",
+        "app/adapters/cxorbia-cxdata-command-boundary-v1.js": "ca97bed98e4e49b9462b40f184b9e6261d3771e0",
         "app/adapters/cxorbia-legal-acceptance-durable-contract-v1.js": "218ca59cb37dd17d3de6ba81660616f9c1c45116",
         "app/adapters/cxorbia-shopper-admin-command-contract-v1.js": "e97ba5ec6838c946fd6322b0ea76b0a710b07e82",
-        "backend/runtime/cxorbia-finance-command-provider-v1.mjs": "0c0f4831be972c7fb1caf94cd9b4d3aa7c6f2204",
-        "backend/runtime/cxorbia-operational-command-provider-v1.mjs": "fdfc1958d49599300acf327f5996c704f6909d24",
+        "backend/runtime/cxorbia-finance-command-provider-v1.mjs": "da15672dfa22e969ed8e701267a5f90d7b67392a",
+        "backend/runtime/cxorbia-operational-command-provider-v1.mjs": "4c243b2df53695663d3da508641deb9a56ea75e0",
         "backend/runtime/cxorbia-shopper-command-provider-v1.mjs": "e5e6ab0bc8850d4a9f5c7a5aa9774973d1465070",
         "backend/runtime/hr-live-service/cxorbia-command-runtime-v1.mjs": "7f48883c1c2f15ebc1c8604efaca4d9a5b610a60",
         "app/adapters/cxorbia-command-http-transport-v1.js": "72bdfcdaa5667b62b52962396631e1665506ba13",
@@ -9736,14 +9736,14 @@
         "6653ba83b7c95ff413169e48ceb38e95151a2736",
         "ab05415eb965404e1a6594df8533b8e0190aa0f7"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/adapters/tya-canonical-finance-read-model-v2.js": "4997010949dd8a126b058f720041fe5eeb04f1bd",
         "backend/runtime/hr-live-service/Dockerfile": "2bff7e2b2e63c746a4331ebc22c92e35dbd2373c",
@@ -10101,14 +10101,14 @@
       "classification": "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E",
       "actionRequired": "Project-bound original Excel reader is proven by RUN2755; prior missing binding and Google fallback findings are historical. Prove remaining project A/B isolation, internal/external lifecycle, periods/currencies/permissions, and external bidirectional runtime with remote ACK.",
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/proyectos.js": "c59f4ce02115227ea74ff1d73b2cb14dd85a4e8e",
         "app/modules/periodos.js": "25d39e553da379d113dad8a6db8a1d70554c4cd7",
@@ -10678,14 +10678,14 @@
       "classification": "SOURCE_FIXED_DEV_MATERIALIZED_PENDING_LIVE_E2E_HUMAN",
       "actionRequired": "Authorized project-period-visit providerURL/version and correct shopperopen/submitted independent providerreadback; no fabricated questionnaire orURL. PRESERVE: Exact served routing/config source and failclosed missinglink preserved.",
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/cuestionario-shopper.js": "5f5609aa91fe3d0c3682e1dc13a1d69443bed00b"
       },
@@ -11008,14 +11008,14 @@
       "classification": "MATCH",
       "actionRequired": null,
       "preI4SuccessorCommits": [],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
         "cumulativeFocalRunId": 35953230892
       },
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/modules/operacion-extra.js": "5675754961d29e2784e04553bc08f651b51ba2b6"
       },
@@ -11309,7 +11309,7 @@
         "61cf7120603aeff110e97632bb6c69f5c4809d62",
         "275a9893532e9fa11efcbafccd34bb93919d7d64"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -11328,8 +11328,8 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "EXACT_DEV_MATERIALIZED__EXHAUSTIVE_CLICK_E2E_REQUIRED",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
         "app/core/shopper-credential-rule.js": "723abba57c5fed73c1fab933150943e39ebb76e3",
         "app/adapters/tya-canonical-shopper-portal-v2.js": "536566ee5e27878aa5c40891b710c34a818e9aad",
@@ -12120,7 +12120,7 @@
       "preI4SuccessorCommits": [
         "275a9893532e9fa11efcbafccd34bb93919d7d64"
       ],
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "preI4ProvenBy": {
         "runId": 35954023135,
         "decision": "PASS_PRE_I4_MODULE_TRUTH_EXHAUSTIVE",
@@ -12136,16 +12136,16 @@
       "servedRuntimeRevision": "cxorbia-live-hr-dev-00395-lnc",
       "servedHostingVersion": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
       "liveReproofState": "PASS_RUN1330_RESERVATION_EMPTY_FAIL_CLOSED",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "currentOwnerBlobs": {
-        "app/adapters/tya-canonical-reservations-guard-v2.js": "ac12767b433dfa0debd3eb08cfc2b67271c3264e",
+        "app/adapters/tya-canonical-reservations-guard-v2.js": "736cb4ecea8a5c6dd06f1233efefd68cdb00bb82",
         "app/modules/visitas.js": "dd77b6fce7ab46d74567faa12553241d1678e6a7",
         "app/modules/visita-detalle.js": "1f2178bbfa2c6aeb2b11f78b645f4922cfc32876",
         "app/modules/revision-admin.js": "08ff500706238b82add2ba45ce01c0b7da38f4ec",
         "app/modules/postulaciones.js": "08f22e63957392036a697b81aa79858964026d4b",
-        "app/modules/reservas.js": "37e4305161c93cbdae0fd5cbe20a55216f59206b",
-        "firestore.rules": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1"
+        "app/modules/reservas.js": "cc644e89cddda585ca5cf8d0f729895b3ccd0c8b",
+        "firestore.rules": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6"
       },
       "sourceStaticReproof": {
         "runId": 37159003511,
@@ -12999,8 +12999,8 @@
         "app/modules/marca.js"
       ],
       "latestApprovedAuthority": "VRM-080 connected administration contract + VRM-194 fail-closed correction",
-      "currentCandidateSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "currentCandidateTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+      "currentCandidateSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "currentCandidateTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
       "roles": [
         "Admin"
       ],
@@ -13103,7 +13103,7 @@
           "production": false
         }
       },
-      "cumulativeSource": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+      "cumulativeSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
       "historicalActiveHeadersBeforeRun2263": {
         "currentServingAuthority": {
           "receiptPath": "docs/checkpoints/CXORBIA_I3_RUN2259_EXACT_DEV_CONTINUITY_RECONCILIATION_20261107.json",
@@ -20866,7 +20866,7 @@
       "f9ApprovedBlob": null,
       "latestApprovedSource": "672e7f624b1d0328ed1bb25b778ce4b44d52489c",
       "latestApprovedBlob": "dcbdf7eab899161dba854ba85149daf0dacce420",
-      "currentBlob": "f056c9669a7e5999ba6c4ddbbb7fbe6786950092",
+      "currentBlob": "d29f664022397de814dc78bde03382d3d51a0bdb",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E",
@@ -21609,7 +21609,7 @@
       "f9ApprovedBlob": null,
       "latestApprovedSource": "672e7f624b1d0328ed1bb25b778ce4b44d52489c",
       "latestApprovedBlob": "4dfac24a860c94275532955342b0faaaa8504b36",
-      "currentBlob": "c51ef80db9d341465faeaf00ab4c65e15ddad1fb",
+      "currentBlob": "ca97bed98e4e49b9462b40f184b9e6261d3771e0",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E",
@@ -21995,7 +21995,7 @@
       "domain": "base-router-shell-cache",
       "latestApprovedSource": "8ae9492acd887d7cc156fdcd8c9845793f77aa5c",
       "latestApprovedBlob": "4f51dfa1b8e6287c9c2ef63f5b05e5fc9d2beedb",
-      "currentBlob": "de066f9d684b203b62175ca5a675b9ffea4202f1",
+      "currentBlob": "526472704a347a6422c2313f2846d331919b017a",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -26088,7 +26088,7 @@
       "f9ApprovedBlob": "5532109dec5c942c2fa6d520ad0a7e0b7b104034",
       "latestApprovedSource": "61cf7120603aeff110e97632bb6c69f5c4809d62",
       "latestApprovedBlob": "a0bd7a3f0989712eece0dbb95bfa47a79e4dfe35",
-      "currentBlob": "337420953e88ea107b41db198df063e25c368274",
+      "currentBlob": "93ef4656e7d5e0756cb8bf3c3fc98f0208c05e56",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -27521,7 +27521,7 @@
       "f9ApprovedBlob": "ca3d2d6b356b3d942ebbb2076625ce0b000e4b64",
       "latestApprovedSource": "235d6c28e72226f792514656fd5c47c8ba65cbee",
       "latestApprovedBlob": "b87de5036fab23c8f3f0633b0fd03f663ea4c755",
-      "currentBlob": "b87de5036fab23c8f3f0633b0fd03f663ea4c755",
+      "currentBlob": "fda3453720cf4db83edb08ee4dc6e1fb9422cfae",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E",
@@ -28480,7 +28480,7 @@
       "domain": "base-router-shell-cache",
       "latestApprovedSource": "8ae9492acd887d7cc156fdcd8c9845793f77aa5c",
       "latestApprovedBlob": "6bfe1b4e3dbed12ead8a88404cdb495dbf1b8e83",
-      "currentBlob": "6bfe1b4e3dbed12ead8a88404cdb495dbf1b8e83",
+      "currentBlob": "12125d5327ec6a05f1a014d6a3ea93e5cd8c0ff6",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -28601,7 +28601,7 @@
       "f9ApprovedBlob": "ddc54bad9dfc7b242b06d39daf872c9f9b327c80",
       "latestApprovedSource": "8ae9492acd887d7cc156fdcd8c9845793f77aa5c",
       "latestApprovedBlob": "e7bb40adc8d3258d94d9373e67b601d9c567db74",
-      "currentBlob": "37e4305161c93cbdae0fd5cbe20a55216f59206b",
+      "currentBlob": "cc644e89cddda585ca5cf8d0f729895b3ccd0c8b",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -29521,7 +29521,7 @@
       "domain": "base-router-shell-cache",
       "latestApprovedSource": "8ae9492acd887d7cc156fdcd8c9845793f77aa5c",
       "latestApprovedBlob": "9c0d76382531b8393cc0866ec694935a2a5e25a6",
-      "currentBlob": "9d014be5cde2962f77f726b3298c2549f6c45cae",
+      "currentBlob": "aea1ded475bdf71983ae40546a800d4414373ac0",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -29965,7 +29965,7 @@
       "f9ApprovedBlob": "0eb96842dea71bb6f1b4801914e6a475c5885ccc",
       "latestApprovedSource": "43f83f539336542cd647c6007f8e62a1c29e9764",
       "latestApprovedBlob": "d209a7e847f6913534ed115aa951c2f0d3f224f7",
-      "currentBlob": "ac12767b433dfa0debd3eb08cfc2b67271c3264e",
+      "currentBlob": "736cb4ecea8a5c6dd06f1233efefd68cdb00bb82",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -32188,7 +32188,7 @@
       "f9ApprovedBlob": null,
       "latestApprovedSource": "f836f38dc0ce3a48034ed8968220d5dece9d6629",
       "latestApprovedBlob": "e1c428ca1156cae36ca233cdc3bdeaad4ecccf89",
-      "currentBlob": "0c0f4831be972c7fb1caf94cd9b4d3aa7c6f2204",
+      "currentBlob": "da15672dfa22e969ed8e701267a5f90d7b67392a",
       "loadTarget": "runtime-build",
       "phaseAAuthority": true,
       "classification": "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E",
@@ -32396,7 +32396,7 @@
       "f9ApprovedBlob": null,
       "latestApprovedSource": "8d70a09d1c58d31f5f4b0926f519bb7ac6695749",
       "latestApprovedBlob": "d9d82a6ce33187dc5ecf3a1320940cf57b293646",
-      "currentBlob": "fdfc1958d49599300acf327f5996c704f6909d24",
+      "currentBlob": "4c243b2df53695663d3da508641deb9a56ea75e0",
       "loadTarget": "runtime-service",
       "phaseAAuthority": true,
       "classification": "DEV_HOSTING_MATERIALIZED_PENDING_FUNCTIONAL_E2E",
@@ -35135,7 +35135,7 @@
       "domain": "documents-resources",
       "latestApprovedSource": "3a14ca612988637521c3c6b39325f4d220771875",
       "latestApprovedBlob": "05c3b4b9eb4936c45894ad942a89a7e1725dd6a0",
-      "currentBlob": "53e498fe21c5aadc9aa3a736d1bf392a5d4bd299",
+      "currentBlob": "67b07c8f5bb8912f94c008102c7894da70df2d31",
       "loadTarget": "browser-script",
       "phaseAAuthority": true,
       "classification": "MATCH",
@@ -35454,7 +35454,7 @@
       "domain": "visits-review-postulations-reservations",
       "loadTarget": "firebase-firestore-rules",
       "phaseAAuthority": true,
-      "currentBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+      "currentBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
       "classification": "MATCH",
       "previousBlobBeforeOct30Repair": "833fc1c98f54d6279cb411c30e34f06caab4ddd7",
       "currentCumulativeSource": "ff9ac83ea7bbe4ad19e8faf7951ef8256be92671",
@@ -38437,7 +38437,7 @@
     "gate21AfterFullHuman": true,
     "cacheRuntimeFailClosed": true
   },
-  "nextExactAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+  "nextExactAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
   "moduleTruthCorrection": {
     "cause": "MAPPING_FAILURE: August-04 manifest carried 14 historical blob identities that do not equal the accepted F9 tree; run 179 correctly exposed two first mismatches before build.",
     "run179": {
@@ -45819,13 +45819,13 @@
     "gitBlob": "bcf680f20b52344d9c672518049ad5b3c8aaab32"
   },
   "currentSourceProof": {
-    "path": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
-    "gitBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
-    "sha256": "4b1c60c0399bd393cd23c2b1ffedbe407e61f570ea2dfdcfd012179382293db1",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
-    "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SCOPE_20261127.json",
-    "sourceTestsPass": 342,
+    "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_SOURCE_20261129.json",
+    "gitBlob": "bdae8d6f45e15ff50ee5f1223ed3e7872267455d",
+    "sha256": "51a1df5328c7facee5ebe8a2c524652346eff99a650d306a2f1b7502cabaa8de",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "scopeReceiptPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+    "sourceTestsPass": 1,
     "sourceTestsFail": 0,
     "production": false
   },
@@ -49179,7 +49179,7 @@
     "production": false
   },
   "updatedAt": "2026-11-27T09:13:10.106Z",
-  "exactNextAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+  "exactNextAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
   "historicalActiveHeadersBeforeRun2263": {
     "currentActionReconciliation": {
       "sourceSha": "6f87531de198186ad8277564beb380cf94a09488",
@@ -50158,7 +50158,7 @@
     "domainPendingCount": 15,
     "nonAdditiveAccounting": "6/21 strict domains MATCH,15 pending;4/9 human functional blocks PASS preserved;2/7 frozen execution blocks closed. These denominators are distinct and not additive.",
     "falsePromotionForbidden": true,
-    "currentProductSourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "currentProductSourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
     "historicalHumanAndSourcePassesPreserved": true,
     "frozenOwnerMappingsPreserved": true,
     "noNewAppOrProviderTestingImplied": true,
@@ -63905,8 +63905,8 @@
     "schemaVersion": "cxorbia.i3.mailbox-environment-hold.v1",
     "state": "HOLD_MAIL_UNCONFIGURED",
     "classification": "ENVIRONMENT_FAILURE",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
     "failedRunId": 45420999212,
     "runtimeRevision": "cxorbia-live-hr-dev-00395-lnc",
     "reason": "Mailbox environment observation only; authenticated functional E08 proof remains required.",
@@ -64136,8 +64136,8 @@
       "FINANCE_SECOND_ADVANCE_METADATA",
       "A08_HN_PASSWORD"
     ],
-    "exactPending": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
+    "exactPending": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
     "production": false
   },
   "lastHrObservation": {
@@ -64238,7 +64238,7 @@
       "G20",
       "G21"
     ],
-    "immediateAction": "I3 HOLD. Ratify the exact D07 digest sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62 for source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 before a paired DEV release. Retain the unused 29 November one-window conditions, independent provider stop and revocation, five probes, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+    "immediateAction": "I3 HOLD. The exact 50dbfaef image and protective rules are ratified for one DEV window. Verify issuer credentials, native stop, independent queue readback and revocation. Revalidate scoped sheets, funding, writer closure and predecessor containment; then run vrm154-156-dev-materialization with build 39312bf0-18a7-48cc-8f86-b634ca09a89c under the existing 90/100/202 limits.",
     "noProduction": true,
     "latestFunctionalReadback": {
       "path": "docs/checkpoints/CXORBIA_I3_RUN2588_BENEFITS_AND_CONTROL_READBACK_20261117.json",
@@ -64875,22 +64875,31 @@
   "pendingDevSuccessor": {
     "state": "P0_PROVEN_PENDING_DEV_MATERIALIZATION",
     "scope": "RUNTIME_AND_HOSTING",
-    "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-    "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
+    "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
     "predecessorProductSourceSha": "72874c08560addf5d0bc4a23573d65ce86481c95",
-    "sourceTestsPass": 342,
+    "sourceTestsPass": 1,
     "sourceTestsFail": 0,
     "allowedProductFiles": [
       "app/adapters/cxorbia-command-adapter-v1.js",
+      "app/adapters/cxorbia-cxdata-command-boundary-v1.js",
+      "app/adapters/tya-ab-cumulative-composition-v1.js",
+      "app/adapters/tya-canonical-reservations-guard-v2.js",
       "app/adapters/tya-live-source-inplace-apply.js",
       "app/adapters/tya-live-source-refresh-watch-v2.js",
       "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+      "app/core/backend-bulletins.js",
       "app/core/backend-corte4-empty-shell-guard.js",
+      "app/core/backend-resources.js",
       "app/core/data-source.js",
       "app/core/importador.js",
       "app/core/router.js",
+      "app/modules/cert.js",
+      "app/modules/cliente-extra.js",
       "app/modules/importador.js",
+      "app/modules/marketing.js",
       "app/modules/misvisitas.js",
+      "app/modules/reservas.js",
       "backend/runtime/cxorbia-finance-command-provider-v1.mjs",
       "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
       "backend/runtime/cxorbia-visit-import.mjs",
@@ -64905,6 +64914,7 @@
     ],
     "allowedTestFiles": [
       "backend/runtime/hr-live-service/test/cxorbia-b1-transversal-shopper-actions.test.mjs",
+      "backend/runtime/hr-live-service/test/cxorbia-client-collaboration-provider.test.mjs",
       "backend/runtime/hr-live-service/test/cxorbia-e10-visit-import.test.mjs",
       "backend/runtime/hr-live-service/test/cxorbia-finance-command-provider-v1.test.mjs",
       "backend/runtime/hr-live-service/test/cxorbia-gate7-operational-assignment.test.mjs",
@@ -64912,12 +64922,12 @@
       "backend/runtime/hr-live-service/test/hr-read-model-integration.test.mjs",
       "backend/runtime/hr-live-service/test/hr-read-model.test.mjs"
     ],
-    "proofReceiptPath": "docs/checkpoints/CXORBIA_I3_HR_READER_7F78A8FA_SOURCE_20261127.json",
-    "proofReceiptBlob": "9f4f82ebd5891771ba3a86c385ac2934273d931e",
+    "proofReceiptPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_SOURCE_20261129.json",
+    "proofReceiptBlob": "bdae8d6f45e15ff50ee5f1223ed3e7872267455d",
     "rulesDeploys": 1,
     "rulesAuthority": {
-      "path": "docs/checkpoints/CXORBIA_I3_E10_FOCAL_RULES_AUTHORITY_20261126.json",
-      "gitBlob": "ad1a88d898ba0374a3a177fc23f0c69ffce506e3"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573"
     },
     "storageRulesDeploys": 0,
     "devPublished": false,
@@ -65145,41 +65155,41 @@
       },
       "sourceObject": {
         "bucket": "cxorbia-backend-dev_cloudbuild",
-        "name": "cxorbia-i3-paired-dev/sources/7f78a8fac2ea366860cf41211f8ebc894f7837e6/80a26604edd6d7b95e1186d97e086b456afbbb5cd963d845ed4bbac141bf3dae.tgz",
-        "generation": "1795762970819031",
-        "sha256": "80a26604edd6d7b95e1186d97e086b456afbbb5cd963d845ed4bbac141bf3dae",
-        "size": 5986834
+        "name": "cxorbia-i3-paired-dev/sources/50dbfaefe8fb9cda70bb763902cbeaa2409a1e12/499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5.tgz",
+        "generation": "1795976631378295",
+        "sha256": "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5",
+        "size": 431352
       },
       "imageBuild": {
-        "id": "abda5252-5455-44d3-b21d-67d76126e1e3",
-        "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-7f78a8fac2ea-google-1795762970819031",
-        "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa"
+        "id": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+        "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-50dbfaefe8fb-google-1795976631378295",
+        "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62"
       },
-      "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1",
+      "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
       "step": {
         "id": "vrm154-156-dev-materialization",
         "name": "gcr.io/cloud-builders/gcloud@sha256:9c2b896ca8d587726aaaad99c83ba8bcf3f7495d82ae574906ede11d87dc31d0",
         "entrypoint": "python3",
         "args": [
           "-c",
-          "import base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport urllib.request\n\ndef run(*args):\n    subprocess.run(args,check=True)\n\ndef val(*args):\n    return subprocess.check_output(args,text=True).strip()\n\nproject=\"cxorbia-backend-dev\"\nlabel=\"cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1\"\nrows=json.loads(val(\"gcloud\",\"builds\",\"list\",\"--project=\"+project,\"--region=global\",\"--filter=tags=\"+label,\"--limit=3\",\"--format=json\"))\nactive=[r for r in rows if r[\"status\"]==\"WORKING\" and label in r.get(\"tags\",[])]\nif len(active)!=1:\n    raise RuntimeError(\"SOURCE_FAILURE:AMBIGUOUS_ACTIVE_PAIRED_BUILD\")\ncurrent=active[0]\nos.environ[\"CXORBIA_PAIRED_BUILD_ID\"]=current[\"id\"]\nhead=current[\"substitutions\"][\"_CXORBIA_CONTROL_SHA\"]\nif len(head)!=40 or any(c not in \"0123456789abcdef\" for c in head):\n    raise RuntimeError(\"SOURCE_FAILURE:CONTROL_SHA\")\ntmp=Path(tempfile.mkdtemp(prefix=\"cxorbia-control-\"))\nif not shutil.which(\"git\") or not shutil.which(\"jq\") or subprocess.run([\"/usr/bin/python3\",\"-c\",\"import yaml\"]).returncode:\n    os.environ[\"DEBIAN_FRONTEND\"]=\"noninteractive\"\n    run(\"apt-get\",\"-qq\",\"update\")\n    run(\"apt-get\",\"-qq\",\"install\",\"-y\",\"--no-install-recommends\",\"git\",\"jq\",\"python3-yaml\",\"curl\",\"xz-utils\")\nfor pkg,ver,digest in [\n    (\"node-linux-x64\",\"24.22.3\",\"KHsob+Fv9YerATvYujMbiyJqnRCvLtrcr/eTNqRqiOSGp97EOiRP1yP47+knGgQ/xnc3XY8xzkW587dlZzNqRA==\"),\n    (\"npm\",\"11.6.0\",\"d/P7DbvYgYNde9Ehfeq99+13/E7E82PfZPw8uYZASr9sQ3ZhBBCA9cXSJRA1COfJ6jDLJ0K36UJnXQWhCvLXuQ==\")]:\n    url=\"https://registry.npmjs.org/\"+pkg+\"/-/\"+pkg+\"-\"+ver+\".tgz\"\n    folder=tmp/pkg\n    folder.mkdir()\n    tar=tmp/(pkg+\".tgz\")\n    run(\"curl\",\"-fsSL\",\"--retry\",\"3\",\"-o\",str(tar),url)\n    if hashlib.sha512(tar.read_bytes()).digest()!=base64.b64decode(digest):\n        raise RuntimeError(\"SOURCE_FAILURE:NODE_PACKAGE_BYTES\")\n    run(\"tar\",\"xzf\",str(tar),\"-C\",str(folder),\"--strip-components=1\")\nbinpath=tmp/\"node-linux-x64/bin\"\nfor name in (\"npm\",\"npx\"):\n    (binpath/name).symlink_to(tmp/\"npm/bin\"/(name+\"-cli.js\"))\nos.environ[\"PATH\"]=str(binpath)+\":\"+os.environ[\"PATH\"]\nif val(\"node\",\"-v\")!=\"v24.22.3\" or val(\"npm\",\"-v\")!=\"11.6.0\":\n    raise RuntimeError(\"ENVIRONMENT_FAILURE:NODE_RUNTIME\")\nos.chdir(tmp)\nrun(\"git\",\"init\",\"-q\",\"control\")\nos.chdir(\"control\")\nrun(\"git\",\"remote\",\"add\",\"origin\",\"https://github.com/paulaosoriof86/demoCXOrbia.git\")\nrun(\"git\",\"fetch\",\"--no-tags\",\"--depth=95\",\"-q\",\"origin\",head)\nrun(\"git\",\"checkout\",\"--detach\",\"-q\",head)\nrun(\"/usr/bin/python3\",\"tools/qa/cxorbia-i3-paired-google.py\")\n"
+          "import base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport urllib.request\n\ndef run(*args):\n    subprocess.run(args,check=True)\n\ndef val(*args):\n    return subprocess.check_output(args,text=True).strip()\n\nproject=\"cxorbia-backend-dev\"\nlabel=\"cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1\"\nrows=json.loads(val(\"gcloud\",\"builds\",\"list\",\"--project=\"+project,\"--region=global\",\"--filter=tags=\"+label,\"--limit=3\",\"--format=json\"))\nactive=[r for r in rows if r[\"status\"]==\"WORKING\" and label in r.get(\"tags\",[])]\nif len(active)!=1:\n    raise RuntimeError(\"SOURCE_FAILURE:AMBIGUOUS_ACTIVE_PAIRED_BUILD\")\ncurrent=active[0]\nos.environ[\"CXORBIA_PAIRED_BUILD_ID\"]=current[\"id\"]\nhead=current[\"substitutions\"][\"_CXORBIA_CONTROL_SHA\"]\nif len(head)!=40 or any(c not in \"0123456789abcdef\" for c in head):\n    raise RuntimeError(\"SOURCE_FAILURE:CONTROL_SHA\")\ntmp=Path(tempfile.mkdtemp(prefix=\"cxorbia-control-\"))\nif not shutil.which(\"git\") or not shutil.which(\"jq\") or subprocess.run([\"/usr/bin/python3\",\"-c\",\"import yaml\"]).returncode:\n    os.environ[\"DEBIAN_FRONTEND\"]=\"noninteractive\"\n    run(\"apt-get\",\"-qq\",\"update\")\n    run(\"apt-get\",\"-qq\",\"install\",\"-y\",\"--no-install-recommends\",\"git\",\"jq\",\"python3-yaml\",\"curl\",\"xz-utils\")\nfor pkg,ver,digest in [\n    (\"node-linux-x64\",\"24.22.3\",\"KHsob+Fv9YerATvYujMbiyJqnRCvLtrcr/eTNqRqiOSGp97EOiRP1yP47+knGgQ/xnc3XY8xzkW587dlZzNqRA==\"),\n    (\"npm\",\"11.6.0\",\"d/P7DbvYgYNde9Ehfeq99+13/E7E82PfZPw8uYZASr9sQ3ZhBBCA9cXSJRA1COfJ6jDLJ0K36UJnXQWhCvLXuQ==\")]:\n    url=\"https://registry.npmjs.org/\"+pkg+\"/-/\"+pkg+\"-\"+ver+\".tgz\"\n    folder=tmp/pkg\n    folder.mkdir()\n    tar=tmp/(pkg+\".tgz\")\n    run(\"curl\",\"-fsSL\",\"--retry\",\"3\",\"-o\",str(tar),url)\n    if hashlib.sha512(tar.read_bytes()).digest()!=base64.b64decode(digest):\n        raise RuntimeError(\"SOURCE_FAILURE:NODE_PACKAGE_BYTES\")\n    run(\"tar\",\"xzf\",str(tar),\"-C\",str(folder),\"--strip-components=1\")\nbinpath=tmp/\"node-linux-x64/bin\"\nfor name in (\"npm\",\"npx\"):\n    (binpath/name).symlink_to(tmp/\"npm/bin\"/(name+\"-cli.js\"))\nos.environ[\"PATH\"]=str(binpath)+\":\"+os.environ[\"PATH\"]\nif val(\"node\",\"-v\")!=\"v24.22.3\" or val(\"npm\",\"-v\")!=\"11.6.0\":\n    raise RuntimeError(\"ENVIRONMENT_FAILURE:NODE_RUNTIME\")\nos.chdir(tmp)\nrun(\"git\",\"init\",\"-q\",\"control\")\nos.chdir(\"control\")\nrun(\"git\",\"remote\",\"add\",\"origin\",\"https://github.com/paulaosoriof86/demoCXOrbia.git\")\nrun(\"git\",\"fetch\",\"--no-tags\",\"--depth=95\",\"-q\",\"origin\",head)\nrun(\"git\",\"checkout\",\"--detach\",\"-q\",head)\nrun(\"/usr/bin/python3\",\"tools/qa/cxorbia-i3-paired-google.py\")\n"
         ]
       }
     },
     "imageReceipt": {
-      "path": "docs/checkpoints/CXORBIA_I3_GOOGLE_IMAGE_BUILD_ABDA5252_20261127.json",
-      "gitBlob": "2592b7eb7d6c5e4216c243a61af45b8c71f72b4e",
-      "sha256": "8ed71ef2d3f03b72475640021ab68c6c15f5cb85c3aef77fe620ea5ad66608ea",
-      "sourceSha": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "sourceTree": "4baae7ae495d5baf9b059879ea6e5dce8e16a470",
-      "imageBuildId": "abda5252-5455-44d3-b21d-67d76126e1e3",
-      "digest": "sha256:85d9f551441d6c07182f80393665dc55ea34c384616a08d61bc43ee0a52817aa"
+      "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
+      "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
+      "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25",
+      "sourceSha": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+      "imageBuildId": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62"
     },
     "makeEconomicControl": {
       "state": "HOLD",
       "readerScenarioId": 10200465,
-      "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
-      "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1",
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
       "organizationId": 4090072,
       "plan": "Core",
       "organizationReserveEnforced": false,
@@ -65193,7 +65203,7 @@
         "gitBlob": "0f3619541714e5de94c511ce7b5a285bf1933c82",
         "sha256": "fb76974bda185a73a18c2512b725c0d9e61d7d14d5508d0cd2bc31bf20ad5f33"
       },
-      "unusedCenticredits": "198200",
+      "unusedCenticredits": "164800",
       "sharedPoolReserveEnforced": false,
       "purchaseRequested": false,
       "coldWindowReadback": {
@@ -65211,12 +65221,20 @@
       },
       "tenantId": "tya",
       "projectId": "cinepolis",
-      "balanceObservedAt": "2026-11-27T09:13:10.106Z",
       "insuranceCallerReadback": {
         "path": "docs/checkpoints/CXORBIA_I3_INSURANCE_CALLERS_WINDOW_READBACK_20261127.json",
         "gitBlob": "e65fb1ea2ca8a919c173e3701915469b4a895c90",
         "sha256": "3d2052e73cf5e7c475f6aad76c35d9d184f70842377d320acc76dec4e54e9a3b"
-      }
+      },
+      "authorityBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+      "mode": "DIRECCION_SINGLE_MONITORED_DEV_WINDOW",
+      "recoveryAuthority": {
+        "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+        "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+        "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
+      },
+      "balanceObservationDateGuatemala": "2026-11-29",
+      "openingBalanceReadbackRequired": true
     }
   },
   "currentControlledPublicationWindow": {
@@ -65310,6 +65328,11 @@
       "path": "docs/checkpoints/CXORBIA_I3_D07_GOOGLE_IMAGE_39312bf0-18a7-48cc-8f86-b634ca09a89c_20261129.json",
       "gitBlob": "7dff82d906db9b71618e4a399d4252e730ba4a51",
       "sha256": "c06e8d636c2e3eef4dc0138ce696dff0aca937c5faede9ef29d3eaf40d805d25"
+    },
+    "pairedPublicationAuthority": {
+      "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+      "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
     }
   },
   "currentMonitoredDevWindow": {
@@ -65318,5 +65341,10 @@
     "sha256": "8f9ad2843a6f3823b6a006fb1142704034f5c82cd4108a52fa36486f0dbacf17",
     "state": "AUTHORIZED_NOT_OPENED",
     "independentRecoveryVerified": false
+  },
+  "currentReaderRecoveryAuthorization": {
+    "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+    "gitBlob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+    "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c"
   }
 }
