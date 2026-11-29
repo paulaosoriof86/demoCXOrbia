@@ -1377,7 +1377,7 @@
   "next": {
     "finance": "Preserve the two-session C09/C10 Finance UI, XLSX and PDF proof on the predecessor. Cover remaining roles, liquidation and HR-bound KPIs.",
     "academy": "25 scoped obligations consumed; retire this native request. Honor remaining original process clauses.",
-    "deployment": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits.",
+    "deployment": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold.",
     "production": "Require I3 GO and Paula approval of the exact I4 artifact.",
     "f3": "Preserve the GT escenario L2 focal certification on the d727 pair and its completed cleanup. Continue only the outstanding original B14/F3 clauses. The two physical PATCHes, independent reads, replays, rejections and cleanup are sealed for this attempt.",
     "googleExecution": {
@@ -1413,18 +1413,31 @@
         "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
         "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
         "sourceHasImage": false,
-        "imageBuild": null,
+        "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
         "digest": null,
         "activeWindowSpent": false,
         "authorizedScope": "IMAGE_PREPARATION_ONLY",
         "pairedReleaseAuthorizedForDigest": false,
         "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
-        "next": "I3 HOLD. Resume the existing Google image build for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12 after verifying its submission state, verify its registry digest, then submit exactly that digest for focal ratification. The 29 November release window for 17d5a65a is unused. Retain the five probes, independent provider stop and revocation, QA writer containment, four-sheet preflight, 90 publication credits, 100 recovery credits, 202 preventive credits plus shared debits, and the 15/60-minute limits."
+        "next": "I3 HOLD. Recover the existing Google build 39312bf0-18a7-48cc-8f86-b634ca09a89c for D07 source 50dbfaefe8fb9cda70bb763902cbeaa2409a1e12. Read its Artifact Registry digest and isolated validation receipt and submit that exact digest for ratification. Keep the approved window unused until all recovery and budget conditions hold."
       },
       "priorUnusedImageRequest": {
         "source": "7f78a8fac2ea366860cf41211f8ebc894f7837e6",
         "imageReceipt": "docs/checkpoints/CXORBIA_I3_GOOGLE_IMAGE_BUILD_ABDA5252_20261127.json",
         "launchTag": "cxorbia-e10-pair-7f78a8fac2ea-85d9f551-a1"
+      },
+      "d07NativeSubmission": {
+        "project": "cxorbia-backend-dev",
+        "region": "global",
+        "id": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+        "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+        "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+        "sourceArchiveSHA256": "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5",
+        "archiveObject": "gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/sources/50dbfaefe8fb9cda70bb763902cbeaa2409a1e12/499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5.tgz",
+        "runLookupBeforeSubmission": 0,
+        "googleCreatedBuildObserved": true,
+        "sameSourceBytesComputedFromGit": true,
+        "mayRedispatch": false
       }
     },
     "recoveryOnReconnect": {
