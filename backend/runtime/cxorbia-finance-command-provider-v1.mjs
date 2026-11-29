@@ -255,7 +255,8 @@ export function createFinanceCommandProvider({auth,db,policy,hrSnapshot=null,hrR
       const global=tenantLedgerScope(command);
       const tenant=db.collection('tenants').doc(command.tenantId),project=global?null:tenant.collection('projects').doc(command.projectId),visits=project?project.collection('visits'):null;
       const receipt=tenant.collection('commandReceipts').doc(receiptId(command));
-      const audit=tenant.collection('entityAuditTrail').doc('finance-'+auditId(command));
+      const auditKey=command.commandType==='finance.payment.batch'?receiptId(command):auditId(command);
+      const audit=tenant.collection('entityAuditTrail').doc('finance-'+auditKey);
       const digest=sha(clean(command));
       try{
         return await db.runTransaction(async tx=>{
@@ -596,6 +597,8 @@ export function createFinanceCommandProvider({auth,db,policy,hrSnapshot=null,hrR
 
           const refsInput=arr(command.payload?.visitRefs),resolvedRows=[];
           for(const id of visitIds){const hinted=refsInput.find(x=>str(x?.visitId)===id)||{};resolvedRows.push(await resolveVisitDocument(tx,visits,id,hinted.hrRowId));}
+          const resolvedIds=resolvedRows.filter(row=>row.snap?.exists).map(row=>row.ref.path);
+          if(new Set(resolvedIds).size!==resolvedIds.length)throw new Error('FINANCE_DUPLICATE_DURABLE_VISIT');
           const expectedPairs=[];
           const valid=[],reviewRequired=[];
           for(let i=0;i<visitIds.length;i++){
@@ -614,7 +617,7 @@ export function createFinanceCommandProvider({auth,db,policy,hrSnapshot=null,hrR
 
           const groups=new Map();
           for(const item of valid){const key=[item.pais,item.currency,referencia].join('::');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
-          const porPais={},detalle=[],loteIds=[];let providerWrites=0;
+          const totalsByCountry=new Map(),detalle=[],loteIds=[];let providerWrites=0;
           for(const group of groups.values()){
             const pais=group[0].pais,currency=group[0].currency,lote=lotId(command,pais,currency,referencia,group.map(x=>x.id));loteIds.push(lote);
             let lotTotal=0;
@@ -624,12 +627,18 @@ export function createFinanceCommandProvider({auth,db,policy,hrSnapshot=null,hrR
               const movementId=`pay-${sha(`${command.tenantId}\0${command.projectId}\0${command.periodId}\0${item.id}\0${lote}`).slice(0,32)}`;
               const movementRef=tenant.collection('financialMovements').doc(movementId);
               tx.set(movementRef,{id:movementId,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,tipo:'egreso',cat:`Honorario · ${str(item.v.shopper||'Evaluador')}`,pais,monto:-item.total,currency,desc:`${str(item.v.sucursal)} · lote ${lote}`,estado:'Pagado',origen:'lote',lote,shopper:str(item.v.shopper),shopperId:str(item.v.shopperId)||null,visitaId:item.id,fecha:fechaPago,externalPaymentConfirmed:false,paymentState:'platform_recorded_pending_external_reconciliation',paymentSourceRef:null,updatedAt:ts,createdAt:ts},{merge:false});providerWrites++;
-              porPais[pais]=porPais[pais]||{monto:0,n:0,cur:currency};porPais[pais].monto+=item.total;porPais[pais].n++;
               detalle.push({shopper:str(item.v.shopper||'Evaluador'),shopperId:str(item.v.shopperId)||null,sucursal:str(item.v.sucursal),pais,monto:item.total,cur:currency,visitaId:item.id,loteId:lote});
             }
+            if(!totalsByCountry.has(pais))totalsByCountry.set(pais,[]);
+            totalsByCountry.get(pais).push({monto:lotTotal,n:group.length,cur:currency});
             const lotRef=tenant.collection('paymentLots').doc(lote);
             tx.set(lotRef,{id:lote,loteId:lote,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,pais,currency,referencia:referencia||null,visitIds:group.map(x=>x.id).sort(),monto:lotTotal,estado:'Pagado',fechaPago,externalPaymentConfirmed:false,paymentState:'platform_recorded_pending_external_reconciliation',paymentSourceRef:null,updatedAt:now(),createdAt:now()},{merge:false});providerWrites++;
           }
+          const porPais=Object.fromEntries(Array.from(totalsByCountry,([country,totals])=>{
+            if(totals.length===1)return [country,totals[0]];
+            return [country,{monto:null,cur:null,n:totals.reduce((n,subtotal)=>n+subtotal.n,0),
+              porMoneda:Object.fromEntries(totals.map(subtotal=>[subtotal.cur,subtotal]))}];
+          }));
           const summary={status:'committed',commandDigest:digest,commandType:command.commandType,tenantId:command.tenantId,projectId:command.projectId,periodId:command.periodId,actorUid:actor.uid,pagadas:valid.length,fechaPago,loteIds,porPais,detalle,reviewRequired,externalPaymentConfirmed:false,externalPaymentWrites:0,bankWrites:0,updatedAt:now()};
           tx.set(audit,{...summary,auditType:'finance.payment.batch',idempotencyKey:command.idempotencyKey,automaticBankConfirmation:false},{merge:false});providerWrites++;
           tx.set(receipt,{...summary,providerAck:true,providerWrites:providerWrites+1},{merge:false});providerWrites++;
