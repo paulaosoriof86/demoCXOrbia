@@ -14,6 +14,14 @@ const nativeGit=(...args)=>execFileSync('git',args,{encoding:'utf8'});
 const priorBytes=nativeGit('show',E10.predecessor+':firestore.rules');
 const targetBytes=nativeGit('show',E10.source+':firestore.rules');
 
+test('isolated Marketing rules source cannot open or seal either live rules path',()=>{
+  const sourceSha='46a993ac054cbb3f05424a2d0b737590cdc639af';
+  for(const rulesDeploys of [0,1]){
+    assert.equal(exactPendingRules({sourceSha,rulesDeploys}),false);
+    assert.equal(validateRulesSeal({sourceSha,firestoreRulesDeploys:rulesDeploys}),false);
+  }
+});
+
 test('all five strict observations account for the first inventory of each workbook',()=>{
   const options={projectId:'fixture',timeZone:'America/Guatemala',now:new Date('2026-11-27T06:01:39Z'),
     countryPeriods:Array.from({length:2},()=>['fixture-2026-10','fixture-2026-11']),probeCount:5};

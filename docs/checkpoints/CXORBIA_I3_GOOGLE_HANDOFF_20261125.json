@@ -1350,6 +1350,11 @@
       "handoffSource": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
       "physicalAuthorization": "Original 7f78 / abda5252 one-use paid window remains unspent. A replacement digest and a different materialization scope require focal reconciliation.",
       "serviceConsole": "https://console.cloud.google.com/run/detail/us-central1/cxorbia-live-hr-dev/revisions?project=cxorbia-backend-dev"
+    },
+    "scoped46a993acGoogleImageAndNativeIsolation": {
+      "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
+      "gitBlob": "fc297021915428b434996a89c4585725f5f707e1",
+      "sha256": "cedff4fa2fab8639f818680454dedfd0aa5d7bbae2fb1fe5ddb826f234064acc"
     }
   },
   "lastChromeConnection": {
@@ -1391,15 +1396,20 @@
       },
       "pendingArtifactReconciliation": {
         "receipt": {
-          "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
-          "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
-          "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
+          "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
+          "gitBlob": "fc297021915428b434996a89c4585725f5f707e1",
+          "sha256": "cedff4fa2fab8639f818680454dedfd0aa5d7bbae2fb1fe5ddb826f234064acc"
         },
-        "source": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
-        "tree": "f14b0b871c123ff8ea57f698970583aa1532f738",
+        "source": "46a993ac054cbb3f05424a2d0b737590cdc639af",
+        "tree": "db4aaf954c163732a77be31374a62a597ee10208",
+        "sourceHasImage": true,
+        "imageBuild": "b021fd02-53e3-410b-89fa-597991b238b1",
+        "digest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
         "activeWindowSpent": false,
-        "sourceHasImage": false,
-        "controlOwnerSelection": "The exact integrated product commit is reachable through the second parent. Served and authorized-image owner selections remain pinned until the replacement image and release authority are reconciled."
+        "authorizedScope": "ISOLATED_QA_ONLY",
+        "pairedReleaseAuthorizedForDigest": false,
+        "currentLiveSource": "72874c08560addf5d0bc4a23573d65ce86481c95",
+        "next": "Cross-role compatibility and served frontend acceptance remain outstanding. Reconcile the live rules selector and new digest with focal deployment authority before any public bytes, rules or traffic change."
       }
     },
     "recoveryOnReconnect": {
@@ -1420,9 +1430,9 @@
       "gitBlob": "664aa539f006078f597b7d7413c9bb7779f64eb7",
       "sha256": "acfb9c5fa44edf577d078fdaacaceec362a2c31cdeda42c73b06652eb14e4a6d",
       "latestScopedResult": {
-        "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
-        "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
-        "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
+        "path": "docs/checkpoints/CXORBIA_I3_E09_SCOPED_IMAGE_AND_NATIVE_ISOLATION_20261128.json",
+        "gitBlob": "fc297021915428b434996a89c4585725f5f707e1",
+        "sha256": "cedff4fa2fab8639f818680454dedfd0aa5d7bbae2fb1fe5ddb826f234064acc"
       }
     }
   },

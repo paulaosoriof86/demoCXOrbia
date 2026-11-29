@@ -276,6 +276,8 @@ def main():
     if partial:
         require(partial.get("verifiedMappingReadback"),"MAPPING_FAILURE:EXACT_ORIGINAL_HEADER_READBACK_PENDING")
     source, tree = d["productSourceSha"], d["productTreeAuthority"]
+    require(source != "46a993ac054cbb3f05424a2d0b737590cdc639af",
+            "RELEASE_COMPOSITION_FAILURE:ISOLATED_IMAGE_ONLY_NO_PAIRED_RULES_AUTHORITY")
     require(q["sourceSha"] == source and q["sourceTree"] == tree and q["production"] is False
             and not q["devPublished"] and q["scope"] == "RUNTIME_AND_HOSTING"
             and d["status"] == "HOLD_I3_GTHN_PENDING_DEV" and q.get("hrPeriodWindowRequired") is not True,

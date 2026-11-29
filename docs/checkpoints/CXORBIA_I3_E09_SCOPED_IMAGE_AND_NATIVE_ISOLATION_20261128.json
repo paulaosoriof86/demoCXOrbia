@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "cxorbia.i3.google-native-product-image.isolated-qa.v1",
+  "iteration": "I3",
+  "state": "HOLD",
+  "controlPredecessor": "fa9e346344dcd73ba3c514c75267cd3f41adf10d",
+  "source": "46a993ac054cbb3f05424a2d0b737590cdc639af",
+  "tree": "db4aaf954c163732a77be31374a62a597ee10208",
+  "parentSource": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
+  "authority": {
+    "imageBuildAndIsolatedQA": true,
+    "liveTrafficOrPublicTag": false,
+    "cloudRunOrHostingUpdate": false,
+    "activeRulesChange": false,
+    "makeWindowTransfer": false,
+    "production": false,
+    "previousImageBuild": "abda5252-5455-44d3-b21d-67d76126e1e3",
+    "previousArtifactRetained": true
+  },
+  "chatHandoff": {
+    "filename": "CX_RECOVERY_CHAT_20261128_FOCAL.zip",
+    "sha256": "62cbde2edb50b8bae61f1f850dc020c3ad9edcc17e4823face79c4c14d907f2c",
+    "verifiedManifestEntries": 21,
+    "acceptedPatchSHA256": "a35ce32adf17fa17a7839de578d661fdd0d29dfdbffd770bc288a3bbb5c7b847",
+    "gitApplyCheck": true
+  },
+  "productOwnerChanges": {
+    "app/modules/marketing.js": "12125d5327ec6a05f1a014d6a3ea93e5cd8c0ff6",
+    "firestore.rules": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6"
+  },
+  "E09": {
+    "race": {
+      "source": "34d97be0d91fd382cd4ee3ce10eef5023dba2d2b",
+      "owner": "app/modules/marketing.js",
+      "blob": "03e27a2847dee72a4e8ae99ab422f26004847d63",
+      "before": {
+        "fresh": 2,
+        "afterLate": 1
+      },
+      "after": {
+        "fresh": 2,
+        "afterLate": 2
+      },
+      "cross": {
+        "fresh": 2,
+        "afterLate": 2,
+        "oldError": "MARKETING_SCOPE_CHANGED"
+      },
+      "sourceOnly": true,
+      "providerCalls": 0
+    },
+    "role": "coordinador, tenant qa-t, projectIds [qa-a]; emulator-only",
+    "allowedOwnProject": [
+      "create",
+      "get",
+      "list filtered by project and resource type",
+      "list filtered by project and status",
+      "update",
+      "delete"
+    ],
+    "deniedOtherProject": [
+      "get",
+      "list",
+      "update",
+      "delete"
+    ],
+    "denialCode": "permission-denied",
+    "liveScopeChange": false
+  },
+  "rulesSelector": {
+    "oldApprovedRulesBlob": "beb07ff0312abb617cb224dbd3c7efaaa13aa4a1",
+    "oldApprovedRulesSHA256": "751b1074d76704a972926dcf6df8593c30ac19c5baf7a2d87d71f8b6bb52b22d",
+    "proposedRulesBlob": "e4c8b6aea4a8d552205fcda8ff6f7d477921ccd6",
+    "proposedRulesSHA256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+    "pairedRequestBlocked": true,
+    "pairedSealBlocked": true,
+    "newRulesAuthorization": "ISOLATED_ONLY",
+    "historicalE10RuleCases": 13,
+    "historicalE10RuleReceipt": {
+      "path": "docs/checkpoints/CXORBIA_I3_E10_FEEA0C34_AND_E08_SEPTEMBER_20261126.json",
+      "gitBlob": "e0ecb4bb83a53921cc64ad8f4355bfbad16e8819",
+      "sha256": "34e22a6dc8f62df3a135d048f9abd9593cbe65e5e0627807220ad1a38ec9090a"
+    },
+    "ruleScopeChanged": "tenants/{tenantId}/resources only; full live role/query qualification remains required before rules transition"
+  },
+  "hrDecember": {
+    "resolverCases": 15,
+    "resolverAllPassed": true,
+    "strictRouteCases": 6,
+    "unchangedResolverOwners": true,
+    "actualDecemberSourceRead": false,
+    "workbookBlocker": {
+      "path": "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json",
+      "gitBlob": "4ebf8a3dd1ae3f549fb80215089a1f708d13118d",
+      "sha256": "04eff1e908c5de5cabe56a0465ac076b62a25adc26ec77670505ba28c0f10470"
+    }
+  },
+  "cloud": {
+    "imageBuild": "b021fd02-53e3-410b-89fa-597991b238b1",
+    "digest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
+    "nativeReceiptUri": "gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-paired-dev/results/b021fd02-53e3-410b-89fa-597991b238b1/isolated-image-readback.json#1795916542350149",
+    "nativeReceiptSha256": "74d7ec493974f633a6b024aba28551df07f8b41092bf23412ad92ce33e909fb6",
+    "readback": {
+      "schemaVersion": "cxorbia.i3.google-isolated-image-functional-readback.v1",
+      "image": {
+        "id": "b021fd02-53e3-410b-89fa-597991b238b1",
+        "status": "SUCCESS",
+        "project": "cxorbia-backend-dev",
+        "location": "global",
+        "serviceAccount": "projects/cxorbia-backend-dev/serviceAccounts/87461567267-compute@developer.gserviceaccount.com",
+        "sourceObject": {
+          "bucket": "cxorbia-backend-dev_cloudbuild",
+          "name": "source/1795915931.858645-0b58df2a061d4a4d9c7f6be2d5e3ae5e.tgz",
+          "generation": "1795915932009007"
+        },
+        "productSource": "46a993ac054cbb3f05424a2d0b737590cdc639af",
+        "productTree": "db4aaf954c163732a77be31374a62a597ee10208",
+        "tag": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev:i3-vrm154-156-46a993ac054c-google-1795915919924103",
+        "digest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
+        "startedAt": "2026-11-29T01:32:12.969815701Z",
+        "completedAt": "2026-11-29T01:33:07.749124Z",
+        "requestedSourceObject": {
+          "bucket": "cxorbia-backend-dev_cloudbuild",
+          "name": "cxorbia-i3-paired-dev/sources/46a993ac054cbb3f05424a2d0b737590cdc639af/c1c5f3f940daca9bd6c320bd35bfc3732d7ddb6ec4ebbfaccce35a16e3669836.tgz",
+          "generation": "1795915919924103"
+        },
+        "bothArchiveHashes": "c1c5f3f940daca9bd6c320bd35bfc3732d7ddb6ec4ebbfaccce35a16e3669836"
+      },
+      "independentRegistryDigest": "sha256:7ae35f7015683662967db2fa30401cadcf219ad4fec5ca5c9af775c31c0076b7",
+      "served": {
+        "hosting": "sites/cxorbia-backend-dev/versions/e9a216661b686246",
+        "rules": "projects/cxorbia-backend-dev/rulesets/25cb3df2-fa16-4804-9124-38d0a8fac057",
+        "revision": "cxorbia-live-hr-dev-00395-lnc",
+        "digest": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev@sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+        "traffic": [
+          {
+            "revisionName": "cxorbia-live-hr-dev-00329-xac",
+            "tag": "i3-a2be-40832567443",
+            "url": "https://i3-a2be-40832567443---cxorbia-live-hr-dev-mzgge2pnia-uc.a.run.app"
+          },
+          {
+            "revisionName": "cxorbia-live-hr-dev-00330-fim",
+            "tag": "i3-a2be-40833285318",
+            "url": "https://i3-a2be-40833285318---cxorbia-live-hr-dev-mzgge2pnia-uc.a.run.app"
+          },
+          {
+            "latestRevision": true,
+            "percent": 100,
+            "revisionName": "cxorbia-live-hr-dev-00395-lnc"
+          }
+        ]
+      },
+      "test": {
+        "decision": "PASS",
+        "synthetic": true,
+        "loopbackOnly": true,
+        "clauses": {
+          "runtimeHealth": true,
+          "missingBearerRejected": true,
+          "d03AuthenticatedInputRejection": true,
+          "dryRunWrites": 0,
+          "missingPlanDenied": true,
+          "firstCommitWrites": 5,
+          "independentDocumentReadback": true,
+          "newSessionReadback": true,
+          "replayWrites": 0,
+          "inactiveMemberDenied": true
+        }
+      },
+      "stageIsolation": {
+        "productNetwork": "none",
+        "portsPublished": 0,
+        "productMounts": 0,
+        "readOnly": true,
+        "user": "node",
+        "droppedCapabilities": [
+          "ALL"
+        ],
+        "emulatorProject": "demo-cxf46",
+        "syntheticOnly": true,
+        "ownedContainersRemoved": 3,
+        "remaining": 0,
+        "executor": "Google Cloud Shell DEV Docker; authenticated application HTTP over container loopback",
+        "makeCalls": 0
+      },
+      "testHarnessSHA256": "9b6a111b1fe82119b2636764772987385a0dd80e57b1b958960a24c3e574bc28",
+      "stageScriptSHA256": "2a3fc87f5396107f15054ce139396f42c4a5a9ff19e781538d103df4369be98f"
+    },
+    "servingChanged": false,
+    "sourceArchiveSize": 438263
+  },
+  "original52": {
+    "newTerminalContracts": [],
+    "existingTerminalDocumentary": [
+      "D01"
+    ],
+    "priorIntegration": {
+      "path": "docs/checkpoints/CXORBIA_I3_B07_D02_E09_INTEGRATION_AND_D03_ADJUDICATION_20261128.json",
+      "gitBlob": "ef2fad25f9aa4b9683c65cfdc4e10e64950b4f1c",
+      "sha256": "7ac24d42dda104b6980889def3e36d0ad605f95ede8e2f817b8196ee8125e316"
+    },
+    "C3": "HOLD",
+    "Gate20": "HOLD",
+    "Gate21": "HOLD",
+    "I4Authorized": false
+  },
+  "makeScenarioInvocations": 0,
+  "liveReleaseChanges": 0
+}
