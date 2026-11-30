@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "cxorbia.cd01.diagnostic-readback.v1",
+  "decisionId": "PORT-DEC-CX-20261129-CD01",
+  "requestId": "CD01-CX-20261129-DIAGNOSTIC-01",
+  "buildId": "2a718684-7598-4fb7-b16f-470d74fb9caf",
+  "triggerId": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+  "commit": "78ab81760d27f619b2dccfc8605ac13ec1d27796",
+  "project": "cxorbia-backend-dev",
+  "region": "global",
+  "durationSeconds": 25,
+  "resultReportedBy": "DIRECCION_PORT_TECH_CONFIRMED_SUCCESS",
+  "independentConsoleHistoryRowVerified": true,
+  "markerLogReadback": "NOT_INDEPENDENTLY_READ",
+  "productSource": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+  "scope": "DIAGNOSTIC_ONLY",
+  "publicationConfirmed": false,
+  "newContractClosures": [],
+  "I3": "HOLD",
+  "I4Authorized": false,
+  "metrics": {
+    "confirmedDiagnosticExecutions": 1,
+    "devPublications": 0,
+    "prodPublications": 0,
+    "newFullFunctionalClosures": 0,
+    "productRebuilds": 0
+  }
+}

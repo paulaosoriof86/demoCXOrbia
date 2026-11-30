@@ -1,8 +1,7 @@
 name: CXOrbia I3 D05 Admin UI Rejected Publish DEV
 on:
-  push:
-    branches:
-      - recovery/cxorbia-phase-a-20260831
+  # CD01: historical definition retained; no automatic Recovery push execution.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

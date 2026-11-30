@@ -79,17 +79,17 @@ const append=(f,rows)=>{const rs=Array.isArray(rows)?rows:[rows];const paths=[..
   f.additionalReceipts.push(...rs);return f;};
 const decision=f=>evaluateTerminalModuleTruth(f).terminalClosure;
 
-test('durable owner evidence requires exact index, receipt bytes and original raw bytes',()=>{
+test('durable owner evidence requires exact index, receipt bytes and original raw bytes',async()=>{
  const rawPath='docs/checkpoints/CXORBIA_I3_TEST_RAW.json',receiptPath='docs/checkpoints/CXORBIA_I3_TEST_TYPED.json',raw='{"synthetic":true}\n';
  const proof={runId:10,runAttempt:1,jobId:20,controlHead:SHA,artifactId:30,artifactDigest:DIGEST,resultRef:rawPath,resultSha256:hash(raw)};
  const body=JSON.stringify({evidence:proof,production:false,ownerSpecificReceipts:[{syntheticTestOnly:true}]});
  const entry={...proof,path:receiptPath,gitBlob:gitBlob(body),sha256:hash(body),ownerReceiptCount:1};
  const d={currentFunctionalEvidenceIndex:{schemaVersion:'cxorbia.i3.typed-result-index.v1',results:[entry],production:false}},p=structuredClone(d),files=new Map([[rawPath,raw],[receiptPath,body]]);
  const load=()=>readDurableDomainReceipts({descriptor:d,pointer:p,readBytes:path=>files.get(path)});
- assert.equal(load().receipts.length,1);
- files.set(rawPath,'tampered');assert.throws(load,/RAW_HASH/);files.set(rawPath,raw);
- files.set(receiptPath,body+' ');assert.throws(load,/RECEIPT_HASH/);files.set(receiptPath,body);
- p.currentFunctionalEvidenceIndex.results[0].artifactId=31;assert.throws(load,/INDEX_DESYNC/);
+ assert.equal((await load()).receipts.length,1);
+ files.set(rawPath,'tampered');await assert.rejects(load,/RAW_HASH/);files.set(rawPath,raw);
+ files.set(receiptPath,body+' ');await assert.rejects(load,/RECEIPT_HASH/);files.set(receiptPath,body);
+ p.currentFunctionalEvidenceIndex.results[0].artifactId=31;await assert.rejects(load,/INDEX_DESYNC/);
 });
 
 test('focal readonly evidence can certify a truly read-only domain, with no invented remote ACK',()=>{
@@ -417,3 +417,22 @@ test('A08 browser read-only job must use the canonical current DEV receipt with 
   assert.ok(preflight.includes('test "$(git rev-parse "HEAD:$(jq -er .receiptPath "$P")")" = "$(jq -er .receiptGitBlob "$P")"'));
   assert.ok(!/\b(firebase deploy|gcloud run (deploy|services update)|PATCH|POST|PUT|DELETE)\b/.test(preflight));
 });
+
+/* CD01: transport-only synthetic discriminators, not a GCS provider receipt. */
+function nativeD08Fixture(){
+ const prefix='gs://cxorbia-backend-dev_cloudbuild/cxorbia-i3-qa/84df196a-e97d-4509-af56-8f54065fc1cc/';
+ const req='{"scope":"synthetic"}',rp='docs/checkpoints/CXORBIA_I3_TEST_REQUEST.json',tp='docs/checkpoints/CXORBIA_I3_TEST_TYPED.json';
+ const proof={provider:'GOOGLE_CLOUD_SHELL',startUri:prefix+'start.json#1795709264626667',startGeneration:'1795709264626667',resultUri:prefix+'result.json#1795709882683841',resultGeneration:'1795709882683841',archiveUri:prefix+'evidence.zip#1795709876260286',runId:'1795709264626667',runAttempt:'1',controlHead:SHA,transportSha:SHA,bundleSha256:HASH,archiveSha256:HASH,startSha256:HASH,resultSha256:HASH,requestCanonicalSha256:hash(req),baseContractSha256:HASH,archiveVerified:true,entry:'result.json',jobName:'i3-run2382-academy-b7-isolated-dev-qa',jobConclusion:'success'};
+ proof.resultRef=proof.archiveUri;
+ const result={schemaVersion:'cxorbia.i3.d08-typed-incorporation.v1',decision:'PASS_D08_TYPED_PARTIAL_INCORPORATION',production:false,fullDomain:false,newDomainMatches:0,focalObligationCount:25,evidence:proof,ownerSpecificReceipts:['Admin','Shopper','Cliente'].map(role=>({role,production:false,contractAuthority:{taskId:'D08'},contractCoverage:{fullDomain:false},sourceSha:SHA,sourceTree:TREE,runtimeRevision:'qa-runtime',runtimeDigest:DIGEST,hostingVersion:'qa-hosting'}))};
+ const entry={key:proof.provider+'/'+proof.startGeneration,kind:'D08_ACADEMY_SCOPED',ownerReceiptCount:3,path:tp,decision:result.decision,requestBinding:{path:rp,gitBlob:gitBlob(req),canonicalSha256:hash(req)}};
+ for(const k of ['provider','controlHead','transportSha','startUri','resultUri','archiveUri','bundleSha256','archiveSha256','archiveVerified'])entry[k]=proof[k];
+ const bytes=JSON.stringify(result);entry.gitBlob=gitBlob(bytes);entry.sha256=hash(bytes);
+ const d={currentFunctionalEvidenceIndex:{schemaVersion:'cxorbia.i3.typed-result-index.v1',production:false,results:[entry]}},pointer=structuredClone(d),files=new Map([[tp,bytes],[rp,req]]);
+ return {result,entry,d,pointer,files,load(readback=async()=>structuredClone(result)){return readDurableDomainReceipts({descriptor:d,pointer,readBytes:p=>files.get(p),readGoogleD08:readback});},sync(){pointer.currentFunctionalEvidenceIndex=structuredClone(d.currentFunctionalEvidenceIndex);}};
+}
+test('CD01 native exact typed evidence does not require Actions identifiers',async()=>{const f=nativeD08Fixture();let args;const r=await f.load(async a=>{args=a;return f.result});assert.equal(r.records,1);assert.equal(r.receipts.length,3);assert.equal(args.uri,f.entry.resultUri);assert.equal(args.expectedIdentity.controlSha,SHA);});
+test('CD01 rejects native normalization drift',async()=>{const f=nativeD08Fixture();await assert.rejects(f.load(async()=>({...f.result,fullDomain:true})),/GOOGLE_D08_NORMALIZED_READBACK/);});
+test('CD01 fails closed if native archive cannot be read',async()=>{const f=nativeD08Fixture();await assert.rejects(f.load(async()=>{throw Error('GCS_ACCESS_DENIED')}),/GCS_ACCESS_DENIED/);});
+test('CD01 rejects native request or receipt tampering',async()=>{let f=nativeD08Fixture();f.files.set(f.entry.requestBinding.path,'{}');await assert.rejects(f.load(),/GOOGLE_D08_REQUEST_HASH/);f=nativeD08Fixture();f.files.set(f.entry.path,'{}');await assert.rejects(f.load(),/RECEIPT_HASH/);});
+test('CD01 rejects mismatched native authority, generation and fabricated Actions ID',async()=>{let f=nativeD08Fixture();f.pointer.currentFunctionalEvidenceIndex.results[0].ownerReceiptCount=4;await assert.rejects(f.load(),/INDEX_DESYNC/);f=nativeD08Fixture();f.entry.archiveUri=f.entry.archiveUri.replace(/#\d+$/,'#1795709876260287');f.sync();await assert.rejects(f.load(),/GOOGLE_D08_IDENTITY/);f=nativeD08Fixture();f.entry.runId=123;f.sync();await assert.rejects(f.load(),/GOOGLE_D08_IDENTITY/);});

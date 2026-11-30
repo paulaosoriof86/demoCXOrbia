@@ -242,7 +242,7 @@ export function discoverCanonicalDomainReceipts(indexPath){
   return {receipts,filesInspected};
 }
 
-export function readDurableDomainReceipts({descriptor,pointer,readBytes}){
+export async function readDurableDomainReceipts({descriptor,pointer,readBytes,readGoogleD08}){
  const index=descriptor.currentFunctionalEvidenceIndex,other=pointer.currentFunctionalEvidenceIndex;
  if(!index&&!other)return {receipts:[],records:0};
  const need=(ok,code)=>{if(!ok)throw Error('SOURCE_FAILURE:C3_DURABLE_'+code);};
@@ -254,6 +254,42 @@ export function readDurableDomainReceipts({descriptor,pointer,readBytes}){
   need(Number.isSafeInteger(entry.ownerReceiptCount)&&entry.ownerReceiptCount>0&&/^docs\/checkpoints\/CXORBIA_I3_[A-Za-z0-9_-]+\.json$/.test(entry.path||''),'RECEIPT_REFERENCE');
   const bytes=readBytes(entry.path);need(gitBlob(bytes)===entry.gitBlob&&sha256(bytes)===entry.sha256,'RECEIPT_HASH');
   const result=JSON.parse(bytes),proof=result.evidence||result.provenance;
+  // A native D08 index entry has generation-bound Google evidence, not an
+  // Actions run/job/artifact tuple. Reuse the existing archive reader and
+  // normalizer; never invent Actions IDs or promote the historical scope.
+  if(entry.provider==='GOOGLE_CLOUD_SHELL'||proof?.provider==='GOOGLE_CLOUD_SHELL'){
+   const hex=/^[a-f0-9]{64}$/,sha=/^[a-f0-9]{40}$/;
+   const object=/^gs:\/\/cxorbia-backend-dev_cloudbuild\/cxorbia-i3-qa\/([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})\/(start\.json|result\.json|evidence\.zip)#([1-9]\d{7,19})$/;
+   const start=object.exec(proof?.startUri||''),end=object.exec(proof?.resultUri||''),archive=object.exec(proof?.archiveUri||'');
+   need(entry.provider==='GOOGLE_CLOUD_SHELL'&&proof?.provider===entry.provider&&entry.kind==='D08_ACADEMY_SCOPED'&&
+    result.schemaVersion==='cxorbia.i3.d08-typed-incorporation.v1'&&entry.decision===result.decision&&result.decision==='PASS_D08_TYPED_PARTIAL_INCORPORATION'&&
+    result.production===false&&result.fullDomain===false&&result.newDomainMatches===0&&result.focalObligationCount===25&&
+    Array.isArray(result.ownerSpecificReceipts)&&result.ownerSpecificReceipts.length===3&&entry.ownerReceiptCount===3,'GOOGLE_D08_SCOPE');
+   need(start&&end&&archive&&start[1]===end[1]&&start[1]===archive[1]&&start[2]==='start.json'&&end[2]==='result.json'&&archive[2]==='evidence.zip'&&
+    start[3]===proof.startGeneration&&end[3]===proof.resultGeneration&&String(proof.runId)===start[3]&&
+    String(proof.runAttempt)==='1'&&entry.key===entry.provider+'/'+start[3]&&
+    BigInt(start[3])<BigInt(archive[3])&&BigInt(archive[3])<=BigInt(end[3])&&
+    ['controlHead','transportSha'].every(k=>sha.test(proof[k]||'')&&entry[k]===proof[k])&&
+    ['startUri','resultUri','archiveUri','bundleSha256','archiveSha256','archiveVerified'].every(k=>entry[k]===proof[k])&&
+    proof.archiveVerified===true&&proof.resultRef===proof.archiveUri&&proof.entry==='result.json'&&
+    proof.jobName==='i3-run2382-academy-b7-isolated-dev-qa'&&proof.jobConclusion==='success'&&
+    ['bundleSha256','archiveSha256','startSha256','resultSha256','requestCanonicalSha256','baseContractSha256'].every(k=>hex.test(proof[k]||''))&&
+    ['runId','runAttempt','jobId','artifactId','artifactDigest'].every(k=>!Object.hasOwn(entry,k)),'GOOGLE_D08_IDENTITY');
+   const request=entry.requestBinding;
+   need(/^docs\/checkpoints\/CXORBIA_I3_[A-Za-z0-9_-]+\.json$/.test(request?.path||'')&&sha.test(request.gitBlob||'')&&
+    request.canonicalSha256===proof.requestCanonicalSha256,'GOOGLE_D08_REQUEST');
+   const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+   const requestBytes=readBytes(request.path);
+   need(gitBlob(requestBytes)===request.gitBlob&&sha256(JSON.stringify(canonical(JSON.parse(requestBytes))))===request.canonicalSha256,'GOOGLE_D08_REQUEST_HASH');
+   const first=result.ownerSpecificReceipts[0],keys=['sourceSha','sourceTree','runtimeRevision','runtimeDigest','hostingVersion'];
+   need(sha.test(first?.sourceSha||'')&&sha.test(first?.sourceTree||'')&&/^sha256:[a-f0-9]{64}$/.test(first?.runtimeDigest||'')&&
+    result.ownerSpecificReceipts.every(r=>r.production===false&&r.contractAuthority?.taskId==='D08'&&r.contractCoverage?.fullDomain===false&&keys.every(k=>typeof r[k]==='string'&&r[k]&&r[k]===first[k])),'GOOGLE_D08_RECEIPT_IDENTITY');
+   const expectedIdentity={...Object.fromEntries(keys.map(k=>[k,first[k]])),controlSha:entry.controlHead,transportSha:entry.transportSha};
+   const readback=readGoogleD08||(await import('./cxorbia-i3-automatic-result-consumer.mjs')).summarizeGoogleAcademyResult;
+   const observed=await readback({uri:entry.resultUri,expectedIdentity});
+   need(sha256(JSON.stringify(canonical(observed)))===sha256(JSON.stringify(canonical(result))),'GOOGLE_D08_NORMALIZED_READBACK');
+   receipts.push(...result.ownerSpecificReceipts);records++;continue;
+  }
   need(String(proof?.runId)===String(entry.runId)&&String(proof?.runAttempt)===String(entry.runAttempt)&&String(proof?.jobId)===String(entry.jobId)&&proof.controlHead===entry.controlHead&&String(proof.artifactId)===String(entry.artifactId)&&proof.artifactDigest===entry.artifactDigest,'RECEIPT_IDENTITY');
   need(result.production===false&&Array.isArray(result.ownerSpecificReceipts)&&result.ownerSpecificReceipts.length===entry.ownerReceiptCount,'RECEIPT_SCOPE');
   need(/^docs\/checkpoints\/CXORBIA_I3_[A-Za-z0-9_-]+\.json$/.test(proof.resultRef||''),'RAW_REFERENCE');
@@ -396,7 +432,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   for(const k of ['C3_PRETERMINAL','C3_LEDGER','C3_FINAL_MATRIX','C3_SOURCE','C3_TREE','C3_RUNTIME_REVISION','C3_RUNTIME_DIGEST','C3_HOSTING_VERSION'])if(!E[k])throw new Error('ENVIRONMENT_FAILURE:C3_FINALIZE_'+k);
   const extra=read(E.C3_ADDITIONAL_RECEIPTS),indexed=Array.isArray(extra)?extra:extra.moduleDomain?[extra]:extra.ownerSpecificReceipts||[];
   const discovery=discoverCanonicalDomainReceipts(E.C3_ADDITIONAL_RECEIPTS);
-  const durable=readDurableDomainReceipts({descriptor:read(DESCRIPTOR),pointer:read(POINTER),readBytes:p=>fs.readFileSync(p,'utf8')});
+  const durable=await readDurableDomainReceipts({descriptor:read(DESCRIPTOR),pointer:read(POINTER),readBytes:p=>fs.readFileSync(p,'utf8')});
   const indexKeys=new Set(indexed.map(r=>sha256(JSON.stringify(r))));
   const unique=new Map();
   for(const r of [...indexed,...discovery.receipts,...durable.receipts])unique.set(sha256(JSON.stringify(r)),r);
