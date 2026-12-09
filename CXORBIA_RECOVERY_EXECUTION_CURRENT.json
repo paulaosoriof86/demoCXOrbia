@@ -30878,5 +30878,119 @@
       "incrementalSpendUSD": 0
     },
     "next": "Approve exact existing-trigger inline adaptation only if needed; establish native effective permissions and actual no-cost execution window, bind one read-only versioned preflight request with CAS, recover typed result, then execute one authorized exact preview release and readback only if eligible. Do not rerun diagnostic, old failed Actions, D07 build, or prior QA. Then DEV integrated scope after isolation and specific authority. T&A owner read-only HR identity confirmation independently."
+  },
+  "portTechOrd15NativePublisherActivation20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "checkpoint": "PORT-CK-CX-20261209-CONTINUIDAD-03",
+    "priorReturn": "portTechContinuityReturn20261209NativePublisher01",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "classification": "ENVIRONMENT_FAILURE",
+    "authority": {
+      "direction": "Explicitly approved existing trigger adaptation, exact prepared package, no IAM expansion, no incremental expense, no LIVE changes; execute only eligible operations; verify permissions and cost before launching build; continue previously approved preview.",
+      "adaptation": "APPROVED_CONDITIONAL",
+      "preview": "APPROVED_CONDITIONAL",
+      "additionalGeneralApprovalRequired": false,
+      "integratedDevOrProductionAuthorizedByThisDecision": false
+    },
+    "predecessor": {
+      "head": "9f9480514b6d40514dd127b2e614a95c77691955",
+      "tree": "ef19abd57c28247292c84a438965be6deb199584",
+      "controlBlob": "ed2c1217e455145dc6e2921b99749cd85d670197",
+      "fields": 816
+    },
+    "package": {
+      "libraryFileId": "libfile_735b76a64a6c819183ad7944d2356c2f",
+      "file": "CXORBIA_CD01_NATIVE_ORD15_ADAPTATION.zip",
+      "sha256": "716fb1aa992474acd69b1d13536ee44d7a92a59cc2f514aca2c8e75be10cf0d3",
+      "manifestSha256": "962ea6c64eebd58a941cb52a33a78d00bd3d6a83f4eb847714d14ecd08d1a71b",
+      "manifestEntries": 7,
+      "allEntryHashesAndSizesMatched": true,
+      "inlineConfigSha256": "d727a207cf1ce8c021087520f612a6f1a56cfa493f9eca3e3406f0beeaeeacb8",
+      "retainedLocalTests": 17,
+      "newProductTests": 0
+    },
+    "trigger": {
+      "id": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+      "project": "cxorbia-backend-dev",
+      "region": "global",
+      "name": "cxorbia-cd01-native",
+      "serviceAccount": "cxorbia-c6-runner-dev@cxorbia-backend-dev.iam.gserviceaccount.com",
+      "liveReadback": "Original diagnostic echo, 60s timeout, CLOUD_LOGGING_ONLY, same repository, branch and included request file; candidate not installed",
+      "mutation": false,
+      "requestActivated": false,
+      "buildLaunched": false,
+      "approvalSent": false
+    },
+    "eligibility": {
+      "permissionState": "NO_OBSERVABLE",
+      "priorDirectProjectRoles": [],
+      "priorTroubleshooter": "SERVICE_DISABLED",
+      "newCloudAssetAnalyzeIamPolicy": {
+        "operation": "gcloud asset analyze-iam-policy",
+        "result": "SERVICE_DISABLED",
+        "api": "cloudasset.googleapis.com",
+        "project": "cxorbia-backend-dev",
+        "scope": "firebasehosting.sites.get, firebasehosting.sites.update, run.services.get, firebaserules.releases.list, cloudbuild.builds.list",
+        "interpretation": "Cannot infer effective denial or grant."
+      },
+      "policyTroubleshooterConsumerExisting": "Not enabled in ays-orbit-360-lab per enabled services list",
+      "costState": "NO_OBSERVABLE",
+      "costEvidence": "Official Cloud Build pricing: promotional 2500 free build-minutes per billing account for eligible default-pool machine; Firebase Hosting project-wide quota, 10 GB storage and 10 GB monthly transfer, paid overages on Blaze. Budget alerts are not caps. No actual remaining account/project quota, current plan or hard spend constraint observed; pricing is not a billing receipt.",
+      "costReferences": [
+        "https://cloud.google.com/build/pricing",
+        "https://firebase.google.com/docs/hosting/usage-quotas-pricing"
+      ],
+      "rectorAndChannel": "Reviewed live official CX channel and master expediente; no new operative zero-cost or effective-permission receipt for CX found in returned relevant sections.",
+      "decision": "Do not activate candidate contrary to ACTIVACION_Y_ROLLBACK.md eligibility precondition; do not dispatch request or launch billable preflight. No API enablement, role changes, credential extraction or billing changes. Preserve exact approved candidate and original trigger."
+    },
+    "preview": {
+      "state": "HOLD_PERMISSION_AND_ZERO_INCREMENTAL_COST_PROOF",
+      "channel": "i3-d07-visual-20261209",
+      "ttlHours": 24,
+      "maxReleases": 1,
+      "incrementalCostUSD": 0,
+      "makeCredits": 0,
+      "publicationExecuted": false,
+      "url": null,
+      "version": null
+    },
+    "devIntegrated": {
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "imageDigest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+      "state": "HOLD_EXISTING_SPECIFIC_SCOPE",
+      "newBuild": false,
+      "newRevision": null
+    },
+    "independentTracks": {
+      "rola": "Preserve GO LAB, 85 PASS and four December HR locators; no new scope or authorization for live workbooks.",
+      "make": "HOLD only real dependent integration; no credits consumed."
+    },
+    "changes": {
+      "controlReceiptOnly": true,
+      "productSourceChanges": 0,
+      "triggerChanges": 0,
+      "requestChanges": 0,
+      "newBuilds": 0,
+      "deploys": 0,
+      "hostingReleases": 0,
+      "iamChanges": 0,
+      "apisEnabled": 0,
+      "providerWrites": 0,
+      "makeCredits": 0,
+      "newIncrementalDeploymentSpendUSD": 0
+    },
+    "next": {
+      "owner": "PORT_TECH CX and authorized existing Firebase/Google Cloud administrator",
+      "requiredEvidence": "One focal read-only return: current principal and effective Hosting publication/readback permissions, existing Cloud Build billing allowance if used, current Firebase Hosting plan/storage/transfer allowance and verifiable zero-spend constraint. If direct authenticated Hosting REST available, prefer it and avoid Cloud Build. No new generic approval or IAM expansion.",
+      "afterEvidence": "Apply exact already-approved inline configuration + requireApproval, compare trigger readback, bind one PREFLIGHT_ONLY request with fresh CAS, launch only if no incremental cost proven. Then reconcile receipt and publish exact authorized channel once. Do not repeat diagnostic or prior local tests.",
+      "ifNotPossible": "Keep HOLD limited to native publication; return concrete missing evidence or separate economic/IAM decision to competent authority, not assume authorization."
+    }
   }
 }
