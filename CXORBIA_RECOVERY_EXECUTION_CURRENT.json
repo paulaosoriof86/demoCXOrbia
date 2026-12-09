@@ -29692,5 +29692,86 @@
     },
     "authorization": "Documentary ACK and candidate requirement analysis only. Material extension or build needs existing owner/gate authorization; no customer contact, primary research, integration, spend, deployment, or data transfer. No new production or functional acceptance.",
     "state": "HOLD"
+  },
+  "portTechOrderReturn2026120807": {
+    "type": "DOCUMENTARY_RETURN_NOT_RELEASE_AUTHORITY",
+    "orderId": "PORT-ORD-CX-20261208-07",
+    "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+    "dateGuatemala": "2026-12-08",
+    "controlParent": "fa5ed1c671137b5f66454398bb69a8f2e434b60d",
+    "controlTree": "f6d40fa421d7c791d5ef2c961b7f6fd249ea1dba",
+    "priorAcceptedBlob": "53d3c6afc759fe7b3fa92309f0008dfd8552f5fa",
+    "iteration": "I3",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "result": "PARTIAL_FOCAL_AUTH_AND_SOURCE_DELTA",
+    "issuer": {
+      "browser": "Make EU2 tab observed in connected Chrome; accessible content was only Privacy Preference Center. Browser connector read-only; authenticated organization dashboard and registration not observed.",
+      "registrationSearch": "Bounded Gmail sender/subject query and Outlook keyword query returned no matches in connected mailboxes; not evidence of absence.",
+      "officialRegistration": "https://developers.make.com/api-documentation/authentication/requesting-an-oauth-2.0-client",
+      "officialPKCE": "https://developers.make.com/api-documentation/authentication/oauth-flow/authorization-code-flow-with-pkce-public-clients",
+      "owner": "tools/qa/cxorbia-i3-reader-stop-native.mjs",
+      "ownerBlob": "68a34a678eae90167d1a3bf9315cb079f62b5fce",
+      "discriminator": "Original native consent requires registered redirect, PKCE S256, access AND refresh token; revoke checks issuer rejection of both. Make public-client guide says refresh tokens typically not returned. Eligibility/compatibility of actual registered client remains unproven; not a demonstrated provider rejection or product defect.",
+      "classification": "AUTH_FAILURE_PENDING_ISSUER_EVIDENCE",
+      "interfaceConstraint": "ENVIRONMENT_FAILURE_READ_ONLY_BROWSER_COOKIE_OVERLAY",
+      "next": "User dismisses cookie preference overlay and makes existing authorized Make session visible. Inspect existing issuer registration confirmation, allowed redirect and supported grant/refresh/revoke metadata without revealing secrets or initiating consent. No new client/PAT/IAM/credential from this order."
+    },
+    "recoveredSuccessorProof": {
+      "commit": "6c02fe4f6e42bcb6c5395b01092a97a1b4f0b7a2",
+      "path": "docs/checkpoints/CXORBIA_I3_GOOGLE_HANDOFF_20261125.json",
+      "receiptBlob": "357a1dfd20b90536fc35382494a7a83821ac0f37",
+      "receiptCommit": "e2b17ea96a53946a62b71b39460e97e246f09578",
+      "tests": {
+        "passed": 78,
+        "failed": 0,
+        "scope": "Offline publication and historical receipt controls; no served acceptance",
+        "files": [
+          "tools/qa/cxorbia-i3-e10-paired-rules.test.mjs",
+          "tools/qa/cxorbia-i3-reader-stop-native.test.mjs",
+          "tools/qa/cxorbia-i3-google-materialization.test.mjs"
+        ]
+      },
+      "delta": "Native engine/test use E10.source instead of historical hardcode; Google supervisor uses exact E10 source/digest/tag/authority; publisher verifies ratified image/source and READY recovery gate. Historical Python rollback proof unchanged per rector; new physical recovery still unproven.",
+      "newTestRuns": 0
+    },
+    "independentPortalHojDelta": {
+      "type": "SOURCE_PARITY_AND_CAUSAL_TEST_SCOPE_NOT_ACCEPTANCE",
+      "predecessor": "72874c08560addf5d0bc4a23573d65ce86481c95",
+      "successor": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "equalOwners": [
+        {
+          "path": "app/modules/cliente-insights.js",
+          "blob": "f0f5f278117738eae1bf19453c144c95c536a341"
+        },
+        {
+          "path": "app/modules/cliente.js",
+          "blob": "c3802b25e05851d1abff99adab793d323b52b0f0"
+        }
+      ],
+      "changedProvider": {
+        "path": "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
+        "before": "d9d82a6ce33187dc5ecf3a1320940cf57b293646",
+        "after": "4c243b2df53695663d3da508641deb9a56ea75e0",
+        "observed": "Adds client.service.request to existing collaboration provider and transaction; shared replay/actor boundaries changed."
+      },
+      "changedTest": {
+        "path": "backend/runtime/hr-live-service/test/cxorbia-client-collaboration-provider.test.mjs",
+        "before": "24da256e726f1e146e9dc84ce06eb37ddd1bcfb6",
+        "after": "21be1dafc3c5d7902dfe65e5f45c1e7d763b4850",
+        "observed": "Adds service request to existing fixture types."
+      },
+      "disposition": "ALREADY_EXISTS_SOURCE_CANDIDATE for service request; preserve E04 F09/F12 historical evidence, not new pass. HO-J E03/E08 REUSE candidate: causal positive/negative service request, actor/tenant isolation, ACK/idempotent replay and readback on eligible exact served artifact. No new module or development."
+    },
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "authorizationI4": false,
+    "production": "DO_NOT_TOUCH",
+    "newBuilds": 0,
+    "newPublications": 0,
+    "newFunctionalAcceptances": 0,
+    "credentialOrIamMutations": 0,
+    "independentTracks": "HO-J accepted documented by rector; portal source delta above. No new LAB or Office functional runs certified; preserve gates and originals."
   }
 }
