@@ -30011,5 +30011,163 @@
     },
     "otherTracks": "HO-J and Office reuse preserved; new ROLA evidence applies to isolated engine only, not Mi Oficina integration. Cinépolis/portal physical residuals remain pending, no new Phase A acceptance. Five initial Project authority files unavailable for direct read in this session; local canonical control used only for documentary write and lab execution.",
     "next": "Prioritize exact checkout recovery and focal service fixture; continue ROLA proven audit defect under LAB gate. D07 waits issuer; no new OAuth requests or publication without independent recovery."
+  },
+  "portTechOrderReturn2026120910": {
+    "controlParent": "6e4c7bcfc830e709bbc57c482049b9bd6ed1770c",
+    "controlTree": "d294ea840b06d34914d0d131dd94b981836afe04",
+    "priorAcceptedBlob": "a32d68213ae8158cd1b79a7ad9abe62823f1b7dc",
+    "iteration": "I3",
+    "dateGuatemala": "2026-12-09",
+    "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "authorizationI4": false,
+    "production": "DO_NOT_TOUCH",
+    "newBuilds": 0,
+    "newPublications": 0,
+    "credentialOrIamMutations": 0,
+    "type": "ISOLATED_LAB_RECEIPT_VERIFIED_NOT_RELEASE_AUTHORITY",
+    "orderId": "PORT-ORD-CX-20261208-10",
+    "successorOrder": "PORT-ORD-CX-20261209-11",
+    "result": "ROLA_H09_FOCAL_CORRECTION_RECEIPT_ACCEPTED_CUSTODY_VERIFIED",
+    "rola": {
+      "state": "GO_LAB_HOLD_EXHIBITORS_CLOUD_NO_GO_PRODUCTION",
+      "parentArchiveSha256": "e4a59525e6f30db500c49097113cb22afe1b4610de9419dca768baad510e7ec5",
+      "parentDriveId": "1FTeVnAlqmK8fc2k4yfEGftF-7bakV5Ds",
+      "successor": {
+        "name": "ROLA_R02_H09_POSTSTORE_DELTA_20261209.zip",
+        "libraryFileId": "libfile_0145888331d8819188d56bb7dbe1ce5b",
+        "fileId": "file_000000005c5882129f5ea5c38a535768",
+        "path": "/ROLA_R02_H09_POSTSTORE_DELTA_20261209.zip",
+        "url": "https://chatgpt.com/library?file_id=libfile_0145888331d8819188d56bb7dbe1ce5b",
+        "bytes": 30285,
+        "sha256": "bb61dc7dea863de50d88402137408ae0dca517c82b7c85150a4eb15eecde5797",
+        "crc": "PASS",
+        "manifestEntriesVerified": 12,
+        "projectCopyMetadataOnly": "file_0000000070b0821289b73d280308dbc1"
+      },
+      "diff": {
+        "owner": "src/engine.py Engine.run_claim/recover/log_post_store_discard",
+        "patchSha256": "f5dfeadabd0b47956e3a1b6efbc51307e4c210d2f16be54c94579bfc67344211",
+        "beforeEngineSha256": "b2e48c58add85f448c9892e97a44ee1156fed172971ce91b3adadc6c60bf2145",
+        "afterEngineSha256": "ff4eaf8ceffdb21aadf3576226a694a4f405b126bc4b4e32c2d51259d678b2a1",
+        "reversePatchExecuted": true,
+        "reversePatchMatchesPriorEngine": true
+      },
+      "historicalProof": {
+        "pass": 14,
+        "fail": 0,
+        "scope": "two post-store suspension paths (direct before ACK and interruption/recovery), explicit discard once, no stale receipt/resurrection, no false compliance, integrity",
+        "resultHashes": [
+          "be7d25d3ca231d66b23d84ac0ed7e220a706698707324ef2279471a79f8eef5c",
+          "019ebb9166eafa401e001b4286d557d42758ca2d65d3990eb0da4f76fb844b95"
+        ],
+        "newTestRuns": 0,
+        "historical53NotRerun": true
+      },
+      "acceptance": "H09 focal fixed in isolated successor and receipt/rollback verified. Not all revision/fence cases or integrated product certified. Original R02 archive not redownloaded; its identity and prior byte verification preserved.",
+      "next": "Extend verified isolated successor with vertical project/country/period/HR synthetic projection/role/policy/versioned schedule/sala-dia/evidence/reconciliation/compliance/report unit, reuse original engine and CXOrbia source contracts. No real data/exhibitor/cloud."
+    }
+  },
+  "portTechOrderReturn2026120911": {
+    "controlParent": "6e4c7bcfc830e709bbc57c482049b9bd6ed1770c",
+    "controlTree": "d294ea840b06d34914d0d131dd94b981836afe04",
+    "priorAcceptedBlob": "a32d68213ae8158cd1b79a7ad9abe62823f1b7dc",
+    "iteration": "I3",
+    "dateGuatemala": "2026-12-09",
+    "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "authorizationI4": false,
+    "production": "DO_NOT_TOUCH",
+    "newBuilds": 0,
+    "newPublications": 0,
+    "credentialOrIamMutations": 0,
+    "type": "WORK_QA_RECEIPT_VERIFIED_BY_OWNER_NOT_SERVED_ACCEPTANCE",
+    "orderId": "PORT-ORD-CX-20261209-11",
+    "checkpoints": [
+      "PORT-CK-CX-20261209-CLOUDSHELL-01",
+      "PORT-CK-CX-20261209-QA-02"
+    ],
+    "result": "D07_PORTAL_ISOLATED_QA_ACCEPTED",
+    "portal": {
+      "disposition": "ALREADY_EXISTS_SOURCE_QA_ISOLATED_PASS",
+      "receipt": {
+        "name": "CXOrbia_D07_QA_20261209.zip",
+        "fileId": "file_0000000042f48212adc371d2adc299b9",
+        "libraryFileId": "libfile_bf1e779bcb848191a781cc3aaea520d8",
+        "url": "https://chatgpt.com/library?file_id=libfile_bf1e779bcb848191a781cc3aaea520d8",
+        "bytes": 4178,
+        "sha256": "e876382b5b6bd6e030c2bb6d39a9dc5389910775cfade5f8ae850cd19c8f2e4b",
+        "uploadedCopyByteEqual": true,
+        "crc": "PASS",
+        "manifestEntriesVerified": 5,
+        "hashes": {
+          "initialTap": "b04bdb1a752a1e20f1a34eb51d1ad12742b997cb8e3f2ca2c61081928ddfcf02",
+          "serviceTap": "5b7b2d28a49a16a5fcca41e83895bdd65b4c2e76cc03e3b8f8c2cd94256edc59",
+          "negativeLog": "a4195347bfc4e016a68893e882f389f12eb460fb37e691df8c31269ccc45fbfa",
+          "negativeCases": "53336db0d1cfff842c3fcede10699445c51251bd73d5d881dff261c85fedefe5",
+          "receipt": "44fc8bdfa9c5249da1a0073b05727ad37626728f5b502a97da06cc466781ffee"
+        }
+      },
+      "sourceBlobParityWithGitTree": {
+        "fixture": "21be1dafc3c5d7902dfe65e5f45c1e7d763b4850",
+        "credentialRule": "723abba57c5fed73c1fab933150943e39ebb76e3",
+        "provider": "4c243b2df53695663d3da508641deb9a56ea75e0",
+        "runtime": "7f48883c1c2f15ebc1c8604efaca4d9a5b610a60"
+      },
+      "tests": {
+        "pass": 4,
+        "fail": 0,
+        "newOwnerReruns": 0,
+        "scope": "Work fixture positive ACK simulated, independent readback, one service and one audit, replay zero writes; non-client actor, foreign tenant and blank subject denied with zero writes. Initial missing module ENVIRONMENT_FAILURE resolved by git archive. No provider real write, no served UI acceptance."
+      },
+      "cloudShell": {
+        "node": "v26.14.0",
+        "existingTemporary": "/tmp/cxorbia-d07-qa.g7bcsF",
+        "archiveGeneration": "1795976636173868",
+        "archiveBytes": 431352,
+        "archiveSha256": "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5",
+        "reportedNotRedownloaded": true
+      }
+    },
+    "identityResidual": {
+      "authority": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
+      "gitBlob": "37e41fe9467a464f36884d23e0d9775420c211e6",
+      "next": "A02 existing group-disposition mapping and A04 scoped receipt carry are independent; A01 full-name after native upsert, A05 late session reply, A07 privacy/edit ACK, A08 uncovered operation-role-project, A09 only two specific login exceptions require exact served evidence. No blanket reproof."
+    },
+    "make": {
+      "classification": "AUTH_FAILURE_EXTERNAL_ISSUER_DEPENDENCY",
+      "originalRegistration": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+      "submitted": "2026-11-28T23:22:43Z",
+      "supportWrittenOnly": true,
+      "ticketObserved": false,
+      "approvalObserved": false,
+      "credentialIssued": false,
+      "requestedRedirect": "http://127.0.0.1:8200/callback",
+      "requestedFlow": "public native PKCE S256",
+      "requestedScopes": [
+        "scenarios:read",
+        "scenarios:write",
+        "organizations:read"
+      ],
+      "next": "Direction handles written support; no duplicate request, meetings, invented execution URL or credentials. Verify issuer response and independent native supervisor custody, revoke/stop/drain before window."
+    },
+    "publication": {
+      "authority": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+      "publisher": "vrm154-156-dev-materialization",
+      "eligible": false,
+      "noRebuild": true
+    },
+    "executionRoute": "Chat direct owner. Work unavailable per Direction; interactive-only residuals stay scoped. No new environment, writer or CD01 universal.",
+    "next": "Continue independent ROLA LAB vertical unit, exact identity scope evidence; keep release protected."
   }
 }
