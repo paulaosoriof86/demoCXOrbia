@@ -29773,5 +29773,107 @@
     "newFunctionalAcceptances": 0,
     "credentialOrIamMutations": 0,
     "independentTracks": "HO-J accepted documented by rector; portal source delta above. No new LAB or Office functional runs certified; preserve gates and originals."
+  },
+  "portTechOrderReturn2026120808": {
+    "type": "DOCUMENTARY_RETURN_NOT_RELEASE_AUTHORITY",
+    "orderId": "PORT-ORD-CX-20261208-08",
+    "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+    "dateGuatemala": "2026-12-08",
+    "controlParent": "605491ec6dedac949ad9bb46c9d2ada760f709f7",
+    "controlTree": "80e6792639af25bd6b4bf68237b7fae3cd5c40ee",
+    "priorAcceptedBlob": "e508e3378902b1daf93d055986001761b649dfd6",
+    "iteration": "I3",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "result": "FOCAL_ISSUER_REGISTRATION_RECOVERED_AND_PORTAL_CONTRACT_RECONCILED",
+    "issuer": {
+      "registration": {
+        "status": "SUBMITTED_ACK_VERIFIED_HISTORICAL_APPROVAL_NOT_OBSERVED",
+        "path": "docs/checkpoints/CXORBIA_I3_MAKE_OAUTH_REGISTRATION_ACK_20261128.json",
+        "blob": "ceca7ab33ad12f7fdfa333dbbc44786f05ed73f9",
+        "submittedAt": "2026-11-28T23:22:43Z",
+        "requiredFieldsComplete": 11,
+        "approvalObserved": false,
+        "credentialIssuedObserved": false,
+        "duplicateSubmission": false,
+        "priorDraft": {
+          "path": "docs/checkpoints/CXORBIA_I3_CINEPOLIS_DECEMBER_BINDINGS_AND_MAKE_REGISTRATION_20261128.json",
+          "blob": "4ebf8a3dd1ae3f549fb80215089a1f708d13118d",
+          "requestedRedirect": "http://127.0.0.1:8200/callback",
+          "requestedFlow": "public native PKCE S256",
+          "requestedScopes": [
+            "scenarios:read",
+            "scenarios:write",
+            "organizations:read"
+          ],
+          "note": "Requested values are not issuer-approved configuration."
+        }
+      },
+      "privacyNotice": {
+        "path": "docs/privacy/Gravicentra-CX-DEV-Make-OAuth.md",
+        "blob": "e3cec98608d5738f5ee1554c4c68765a486c3c31",
+        "contact": "finanzasyadmin@aysseguros.com"
+      },
+      "mailboxEvidence": "Targeted metadata searches after 28 November for documented shared contact in connected Gmail and Outlook returned zero matches. Actual shared mailbox coverage not established; no conclusion of rejection or nonexistence.",
+      "browser": "Existing Make EU2 tab enumerated; subsequent read failed UNAVAILABLE: Sheep MCP session closed (RPC INTERNAL). No authenticated dashboard or client metadata observed; not issuer denial. No re-login or new browser instance.",
+      "compatibility": {
+        "publicPKCE": "Official documentation says refresh tokens typically not provided; documented sample has no refresh token. Existing exchange requires both and fails closed/revokes any issued token otherwise. Actual client capability unverified.",
+        "confidential": "Official documentation confirms access and refresh token but requires client secret at code exchange. Original prepareRecoveryConsent does not provide a secret. Cannot substitute confidential grant or add secret custody without approved change.",
+        "docs": [
+          "https://developers.make.com/api-documentation/authentication/requesting-an-oauth-2.0-client",
+          "https://developers.make.com/api-documentation/authentication/oauth-flow/authorization-code-flow-with-pkce-public-clients",
+          "https://developers.make.com/api-documentation/authentication/oauth-flow/authorization-code-flow-with-refresh-token-confidential-clients",
+          "https://developers.make.com/api-documentation/authentication/api-scopes-overview"
+        ],
+        "discovery": "Public OIDC discovery URL could not be retrieved through web; no inference about supported grant metadata.",
+        "scope": "Preserve exactly three D07 scopes and close-only supervisor; scenarios:write is broader than stop, so code-level and custody constraints remain mandatory.",
+        "nextExact": "Check response to the existing 28-Nov application at its original issuer contact, verify approval, public/confidential type, grant, exact registered redirect, scopes and explicit refresh/revocation support without exposing credentials or initiating consent. If issuer confirms incompatibility, request owner-authorized minimal amendment to existing registration or rigorously validated nonrenewable access-only contract with hard deadline, proof no refresh credential issued and issuer revocation/read-denial, preserving independent stop/drain; no protection removal or implementation by this receipt."
+      }
+    },
+    "portal": {
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "disposition": "ALREADY_EXISTS_SOURCE_CHAIN_VERIFIED_NOT_FUNCTIONAL_PASS",
+      "owners": [
+        {
+          "path": "app/modules/cliente-extra.js",
+          "blob": "fda3453720cf4db83edb08ee4dc6e1fb9422cfae",
+          "evidence": "Existing Servicios & Add-ons UI queries service requests, prevents pending duplicate, calls requestClientService ACK-aware, reads exact entity/kind/subject/actor in same session."
+        },
+        {
+          "path": "app/adapters/cxorbia-cxdata-command-boundary-v1.js",
+          "blob": "ca97bed98e4e49b9462b40f184b9e6261d3771e0",
+          "evidence": "Maps requestClientService to client.service.request/clientServiceRequest with subject, clientRequestId and idempotency key."
+        },
+        {
+          "path": "app/adapters/cxorbia-command-adapter-v1.js",
+          "blob": "d29f664022397de814dc78bde03382d3d51a0bdb",
+          "evidence": "Service request included in authenticated client self-scope guard."
+        },
+        {
+          "path": "backend/runtime/cxorbia-operational-command-provider-v1.mjs",
+          "blob": "4c243b2df53695663d3da508641deb9a56ea75e0",
+          "evidence": "Service-specific entity, subject validation, active membership/project/period, token actor, scoped receipt and independent provider readback/replay."
+        },
+        {
+          "path": "backend/runtime/hr-live-service/test/cxorbia-client-collaboration-provider.test.mjs",
+          "blob": "21be1dafc3c5d7902dfe65e5f45c1e7d763b4850",
+          "evidence": "Existing service-specific positive ACK/independent readback/audit/replay fixture. Most negative and failed-readback cases invoke note, not service. Do not treat their presence as executed service negatives."
+        }
+      ],
+      "existingProof": "Exact D07 image receipt 7dff82d906db9b71618e4a399d4252e730ba4a51 proves only missing-revision discriminator; not service request acceptance. 78 historical offline control tests retained, not repeated.",
+      "executionAttempt": "Local exact checkout unavailable: no repo in current container; unauthenticated read-only git ls-remote failed DNS Could not resolve host github.com. No fixture ran, no test count promoted.",
+      "nextExact": "Use original verified source checkout or artifact and existing isolated provider fixture service case; run causal service-specific positive and negative actor/tenant, invalid subject, ACK/replay/readback cases only as needed, then verify actual Client/Admin UI on eligible artifact. No new module, real request, external contact, or new build authorized."
+    },
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "authorizationI4": false,
+    "production": "DO_NOT_TOUCH",
+    "newBuilds": 0,
+    "newPublications": 0,
+    "newFunctionalAcceptances": 0,
+    "newTestRuns": 0,
+    "credentialOrIamMutations": 0,
+    "otherTracks": "HO-J E03/E08 source chain reuse advanced. Preserve ROLA LAB/Office originals; no new execution claimed. Cinépolis P0 independent of HO-J. No CD01 universal, no Insurance dependency."
   }
 }
