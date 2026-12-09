@@ -30323,5 +30323,254 @@
     },
     "changes": "Control evidence only; no product, provider, Make, credentials, IAM, budget, deploy or production writes",
     "authorization": "No new authorization exercised; I4 specific approval after I3 GO. Direct credential issuance and any policy-equivalence substitution require competent authority."
+  },
+  "portTechOrderReturn2026120913": {
+    "date": "2026-12-09",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "publisher": "vrm154-156-dev-materialization",
+    "production": "DO_NOT_TOUCH",
+    "productChanges": 0,
+    "builds": 0,
+    "deploys": 0,
+    "credentialMutations": 0,
+    "iamMutations": 0,
+    "providerWrites": 0,
+    "paidExecutions": 0,
+    "order": "PORT-ORD-CX-20261209-13",
+    "successorOrder": "PORT-ORD-CX-20261209-14",
+    "acceptance": "Receipt reconciled on -14; no historical reruns",
+    "make": {
+      "state": "HOLD_AUTH_FAILURE",
+      "nominalMinimumHours": 24,
+      "operationalLimitMinutes": 60,
+      "issuerRevocationNotAccredited": true,
+      "runnerIntegrationIncompleteAt13": true
+    },
+    "cinepolis": {
+      "nativeRunsAt13": 0,
+      "harnessRecoveredAt13": true
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "pass": 38,
+      "fail": 0,
+      "strategyPass": 32,
+      "closurePass": 6,
+      "visits": 8,
+      "functions": 7,
+      "proposedAssignments": 6,
+      "roomDayIncomplete": 4,
+      "officeTasks": 7,
+      "uiVerified": false,
+      "receipt": {
+        "name": "ROLA_LAB_STRATEGY_ORD13.zip",
+        "libraryFileId": "libfile_dbb7f0b796248191aaac81036dfdbb32",
+        "fileId": "file_00000000bae882128096831c5c78fa01",
+        "bytes": 48222,
+        "sha256": "a5c6a98c03b258511dcca0e2c1f7b3a5464ea479f4953c9e8a859bc464cb546d",
+        "manifestEntriesVerified": 22,
+        "crc": "PASS",
+        "parentArchiveSha256": "804896740783cec3e9f31990bef7b4902b72100c324ab0e681b1037c79c96d6b",
+        "sharedUnchanged": [
+          "fixtures/vertical.json",
+          "project_hr_projection.mjs",
+          "reuse/cxorbia-project-operational-source-v1.js",
+          "src/engine.py",
+          "src/fixture.py",
+          "src/r01_engine.py",
+          "src/worker.py"
+        ],
+        "rollback": "Immutable -12 parent retained; discard isolated -13 delta; no product mutation",
+        "testsRerun": 0
+      }
+    }
+  },
+  "portTechOrderReturn2026120914": {
+    "date": "2026-12-09",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "publisher": "vrm154-156-dev-materialization",
+    "production": "DO_NOT_TOUCH",
+    "productChanges": 0,
+    "builds": 0,
+    "deploys": 0,
+    "credentialMutations": 0,
+    "iamMutations": 0,
+    "providerWrites": 0,
+    "paidExecutions": 0,
+    "order": "PORT-ORD-CX-20261209-14",
+    "priorReturn": "PORT-ORD-CX-20261209-13",
+    "evidence": {
+      "name": "CXORBIA_ORD14_EXECUTION.zip",
+      "libraryFileId": "libfile_9bd811901ba88191840ad2b8acb2fd9d",
+      "fileId": "file_00000000df4881f5a46fa2629363edae",
+      "bytes": 159319,
+      "sha256": "30e9d6b388b298abfc6ed6ebb12cc79e3d5fa190478b6e4fafc4f181e2b9b802",
+      "manifestEntriesVerified": 36,
+      "crc": "PASS"
+    },
+    "preview": {
+      "state": "HOLD_SPECIFIC_AUTHORIZATION_AND_PREFLIGHT",
+      "history": {
+        "readbackBlob": "0132b6bfe8024326649c5a5fdf6d4f413c939c8a",
+        "uatBlob": "683966ae727f825bd6ead8f597ce686f768541cb",
+        "d04Blob": "0892ff67324d72ed3964895161d72d6838d905ad",
+        "requestBlob": "ce1d1db79a5e257ff0fcfd2ddaee8d6a40a65a67",
+        "run": 40895297870,
+        "job": 123522636994,
+        "workflowPath": ".github/workflows/cxorbia-i3-vrm290-invoked-hosting-dev.yml",
+        "workflowId": 400280308,
+        "workflowState": "active",
+        "currentWorkflowBlob": "8e536a0a13bcd467818c2a8296d53a20350455b7",
+        "historicalPinnedSourceOnly": true
+      },
+      "compatibility": {
+        "firebaseJsonBlob": "ff7c31ad86776101fb07163cc7b666aef51a4a94",
+        "protectedEntryBlob": "fa042239619022043866dbdd9e5a86da77b433e5",
+        "demoEntryBlob": "31b8f5bf444c7926ab549363ecb27f2bbbc4e033",
+        "protectedModeEnablesCommandWrites": true,
+        "sharedRuntimeRewrites": true,
+        "appContainsHistoricalSourceSafeData": true,
+        "liveRuntimeRead": "MCP_403_ENVIRONMENT_FAILURE",
+        "localGitFetch": "DNS_ENVIRONMENT_FAILURE",
+        "priorDocumentaryRevision": "cxorbia-live-hr-dev-00395-lnc",
+        "priorDocumentaryHosting": "e9a216661b686246",
+        "liveCompatibility": "NOT_PROVEN"
+      },
+      "proposal": {
+        "path": "preview-authorization-proposal.json",
+        "target": "cxorbia-dev",
+        "site": "cxorbia-backend-dev",
+        "channel": "i3-d07-visual-20261209",
+        "ttl": "24h",
+        "maxDeploys": 1,
+        "mode": "VISUAL_SYNTHETIC_DEMO_ONLY",
+        "actualPrivateAccess": false,
+        "publicLinkOnlySanitizedAssets": true,
+        "incrementalBilledSpend": 0,
+        "makeCredits": 0,
+        "preflight": "Exact curated manifest and no private data, no protected entry, no cloud/API rewrites, network denial, no real credentials, readback live/rules/runtime/production, quota and existing publisher authority. Abort if any unavailable.",
+        "rollback": "Delete exact preview channel; no live changes",
+        "publicationExecuted": false,
+        "url": null
+      },
+      "next": "Single specific Direction ratification of visual-only preview, contingent on manifest, current live readback, zero incremental billed spend and existing transport eligibility; no real HR/auth."
+    },
+    "make": {
+      "state": "HOLD_AUTH_FAILURE",
+      "scope": "Control-only candidate; native LAB integration, not physical Google job; synthetic independent issuer manager and GCS mocks",
+      "nodePass": 7,
+      "pythonReceiptPass": 12,
+      "pythonRollbackPass": 3,
+      "fail": 0,
+      "patchSha256": "2bc179c5d84d8a7b2d733fda12edeb49875444e86c9819885901f11f2173e22e",
+      "owners": [
+        {
+          "path": "tools/qa/cxorbia-i3-reader-stop-native.mjs",
+          "parentBlob": "d2bafacf041cd1d8a6a15c23a3588e4ba265ae3b",
+          "candidateBlob": "a4abe1b5d9cec80fae0c535b6db0690c2ac22613"
+        },
+        {
+          "path": "tools/qa/cxorbia-i3-reader-stop-google.mjs",
+          "parentBlob": "8e42f19804dd3166d56bde99f36920159f129fc2",
+          "candidateBlob": "c7b3eab1a860cc6b3e14efcb217e4334151bba9b"
+        },
+        {
+          "path": "tools/qa/cxorbia-i3-paired-google.py",
+          "parentBlob": "4a596d2d102b988e162798a4b8d9025856a6eaf6",
+          "candidateBlob": "75957b8153592dc26a16e11ae7223322ca987db2"
+        }
+      ],
+      "tested": [
+        "24h nominal needs exception; <=60min effective deadline",
+        "original encrypted run recipient and typed receipts",
+        "original stop/drain on lost operator",
+        "no fake OAuth refresh result",
+        "independent exact revoke and 401 plus Google custody cleanup",
+        "Python generation/hash pin and old economic checks",
+        "no restore without drain",
+        "restore safe predecessor even after retirement/journal failure"
+      ],
+      "limitations": [
+        "HR period dependency of exact E10 contract replaced only in LAB by throwing stub; no full cloud main orchestration",
+        "No real independent issuer manager supplied; CLI fails closed before deposit; manager must also independently revoke failed deposit",
+        "No real provider token or revocation, no physical eligibility"
+      ],
+      "next": "Preserve candidate in Library; do not promote or launch until competent nominal-24h exception, real independent management and physical recovery are accredited. Do not repeat identity search without causal evidence."
+    },
+    "cinepolis": {
+      "state": "SOURCE_NATIVE_QA_PASS_SERVED_PENDING",
+      "A05": {
+        "testBlob": "4deb1401a8e2fc4da817d62f08e1e6590359b206",
+        "pass": 15,
+        "fail": 0,
+        "scope": "Original native Node harness instead of previous V8 shim, not new logical cases",
+        "tapSha256": "518671cb4a5c15dd885ce75f373937a65c6a1064c86ff8cb5b24d18c318c42fd"
+      },
+      "A08": {
+        "testBlob": "17146982a686783e9e2e366fe39a9c1ddd18ab74",
+        "classifierBlob": "da666439d756a11c2d397e84b11e53d68ad6cde3",
+        "pass": 7,
+        "fail": 0,
+        "tapSha256": "744f33e018c6174c6035d9a31e0e1716d7b6c0d432c6e27cfb9e522a886a7d10",
+        "scope": "Pure membership evidence classification, not actual password or login"
+      },
+      "A02": "19 dispositions NO_OBSERVABLE; preserve historical evidence",
+      "A04": "Preserved prior QA no rerun",
+      "remaining": "A01/A06/A07/A09 and served complete flows still pending; no served closures; execute only scoped residuals.",
+      "node": "22.16.0",
+      "nativePass": 22,
+      "sourceBlobParity": 10,
+      "fullContractClosures": 0
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "parentPassPreserved": 73,
+      "newPass": 12,
+      "fail": 0,
+      "scope": "D2/ART05 read-only consumption adapter; exact seven tasks and native measurement trace, scope and replay, no actual UI",
+      "authority": {
+        "handoff": "PORT-HO-ROLA-PRE-20261201-01",
+        "configurationBlob": "4633a2a22b86a67665e513a4e906dbf681ef7fa2",
+        "officeOriginalLocator": "NO_OBSERVABLE",
+        "historicalPage": "page_c58dd8377b688191a368b6091e1b9e5d",
+        "officeUiVerified": false
+      },
+      "hrReadiness": {
+        "path": "rola/HR_READINESS.json",
+        "nationalBindings": "4 exact locators not observable",
+        "provider": "excel_online",
+        "sheets": [
+          "Dic-26",
+          "Status"
+        ],
+        "metadataSearch": "OneDrive ROLA empty; no real rows read",
+        "next": "Source owner T&A supplies existing exact locators from private original and independently confirms scope/read-only grants; no new HR."
+      },
+      "next": "Reuse seven-task consumption contract once exact ART05 UI locator is available; continue LAB and read-only preparation; no real provider data or writes."
+    },
+    "changes": "Canonical evidence only; candidate controls and tests kept in isolated archive, no workflow or product code activation.",
+    "authorization": "One proposed focal preview ratification, conditional. No authorization I4, PAT, IAM, cost or live writes."
   }
 }
