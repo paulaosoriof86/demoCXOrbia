@@ -29475,5 +29475,83 @@
     "sha256": "8f9ad2843a6f3823b6a006fb1142704034f5c82cd4108a52fa36486f0dbacf17",
     "state": "AUTHORIZED_NOT_OPENED",
     "independentRecoveryVerified": false
+  },
+  "portTechOrderReturns20261208": {
+    "type": "DOCUMENTARY_ORDER_RETURN_NOT_EXECUTION_AUTHORITY",
+    "dateGuatemala": "2026-12-08",
+    "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+    "observedControlParent": "0a13fd58e3374173c8fff827ba43cf1d76bb4958",
+    "observedControlTree": "e321ece2e5125df7e6ebd4673fae4ab448cbf149",
+    "previousControlBlob": "169785fe084d7f6d43ac1f245e4402ad5154b8e0",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "sourceTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "imageDigest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "returns": [
+      {
+        "orderId": "PORT-ORD-CX-20261205-02",
+        "result": "BLOQUEO_MATERIAL",
+        "classification": "AUTH_FAILURE",
+        "evidence": "Control and D07 authority read; image and predecessor preserved; global Cloud Build history read; no new publication or acceptance.",
+        "physicalExecution": false
+      },
+      {
+        "orderId": "PORT-ORD-CX-20261208-03",
+        "result": "PARCIAL_DOCUMENTAL",
+        "evidence": "Original supervisor, native engine, publisher and regression tests recovered from canonical Git tree. Historical 31 Node/14 Python proofs belong to 20261128 receipt; changed blobs require causal reconciliation, not routine rerun.",
+        "receipt": "docs/checkpoints/CXORBIA_I3_NATIVE_READER_STOP_CONTROL_20261128.json",
+        "physicalExecution": false
+      },
+      {
+        "orderId": "PORT-ORD-CX-20261208-04",
+        "result": "BLOQUEO_MATERIAL",
+        "classification": "ENVIRONMENT_FAILURE",
+        "evidence": "Google Secret Manager metadata returned BILLING_DISABLED; global WORKING build list empty; HEAD unchanged. No inference of missing secret at that cut.",
+        "physicalExecution": false
+      },
+      {
+        "orderId": "PORT-ORD-CX-20261208-05",
+        "result": "EXCEPTION_SUPERSEDED_BY_PAYMENT",
+        "evidence": "Order -06 reports payment and restored metadata list. Administrative billing readback not independently completed.",
+        "physicalExecution": false
+      },
+      {
+        "orderId": "PORT-ORD-CX-20261208-06",
+        "result": "PARTIAL_READBACK_POST_PAYMENT",
+        "evidence": {
+          "secretManager": "Direct describe of authorized custody resource returned NOT_FOUND, no BILLING_DISABLED; no secret values accessed.",
+          "journal": "Exact D07 launchTag GCS prefix returned empty list.",
+          "globalWorkingBuilds": 0,
+          "make": {
+            "organizationId": 4090072,
+            "zone": "eu2.make.com",
+            "readerScenarioId": 10200465,
+            "readerStatus": "inactive",
+            "readerStoredIncomplete": 0,
+            "writerScenarioId": 10199316,
+            "writerStatus": "active",
+            "writerStoredIncomplete": 0,
+            "unusedCenticredits": 97400,
+            "autoPurchasing": false,
+            "queueAndIndependentCredentialVerified": false
+          },
+          "issuer": "No authenticated Make EU2 tab observed; existing eligible OAuth public client and redirect not verified. Connector read access does not attest native supervisor OAuth custody.",
+          "sourceAuthority": "Canonical AGENTS and exact D07 control read; original project raw files unavailable in this session; no functional writes."
+        },
+        "classification": "AUTH_FAILURE",
+        "physicalExecution": false
+      }
+    ],
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "authorizationI4": false,
+    "production": "DO_NOT_TOUCH",
+    "newBuilds": 0,
+    "newPublications": 0,
+    "newFunctionalAcceptances": 0,
+    "secretOrIamMutations": 0,
+    "nextAction": "Recover authorized EU2 issuer session and inspect existing OAuth client/registered redirect without issuing credentials; verify native custody, supervisor, independent stop/drain and revocation; reconcile residual eligibility and invoke original paired job only when exact authorization is satisfied.",
+    "independentTracks": "HO-J V0.2 document identity recovered; adoption and full delta not yet certified. ROLA LAB, office and client portal remain independent. No new functional acceptance."
   }
 }
