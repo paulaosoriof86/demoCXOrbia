@@ -29553,5 +29553,144 @@
     "secretOrIamMutations": 0,
     "nextAction": "Recover authorized EU2 issuer session and inspect existing OAuth client/registered redirect without issuing credentials; verify native custody, supervisor, independent stop/drain and revocation; reconcile residual eligibility and invoke original paired job only when exact authorization is satisfied.",
     "independentTracks": "HO-J V0.2 document identity recovered; adoption and full delta not yet certified. ROLA LAB, office and client portal remain independent. No new functional acceptance."
+  },
+  "portTechHojV02AndIndependentTrackDelta20261208": {
+    "type": "DOCUMENTARY_ACK_AND_CANDIDATE_REQUIREMENTS_NOT_RELEASE_AUTHORITY",
+    "orderId": "PORT-ORD-CX-20261208-06",
+    "inherits": "PORT-ORD-CX-20261208-03",
+    "dateGuatemala": "2026-12-08",
+    "sourceIndexEntry": {
+      "id": "HO-J",
+      "documentId": "1JsVLtO5JMAMKV7A9OzqP32S-KI_Hd5cU0lnU7DhduHI",
+      "url": "https://docs.google.com/document/d/1JsVLtO5JMAMKV7A9OzqP32S-KI_Hd5cU0lnU7DhduHI/edit",
+      "title": "SMM | Capitalización integral del curso y handoffs empresariales",
+      "version": "V0.2",
+      "revisionId": "AIABs59bGXQli19KhmMEL0ASzuGZNo_2-NXKXUshc4pLKIqqKXpVoHLQR9UXoHVkkIbpH0E6Lj-PejRLqrMVBzTY4WN1i3nX5l77-4hapyg",
+      "readScope": "M01–M11, E01–E10 in 4.2, sections 5 and 5.1, HO-J section 6",
+      "status": "ACK_READ_DELTA_CANDIDATE_NOT_ADOPTED",
+      "canonicalReceiver": "CXORBIA_RECOVERY_EXECUTION_CURRENT.json",
+      "notPhaseAGate": true
+    },
+    "evidence": {
+      "contracts": {
+        "path": "docs/checkpoints/CXORBIA_I3_52_CONTRACT_EXECUTION_VIEW_20261127.md",
+        "gitBlob": "37e41fe9467a464f36884d23e0d9775420c211e6",
+        "scope": "E04 F09/F12 accepted scoped NPS, notes, meetings and no fabricated benchmark; E05 durable configuration/brand/country; E06 scoped CRM two-session account and client collaboration; E07 reporting contract, residuals retained."
+      },
+      "portalOwner": {
+        "path": "app/modules/cliente-insights.js",
+        "gitBlob": "f0f5f278117738eae1bf19453c144c95c536a341",
+        "observed": "Verified benchmark requires source ID, revision, date, methodology, sample and valid sector/score. Missing source displays pending, never invented comparison. Source inspection not live acceptance."
+      },
+      "rola": {
+        "url": "https://docs.google.com/document/d/1rpC27jSAFXIY05pVNzKLJi-Js0slKd0BIudVOER-IB4/edit",
+        "id": "PORT-HO-ROLA-PRE-20261201-01",
+        "r02": "53/53 historical local fixture tests, not rerun; D1–D6/H01–H09; GO LAB, HOLD exhibitors/cloud, NO_GO production."
+      }
+    },
+    "instrumentDeltas": [
+      {
+        "instrument": "SMM-E01 / M01,M11",
+        "problem": "VoC provenance and independent cases",
+        "disposition": "REUSE_EXTEND_CANDIDATE",
+        "existing": "E04 NPS, notes, meetings and benchmark provenance",
+        "owner": "CX owner + Sostanza Insights methodology",
+        "receiver": "E04/E06 existing contract; HO-J source link",
+        "acceptance": "One authorized synthetic evidence item links source/date/tenant/case, explicit interpretation, dedupe and counterevidence; no fabricated benchmark or cross-tenant read."
+      },
+      {
+        "instrument": "SMM-E02 / M01–M03",
+        "problem": "Pain clusters and promise-versus-experience; 5C/brief",
+        "disposition": "EXTEND_CANDIDATE",
+        "existing": "E04 benchmark and client collaboration; no confirmed current pain/5C instrument",
+        "owner": "Insights / Marketing methodology, CX data contract",
+        "receiver": "E04 existing Insights contract; methodology owner before any implementation",
+        "acceptance": "One labeled synthetic study links signals to clusters, severity, counterexamples, limitations and escalation; no academic SURA data as own evidence."
+      },
+      {
+        "instrument": "SMM-E03 / M04",
+        "problem": "Journey, intention and handoff",
+        "disposition": "REUSE_EXTEND_CANDIDATE",
+        "existing": "E06 CRM and E04 collaboration; omnichannel transfer not certified",
+        "owner": "CX owner + Insights/Marketing",
+        "receiver": "E06 and E04 existing contracts",
+        "acceptance": "Same authorized case retains origin, owner, status and handoff across roles without duplicates; negative tenant/role denied."
+      },
+      {
+        "instrument": "SMM-E04 / M05",
+        "problem": "Brand and rights QA",
+        "disposition": "REUSE_CONFIGURE_CANDIDATE",
+        "existing": "E05 Marca and Administrabilidad scoped evidence",
+        "owner": "Brand authority + CX owner",
+        "receiver": "E05 existing configuration contract",
+        "acceptance": "Only authorized tenant/country assets and version; invalid rights blocked; existing brand decisions unchanged."
+      },
+      {
+        "instrument": "SMM-E05 / M06",
+        "problem": "Demand and editorial pillars",
+        "disposition": "NO_ACTION_FOR_PHASE_A; CANDIDATE_METHOD_OWNER",
+        "existing": "No current CX editorial instrument established by reviewed evidence",
+        "owner": "Sostanza Marketing",
+        "receiver": "Marketing existing method, not new CX product module",
+        "acceptance": "Only transfer permitted aggregated insight to an authorized existing strategy instrument; no forced pillar or campaign."
+      },
+      {
+        "instrument": "SMM-E06 / M07,M11",
+        "problem": "Evidence lineage, mother/derivatives, rights",
+        "disposition": "REUSE_EXTEND_CANDIDATE",
+        "existing": "D07 PDF lifecycle and metadata scoped proof; no editorial derivatives certified",
+        "owner": "CX owner + Brand/Marketing",
+        "receiver": "D07 evidence contract and independent HO-J requirements",
+        "acceptance": "Authorized source/version/rights lineage, withdrawal and derived record preserve provenance; no external publication."
+      },
+      {
+        "instrument": "SMM-E07 / M08",
+        "problem": "Tasks, states, dates and dependencies",
+        "disposition": "REUSE_CANDIDATE",
+        "existing": "ROLA R02 isolated scheduling, persistence and interruption; Mi Oficina D2 reuse authority, integration not certified",
+        "owner": "CX office/ROLA technical owner",
+        "receiver": "Existing ROLA D2 and Office contracts",
+        "acceptance": "Fixture task preserves owner, plan/actual, dependency, status, evidence and no duplicate after restart; do not copy academic calendar."
+      },
+      {
+        "instrument": "SMM-E08 / M09",
+        "problem": "Community, response and escalation",
+        "disposition": "REUSE_EXTEND_CANDIDATE",
+        "existing": "E04 client collaboration, E06 CRM and E05 permission surfaces; community protocol not verified",
+        "owner": "Insights/Marketing process, CX owner",
+        "receiver": "E04/E06; no marketing automation authorized",
+        "acceptance": "Synthetic authorized case can be classified, assigned, escalated and closed with readback and access denial; no real message or spend."
+      },
+      {
+        "instrument": "SMM-E09 / M10",
+        "problem": "Metrics, attribution and experiments",
+        "disposition": "REUSE_EXTEND_CANDIDATE",
+        "existing": "E04 benchmark source validation; E07 report/export contract; exact attribution not demonstrated",
+        "owner": "CX owner + Insights",
+        "receiver": "E04/E07 existing contracts",
+        "acceptance": "Report KPI linked to source/revision/period/denominator, missing not zero, hypotheses and limits; no invented causal impact."
+      },
+      {
+        "instrument": "SMM-E10 / M11",
+        "problem": "Search Live, distribution, rights, costs, experiment",
+        "disposition": "EXTEND_CANDIDATE_ONLY_AFTER_GAP_VALIDATION",
+        "existing": "E04 provenance and E06 cost/CRM concepts; no Search Live, collaboration-rights or distribution engine certified",
+        "owner": "Insights/Marketing/Software under PORT_TECH and CX owner",
+        "receiver": "HO-J requirement reference; existing owner contracts, no new ledger",
+        "acceptance": "Authorized fixture query/context/bias, versioned evidence, rights, route, cost, owner, KPI and test; no real scraping, contact, integration, spend or build by handoff."
+      }
+    ],
+    "independentTracks": {
+      "rola": "R01/R02 originals preserved from exact handoff; R02 LAB only. Next recover exact isolated package and exercise only uncovered causal scope after confirming authority; no real exhibitor/cloud or HR writes.",
+      "office": "D2 reuse Mi Oficina and existing profiles; separate future integration, no new specialist absent proven gap; no new live implementation certified.",
+      "portal": "Retain E04 F09/F12 scoped acceptance and E06 CRM proof. Next reconcile carry to exact served artifact; remaining CRUD/links/activities/costs and report UI acceptance under existing gates, no new platform."
+    },
+    "p0Supplement": {
+      "observedAfterPriorReceipt": "Service account cxorbia-c6-runner-dev exists with unique ID 112507526829412676643; Cloud Run latestReady 00395-lnc, 100% traffic to predecessor; global Cloud Build list since 2026-12-08T00:00:00Z empty after previous documentation commit.",
+      "notProven": "Specific executor permissions, OAuth client/redirect, independent stop/queue, custody issuance/revocation, Hosting/rules live and eligibility. No authenticated Make browser tab observed; Make connector status reads not native issuer evidence.",
+      "nextExact": "Open existing official Make EU2 organization session and inspect registered eligible OAuth client/redirect metadata without consent, PAT or token. Only then establish exact native custody and prearm proof. User may need to open authenticated interface; Chat browser access is read-only."
+    },
+    "authorization": "Documentary ACK and candidate requirement analysis only. Material extension or build needs existing owner/gate authorization; no customer contact, primary research, integration, spend, deployment, or data transfer. No new production or functional acceptance.",
+    "state": "HOLD"
   }
 }
