@@ -30707,5 +30707,176 @@
     },
     "next": "Restore authorized native transport and verify exact live/cost baseline before one already-authorized visual release. Then first coherent DEV served certification, no global hold from Make.",
     "authorization": "Visual preview approved by Direction. No new general permission requested. Firebase plugin installation/connection, if needed, is user action; no presumed live/production authority."
+  },
+  "portTechContinuityReturn20261209NativePublisher01": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "checkpoint": "PORT-CK-CX-20261209-CONTINUIDAD-03",
+    "scope": "Continuity return and existing native CD01 publisher adaptation, not new order or product",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "controlPrecondition": {
+      "expectedParentSha": "0af79a42e7c111e310f743686698b890e1e99341",
+      "expectedParentTree": "e17b930119d469a270addff772cfa3c4e43cceb9",
+      "previousControlBlob": "fc76aad2c9148dcac304fec8062899c58ed6236f",
+      "previousFields": 815
+    },
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "imageDigest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "previousContinuation": {
+      "cloudRead": "Institutional identity read restored using existing Cloud CLI execution consumer; image build SUCCESS and Artifact Registry digest observed",
+      "runtime": {
+        "service": "cxorbia-live-hr-dev",
+        "region": "us-central1",
+        "latestReadyRevision": "cxorbia-live-hr-dev-00395-lnc",
+        "generalTrafficPercent": 100,
+        "generation": 403
+      },
+      "custody": {
+        "libraryFileId": "libfile_99b5177ba8188191898c401f810b8f8d",
+        "fileId": "file_00000000e7a481f589e1c582c615cab3",
+        "bytes": 2985981,
+        "sha256ReportedPrior": "615429f1609a739214fe3a920f9acad3a02c24246e030193798120c750855b7c",
+        "status": "Original file retained locally; not downloaded again. Exact HTML/config hashes matched during new adapter binding; no repeat visual QA."
+      },
+      "cinepolis": "Original 52-contract view recovered at existing blob 37e41fe9467a464f36884d23e0d9775420c211e6. Preserve A04/A05/A08 and portal evidence; A01/A06/A07/A09 exact residuals, A02 group dispositions not observable; no new served acceptance."
+    },
+    "nativePublisher": {
+      "project": "cxorbia-backend-dev",
+      "trigger": "cxorbia-cd01-native",
+      "triggerId": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+      "region": "global",
+      "serviceAccount": "cxorbia-c6-runner-dev@cxorbia-backend-dev.iam.gserviceaccount.com",
+      "repo": "paulaosoriof86/demoCXOrbia",
+      "branch": "recovery/cxorbia-phase-a-20260831",
+      "requestPath": ".github/control/CXORBIA_CD01_NATIVE_REQUEST.json",
+      "requestBlob": "44e42bf7cc3c75f0a847a73345211fa9a279efc5",
+      "requestId": "CD01-CX-20261129-DIAGNOSTIC-01",
+      "priorOperation": "DIAGNOSTIC_ONLY",
+      "priorDecision": "PORT-DEC-CX-20261129-CD01",
+      "triggerConfig": {
+        "onlyIncludedFile": ".github/control/CXORBIA_CD01_NATIVE_REQUEST.json",
+        "branchPattern": "^recovery/cxorbia-phase-a-20260831$",
+        "timeout": "60s",
+        "logging": "CLOUD_LOGGING_ONLY",
+        "step": "echo CD01_TRIGGER_PASS project=$PROJECT_ID commit=$COMMIT_SHA build=$BUILD_ID"
+      },
+      "diagnosticRun": {
+        "id": "2a718684-7598-4fb7-b16f-470d74fb9caf",
+        "status": "SUCCESS",
+        "finishTime": "2026-11-30T02:27:22.890241Z",
+        "sourceCommit": "78ab81760d27f619b2dccfc8605ac13ec1d27796",
+        "builderDigest": "sha256:9c2b896ca8d587726aaaad99c83ba8bcf3f7495d82ae574906ede11d87dc31d0",
+        "publication": false
+      },
+      "existingRunner": {
+        "service": "cxorbia-c6-direct-runner-dev",
+        "revision": "cxorbia-c6-direct-runner-dev-00001-2vz",
+        "sameServiceAccount": true,
+        "invoked": false
+      },
+      "directFirebase": "Official REST preferred, no authenticated Firebase REST/CLI exposed in this chat; official Firebase plugin remains not installed, already suggested. Do not assume plugin capability or obtain tokens outside native authority.",
+      "permissionEvidence": {
+        "projectPolicyBindings": 27,
+        "directRunnerRoles": [],
+        "effectivePermissionState": "NO_OBSERVABLE",
+        "policyTroubleshooter": "SERVICE_DISABLED",
+        "apiEnabledByOwner": false,
+        "iamChanges": 0
+      },
+      "candidate": {
+        "state": "LOCAL_CANDIDATE_NOT_ACTIVATED",
+        "archive": "CXORBIA_CD01_NATIVE_ORD15_ADAPTATION.zip",
+        "libraryFileId": "libfile_735b76a64a6c819183ad7944d2356c2f",
+        "fileId": "file_0000000025108212a2966de3483e7d7b",
+        "bytes": 69627,
+        "sha256": "716fb1aa992474acd69b1d13536ee44d7a92a59cc2f514aca2c8e75be10cf0d3",
+        "manifestSha256": "962ea6c64eebd58a941cb52a33a78d00bd3d6a83f4eb847714d14ecd08d1a71b",
+        "inlineConfigSha256": "d727a207cf1ce8c021087520f612a6f1a56cfa493f9eca3e3406f0beeaeeacb8",
+        "requestTemplateSha256": "715ace64ac32004547ec87169ac3bfaf4045ad8f5fc939cd4ac53d5248008adf",
+        "localTestsPass": 17,
+        "localTestsFail": 0,
+        "testScope": "Exact artifact/config binding, destination and scope rejection, cost and parent guards, mocked single channel release, baseline drift and wrong upload rejection, existing channel no duplicate. No native execution or product QA.",
+        "diff": "Existing trigger inline build only plus requireApproval=true; same repo, branch filter, include path, service account, logging. Candidate timeout 180s vs original 60s, builder pinned to observed digest. Original inline config and inverse retained. Request default PREFLIGHT_ONLY; parent, cost and baseline unbound. No external token extraction.",
+        "rollback": "Restore original inline build and original approval setting after exact comparison; preview rollback only exact owned channel, reconcile ambiguous mutation first.",
+        "blockers": [
+          "Native effective IAM and worker runtime/source-parent compatibility not yet accredited",
+          "Verified US$0 incremental Cloud Build/Hosting allowance and physical spend constraint not observed; approval gate is not spending cap",
+          "Original contract DIAGNOSTIC_ONLY, new inline adaptation requires specific competent authorization"
+        ]
+      },
+      "classification": "ENVIRONMENT_FAILURE",
+      "triggerMutated": false,
+      "requestMutated": false,
+      "buildLaunched": false
+    },
+    "preview": {
+      "authority": "DIRECTION_EXPLICITLY_RATIFIED_ORD15",
+      "site": "cxorbia-backend-dev",
+      "target": "cxorbia-dev",
+      "channel": "i3-d07-visual-20261209",
+      "ttlHours": 24,
+      "maxReleases": 1,
+      "incrementalCostUSD": 0,
+      "makeCredits": 0,
+      "htmlSha256": "ad1a65d85906108ad3af0c448305d8d06eb9f505a3f3d1c01eaa739f2c652c66",
+      "hostingConfigSha256": "6dd5c8edd99e00e75d45f5207e341440bd5e3ec6d2d17ea0304e0ed4f2e324c9",
+      "state": "HOLD_NATIVE_PERMISSION_COST_AND_ACTIVATION",
+      "channelReadback": "NO_OBSERVABLE",
+      "published": false,
+      "url": null,
+      "version": null
+    },
+    "devIntegrated": {
+      "state": "HOLD_SPECIFIC_RUNTIME_ISOLATION_AND_AUTHORITY",
+      "imageRetained": true,
+      "rebuild": false,
+      "newRevision": null
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "priorPassPreserved": 85,
+      "officeTaskAdapter": 7,
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "newEvidence": {
+        "decemberLocators": 4,
+        "originalGmailMessageId": "1a232190d4f0f496",
+        "originalSubject": "Preparación Ronda Diciembre",
+        "originalDate": "2026-12-01",
+        "authorityDocId": "1rpC27jSAFXIY05pVNzKLJi-Js0slKd0BIudVOER-IB4",
+        "scope": "Original email confirms four December locators, not current workbook identity/revision or permissions; links remain private."
+      },
+      "microsoftConnector": "Current identity belongs to A&S financial administration; T&A access scope not yet proven. No real workbook rows read.",
+      "ownerCoordination": "T&A owner must confirm exact current national workbook identities and read-only grants for Dic-26/Status; return metadata/revision without HR writes or second source. No direct cross-chat dispatch claimed.",
+      "officeOriginalUi": "NO_OBSERVABLE",
+      "newFunctionalTests": 0
+    },
+    "make": {
+      "state": "HOLD_AUTH_FAILURE_REAL_INTEGRATION_ONLY",
+      "previousProofsPreserved": true,
+      "notUniversalPrerequisite": true,
+      "creditsConsumed": 0
+    },
+    "changes": {
+      "newControlReceiptOnly": true,
+      "productSourceChanges": 0,
+      "newCloudBuilds": 0,
+      "cloudDeploys": 0,
+      "hostingReleases": 0,
+      "providerWrites": 0,
+      "iamChanges": 0,
+      "triggerChanges": 0,
+      "requestChanges": 0,
+      "incrementalSpendUSD": 0
+    },
+    "next": "Approve exact existing-trigger inline adaptation only if needed; establish native effective permissions and actual no-cost execution window, bind one read-only versioned preflight request with CAS, recover typed result, then execute one authorized exact preview release and readback only if eligible. Do not rerun diagnostic, old failed Actions, D07 build, or prior QA. Then DEV integrated scope after isolation and specific authority. T&A owner read-only HR identity confirmation independently."
   }
 }
