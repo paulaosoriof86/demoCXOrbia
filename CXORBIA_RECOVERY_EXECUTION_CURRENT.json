@@ -30572,5 +30572,140 @@
     },
     "changes": "Canonical evidence only; candidate controls and tests kept in isolated archive, no workflow or product code activation.",
     "authorization": "One proposed focal preview ratification, conditional. No authorization I4, PAT, IAM, cost or live writes."
+  },
+  "portTechOrderReturn2026120915": {
+    "order": "PORT-ORD-CX-20261209-15",
+    "priorOrder": "PORT-ORD-CX-20261209-14",
+    "date": "2026-12-09",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "imageDigest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "publisher": "vrm154-156-dev-materialization",
+    "production": "DO_NOT_TOUCH",
+    "method": "Incremental by coherent eligible unit: focal proof -> authorized publication -> served readback -> functional certification. No repeat historical tests or general audit; no publication equated with local evidence.",
+    "preview": {
+      "authority": "DIRECTION_EXPLICITLY_RATIFIED_ORD15",
+      "target": "cxorbia-dev",
+      "site": "cxorbia-backend-dev",
+      "channel": "i3-d07-visual-20261209",
+      "ttlHours": 24,
+      "maxDeploys": 1,
+      "incrementalCostUSD": 0,
+      "makeCredits": 0,
+      "mode": "VISUAL_SYNTHETIC_ONLY",
+      "state": "HOLD_AUTHENTICATED_TRANSPORT_AND_QUOTA_PREFLIGHT",
+      "sourceAssetsVerified": 21,
+      "originalRenderedViews": [
+        "role-entry",
+        "admin-dashboard",
+        "admin-visitas",
+        "shopper-misvisitas",
+        "cliente-cli_dashboard"
+      ],
+      "artifact": {
+        "fileName": "CXORBIA_D07_VISUAL_ORD15.html",
+        "path": "preview/index.html",
+        "bytes": 193000,
+        "sha256": "ad1a65d85906108ad3af0c448305d8d06eb9f505a3f3d1c01eaa739f2c652c66",
+        "hostingConfigSha256": "6dd5c8edd99e00e75d45f5207e341440bd5e3ec6d2d17ea0304e0ed4f2e324c9"
+      },
+      "localReadback": {
+        "scope": "IN_MEMORY_CHROMIUM_RENDER_NOT_SERVED",
+        "views": 5,
+        "navigableProfiles": 3,
+        "finalExternalRequests": 0,
+        "pageErrors": 0,
+        "credentialsEnabled": false,
+        "nonNavigationActiveControls": 0,
+        "originalCaptureBlockedExternalFlagImages": 2,
+        "directFileAndLoopback": "ERR_BLOCKED_BY_ADMINISTRATOR",
+        "staticAllTemplatesUnsafeElements": 0
+      },
+      "limitations": "Static sanitized DOM snapshots of original D07 renderers using original generic synthetic core/data.js; navigator only, no product auth/commands/backend, no real UAT or server readback.",
+      "transport": {
+        "historicalWorkflowRuns": [
+          48361050257,
+          48361049957
+        ],
+        "historicalFailureDetails": "steps/logs not observable per Rector; not a functional defect; no replay",
+        "officialMcpReadback": "403 Forbidden",
+        "chromeBridge": "initialization timeout",
+        "nativeQueue": "no CX admitted",
+        "localContainer": "no authenticated native CLI/DNS access",
+        "firebaseOfficialPlugin": "discovered, suggested, connection not confirmed; actual deployment capability pending",
+        "alternative": "Existing Firebase Hosting native REST: authorized existing identity, channel-specific version/release only; no implicit Auth domain changes; confirm baseline, quota/cost, no duplicate release, exact artifact, expiry, readback and rollback before writes."
+      },
+      "published": false,
+      "remoteUrl": null,
+      "remoteVersion": null,
+      "next": "Use available authenticated native Firebase transport for precheck and one exact channel release. Do not request another generic authorization; do not trigger old workflow or write if readback/quota/isolation fails."
+    },
+    "devIntegrated": {
+      "state": "HOLD_TRANSPORT_LIVE_BASELINE_ISOLATION",
+      "sourceImage": "D07 exact existing immutable image; no rebuild",
+      "intendedService": "cxorbia-live-hr-dev",
+      "previousDocumentaryRevision": "cxorbia-live-hr-dev-00395-lnc",
+      "proposal": "Native Cloud Run no-general-traffic revision only after verifying actual service/config/ingress/IAM/access/side-effect isolation, disabled reader, budget, unchanged predecessor, and specific scope authority if needed; 0% traffic alone not sufficient.",
+      "newRevision": null,
+      "published": false,
+      "firstProductionUnitEligible": false
+    },
+    "cinepolis": {
+      "newServedContracts": 0,
+      "visualLocalScope": "Five D07-derived views; no real HR, identity, commands, writes or backend; all prior proofs retained, not re-counted.",
+      "next": "Certify the first eligible served unit; A02 stays NO_OBSERVABLE; no repeated A05/A08 or global recertification."
+    },
+    "make": {
+      "state": "HOLD_AUTH_FAILURE_REAL_INTEGRATION_ONLY",
+      "priorPatCandidateAndProofsPreserved": true,
+      "universalPublicationPrerequisite": false,
+      "credentialIssued": false,
+      "next": "Physical independent revocation and provider conditions only for affected integration, not visual or independent DEV units."
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "priorCutsPreserved": true,
+      "previousPassesPreserved": 85,
+      "priorTaskAdapter": 7,
+      "newEvidence": "Recovered four complete historical national OneDrive locators from original Document Maestro V1.10 dated 2026-09-16; historical source byte SHA256 checked. December identities/permissions remain unverified; targeted metadata-only current-name search yielded no results for four countries; no actual HR rows read or writes.",
+      "sourceDocDriveId": "1wCd8poUl-PYwfyl--Am797cqhKkVWzLN",
+      "sourceDocSha256": "a256d27d863472aa098e550d55a8fdd46a0fb2436f8d20bdc662a4144551218e",
+      "locatorsPrivateEvidencePath": "evidence/rola-hr-locators-private.json",
+      "officeOwner": "NO_OBSERVABLE",
+      "next": "T&A owner independently confirm current national workbook identity and read-only access; reuse existing seven-task consumer after ART05 original interface locator. No second HR or Office."
+    },
+    "evidence": {
+      "name": "CXORBIA_ORD15_VISUAL_EXECUTION.zip",
+      "libraryFileId": "libfile_99b5177ba8188191898c401f810b8f8d",
+      "fileId": "file_00000000e7a481f589e1c582c615cab3",
+      "bytes": 2985981,
+      "sha256": "615429f1609a739214fe3a920f9acad3a02c24246e030193798120c750855b7c",
+      "manifestEntriesVerified": 48,
+      "manifestSha256": "eaa9c32c7506e3ad212c1733dbcc17c2f2e4cc0cad3d471c4d16b17f7410b750",
+      "scope": "Private custody, only preview/index.html eligible for static visual release after prechecks; never publish archive."
+    },
+    "changes": {
+      "canonicalControlOnly": true,
+      "productSourceChanges": 0,
+      "cloudBuilds": 0,
+      "cloudDeploys": 0,
+      "providerWrites": 0,
+      "credentialMutations": 0,
+      "iamMutations": 0,
+      "makeCredits": 0,
+      "incrementalDeploymentCostUSD": 0,
+      "temporaryDriveSourceTransferDocs": 2
+    },
+    "next": "Restore authorized native transport and verify exact live/cost baseline before one already-authorized visual release. Then first coherent DEV served certification, no global hold from Make.",
+    "authorization": "Visual preview approved by Direction. No new general permission requested. Firebase plugin installation/connection, if needed, is user action; no presumed live/production authority."
   }
 }
