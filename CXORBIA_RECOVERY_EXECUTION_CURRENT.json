@@ -29875,5 +29875,141 @@
     "newTestRuns": 0,
     "credentialOrIamMutations": 0,
     "otherTracks": "HO-J E03/E08 source chain reuse advanced. Preserve ROLA LAB/Office originals; no new execution claimed. Cinépolis P0 independent of HO-J. No CD01 universal, no Insurance dependency."
+  },
+  "portTechOrderReturn2026120809": {
+    "type": "ORDER_RETURN_DOCUMENTARY_AND_NEW_ISOLATED_LAB_EXECUTION_NOT_RELEASE_AUTHORITY",
+    "orderId": "PORT-ORD-CX-20261208-09",
+    "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+    "dateGuatemala": "2026-12-08",
+    "controlParent": "8aa3a4bf7fd1729ca461e410ca5a1bf15dd00765",
+    "controlTree": "3075677a8467ee0e336bcb18f0376456704b40f9",
+    "priorAcceptedBlob": "f53d450035f62ff5a1694bd51254d1accb48624e",
+    "iteration": "I3",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "result": "NEW_ROLA_LOCAL_CAUSAL_TEST_AND_FOCAL_DEPENDENCY_RECONCILIATION",
+    "oauth": {
+      "classification": "AUTH_FAILURE_EXTERNAL_ISSUER_DEPENDENCY",
+      "newEvidence": {
+        "path": "docs/checkpoints/CXORBIA_I3_OAUTH_CONTACT_AND_DECEMBER_COMPOSITION_20261128.json",
+        "blob": "edbc49edf4b8c3fd65174bd3f72988728203dd50",
+        "observed": "Form 10/11 fields at preparation; company contact shared corporate organization Owner, sameAddressInSignedInMailProfile=true; last pending field public privacy URL. Final ACK 11/11 does not reproduce actual address. Contact of published notice and verified Outlook profile corroborate the expected mailbox, not literal submitted address."
+      },
+      "disposition": "No evidence of a different mailbox; no new mail searches, no duplicate registration or consent. Rector confirmed connected Outlook contact and prior negative searches.",
+      "indicativeReviewDate": "2026-12-11",
+      "nextExact": "Await original issuer response; after communicated review interval only, prepare one follow-up for send approval if still unanswered. Verify approved client type, redirect, scopes and refresh/revocation before any credential use."
+    },
+    "incrementalPublication": {
+      "disposition": "NO_INDEPENDENT_PUBLICATION_ELIGIBLE_OBSERVED",
+      "descriptorStatus": "HOLD_I3_GTHN_PENDING_DEV",
+      "pendingScope": "RUNTIME_AND_HOSTING",
+      "economicState": "HOLD",
+      "workflowPath": ".github/workflows/cxorbia-recovery-i3-dev-certification.yml",
+      "workflowBlob": "66279c2cab616e82513076a814ab102f04db5b29",
+      "evidence": "Historical hosting-only job exists but requires explicit push selector [i3-current-hosting-dev-only]; no current separately authorized hosting-only request. Current D07 scope explicitly pairs runtime, Hosting and rules; splitting it would violate candidate authority. No eligible alternative with demonstrated independence, rollback and authorization observed.",
+      "nextExact": "Preserve paired publisher; advance isolated/readonly independent units without Make. Do not set deployment selector or alter status."
+    },
+    "rolaLab": {
+      "state": "GO_LAB_FOCAL_DEFECT_PROVEN_HOLD_CLOUD_EXHIBITOR",
+      "parent": "ROLA-POC-R02-20261129",
+      "artifactDriveId": "1FTeVnAlqmK8fc2k4yfEGftF-7bakV5Ds",
+      "archiveSha256": "e4a59525e6f30db500c49097113cb22afe1b4610de9419dca768baad510e7ec5",
+      "archiveBytes": 1265302,
+      "manifestVerified": 128,
+      "r01ManifestVerified": 23,
+      "r01ArchiveSha256": "bf567638ef0b2c8924b8c68151440be9511ca79aee282af41d892998315e5ecf",
+      "engineSha256": "b2e48c58add85f448c9892e97a44ee1156fed172971ce91b3adadc6c60bf2145",
+      "harnessSha256": "92d24e28dde2f2b772b03961bf5b508b76269cb81ec61b45b512cbd9c80df1b3",
+      "resultSha256": "ee4a912299ee93fae17cca5feab5a719e81cd915438ba704e2e9d5a57abecda3",
+      "classification": "LOCAL_FIXTURE_ONLY_NEW_CAUSAL_POST_STORE_RACE",
+      "method": "Verified original ZIP and both manifests by actual bytes; imported byte-identical R02 engine into temporary SQLite. Used historical synthetic PNG, not new browser capture. Injected an authorized synthetic country suspension from separate SQLite connection after original Engine.store returned and before run_claim receipt transaction. Then reopened DB, recovered, reactivated and exercised stale fence and compliance. No network calls or external effects. Temporary fixture removed.",
+      "historicalPassNotRerun": 53,
+      "newPass": 5,
+      "newFail": 1,
+      "checks": [
+        {
+          "case": "H09_POST_STORE_SUSPENSION_DENIES_RECEIPT",
+          "result": "PASS",
+          "captureCalls": 1,
+          "receiptCount": 0
+        },
+        {
+          "case": "H09_POST_STORE_EXPLICIT_DISCARD_AUDIT",
+          "result": "FAIL",
+          "explicitDiscardEvents": 0,
+          "knownGap": "SECURITY_MODEL.md identifies explicit post-store discard audit gap"
+        },
+        {
+          "case": "H07_H08_OLD_ORPHAN_NOT_PROMOTED_ON_RESTART",
+          "result": "PASS",
+          "state": "PENDING",
+          "oldFence": 1,
+          "newFence": 2
+        },
+        {
+          "case": "H07_OLD_CLAIM_NO_CAPTURE_ON_REACTIVATION",
+          "result": "PASS",
+          "captureCalls": 1
+        },
+        {
+          "case": "H04_NO_FALSE_COMPLIANCE_FROM_ORPHAN",
+          "result": "PASS",
+          "compliance": "INCOMPLETE"
+        },
+        {
+          "case": "ISOLATED_SQLITE_INTEGRITY",
+          "result": "PASS"
+        }
+      ],
+      "defect": {
+        "classification": "FUNCTIONAL_DEFECT",
+        "owner": "ROLA R02 src/engine.py Engine.run_claim",
+        "scope": "Explicit per-attempt audit at post-store invalidation; no false receipt/compliance observed.",
+        "nextExact": "Under existing ROLA LAB owner authorization, preserve immutable R02 and add only sanitized explicit discard audit in isolated successor working copy; rerun this one causal test and prove no receipt/resurrection. No live exhibitor, HR, cloud or product integration."
+      },
+      "originalUnchanged": true,
+      "temporaryFixtureCleaned": true,
+      "production": false
+    },
+    "portal": {
+      "classification": "ENVIRONMENT_FAILURE_EXACT_CHECKOUT_NOT_MATERIALIZED",
+      "artifactReadback": {
+        "runId": 45522159779,
+        "artifactId": 14980486975,
+        "sha256": "990cf4e69ed98cee11025ce3df5ff8161425f2fb286d4dcadbb85497979b3366",
+        "physicallyDownloaded": true,
+        "source": "1691a76a7bc095ad4bf444aa0db76df2f359a5f0",
+        "frontendTapSha256": "ef9417ade22d607c3250878ec282369177bc3ce6330cae7c40d7add277284c56",
+        "tapHashVerified": true,
+        "scope": "Earlier source QA; no service-specific test in TAP. Does not certify 50dbfaef service request."
+      },
+      "exactArchiveAttempt": {
+        "sourceGeneration": "1795976631378295",
+        "expectedSHA256": "499bb4511349d697da43902931dc8b9989a2e99c4418a67319d79f92fb3a7ec5",
+        "expectedBytes": 431352,
+        "provider": "official gcloud storage cp",
+        "exitCode": 1,
+        "error": "Cannot have start index greater than total size [start=806666, total_size=431352]",
+        "result": "Partial .gstmp not accepted. No exact bytes or fixture execution."
+      },
+      "otherTransfer": "Public raw file retrieval failed; connected Drive name search yielded no source archive; no source reconstructed.",
+      "newFunctionalTests": 0,
+      "nextExact": "Recover existing exact checkout through authorized Cloud Shell or an exact local copy of either ratified GCS source generation; verify archive SHA and Git owner blobs, execute only service-specific fixture and missing negatives. No product build or real service request."
+    },
+    "phaseA": {
+      "state": "HOLD",
+      "gate20": "HOLD",
+      "gate21": "HOLD",
+      "authorizationI4": false,
+      "production": "DO_NOT_TOUCH",
+      "newProductBuilds": 0,
+      "newPublications": 0,
+      "newPhaseAFunctionalAcceptances": 0,
+      "credentialOrIamMutations": 0,
+      "externalEmailsSent": 0,
+      "makePaidExecutions": 0
+    },
+    "otherTracks": "HO-J and Office reuse preserved; new ROLA evidence applies to isolated engine only, not Mi Oficina integration. Cinépolis/portal physical residuals remain pending, no new Phase A acceptance. Five initial Project authority files unavailable for direct read in this session; local canonical control used only for documentary write and lab execution.",
+    "next": "Prioritize exact checkout recovery and focal service fixture; continue ROLA proven audit defect under LAB gate. D07 waits issuer; no new OAuth requests or publication without independent recovery."
   }
 }
