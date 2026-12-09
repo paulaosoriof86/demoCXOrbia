@@ -31183,5 +31183,109 @@
       "incrementalDeploymentSpendUSD": 0
     },
     "next": "Use existing authenticated institutional native Firebase REST session for read-only effective permission, plan/quota, baseline and channel precheck. If cost-zero eligible, publish exactly one already-authorized preview or independent integrated DEV eligible first. Otherwise Direction economic decision on planned USD0.10 and residual non-hard-capped public egress; no grant or spend by inference. No repeat diagnostics, no new CD01, no global audit. Continue ROLA with T&A exact metadata and actual original ART05 binding when available."
+  },
+  "portTechOrd15D07EconomicAuthorizationDirect20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "priorReturn": "portTechOrd15DeliveryP0Return20261209",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "approval": {
+      "decision": "PORT-ORD-CX-20261209-15/DIRECTION-20261209-USD010",
+      "status": "EXPLICIT_DIRECTION_APPROVAL",
+      "scope": "Only first D07 preview publication and readback, planned operating estimate USD0.10, residual public traffic without strict monetary cap accepted, direct Firebase existing institutional identity preferred, verify effective permissions, single publication, 24h TTL, rollback. No IAM expansion, LIVE changes, I4, Make or new permanent infrastructure.",
+      "estimatedBudgetUSD": 0.1,
+      "strictZeroCostReplacedForThisUnitOnly": true,
+      "publicEgressNotHardCappedAccepted": true,
+      "additionalEconomicApprovalRequired": false
+    },
+    "predecessor": {
+      "head": "0608bf807c693dbaf0768faf5e576d0ee6a033f2",
+      "tree": "b15877fba227ef126f1820ce5988c18fc2475ba1",
+      "blob": "639e78c4838955b05deee442495b4daf844cc0eb",
+      "fields": 818
+    },
+    "newEvidence": {
+      "projectAncestors": [
+        {
+          "id": "cxorbia-backend-dev",
+          "type": "project"
+        }
+      ],
+      "interpretation": "No parent folder or organization returned; prior direct runner role absence preserved; no inference of complete effective denial.",
+      "runnerReadAttempt": "gcloud run services describe with native --impersonate-service-account flag rejected by connector as unsupported before remote execution; no token obtained, no grant, no retry or bypass.",
+      "triggerHistory": "Only prior SUCCESS diagnostic 2a718684-7598-4fb7-b16f-470d74fb9caf returned, no pending/queued/working build in returned five.",
+      "cloudShell": {
+        "browserTabId": "1769126400",
+        "url": "https://shell.cloud.google.com/?project=ays-orbit-360-lab&utm_source=chatgpt.com&show=ide%2Cterminal",
+        "account": "aysseguros2009@gmail.com",
+        "observedPrompt": "Autoriza Cloud Shell",
+        "status": "PROVIDER_NATIVE_AUTHORIZATION_PENDING",
+        "browserCapability": "Read only; cannot click or type in this chat. Existing Work session may operate after provider authorization; no Work dispatch claimed."
+      },
+      "directFirebaseActions": "None exposed in this chat; prior plugin suggestion retained."
+    },
+    "directEntry": {
+      "status": "LOCAL_CONTROL_ADAPTER_READY_NOT_EXECUTED",
+      "file": "CXORBIA_D07_DIRECT_ORD15.py",
+      "libraryFileId": "libfile_705dfef6d158819187ce4d88d9d7c85b",
+      "fileId": "file_00000000b7a082129045faee07946ae6",
+      "bytes": 7916,
+      "sha256": "e527c6d8a21401f58c788e22f9c8e1dbe6fab4a32274455c3ce59b38c491f7ac",
+      "reusesPackage": "libfile_735b76a64a6c819183ad7944d2356c2f",
+      "packageSHA256": "716fb1aa992474acd69b1d13536ee44d7a92a59cc2f514aca2c8e75be10cf0d3",
+      "unchangedPublisherSHA256": "008a203f450fe7336333eeed7acf91702b8ce7bbb7366410709015767e3453ce",
+      "requestTemplateSHA256": "715ace64ac32004547ec87169ac3bfaf4045ad8f5fc939cd4ac53d5248008adf",
+      "scope": "Minimal local direct entrypoint to retained publisher; no replacement of publisher.py, product source or trigger. Uses original validation, effective permission preflight, baseline, atomic channel creation, publish and served readback. Economic guard overridden only for explicit USD0.10 direct authority; records actual billing/monitoring readings or NO_OBSERVABLE, not fabricated zero-cost. Native token kept within authorized Cloud Shell process, never returned or exported. Exclusive local journal and reconciliation of existing owned channel, exact-channel rollback.",
+      "localNewChecks": {
+        "pass": 8,
+        "fail": 0,
+        "scope": "Retained artifact exact validation, economic guard acceptance, rejection of wrong budget/build count/estimate/approval/risk acknowledgment, baseline mismatch and duplicate local journal. No network, remote IAM, native execution or functional product tests."
+      },
+      "estimatedDirectUSDFor1000FullLoads": 0.028955018,
+      "buildsRequired": 0,
+      "actualCost": "NO_OBSERVABLE",
+      "risk": "Estimated budget not hard cap. No claim of quota remaining or billing guarantee."
+    },
+    "preview": {
+      "project": "cxorbia-backend-dev",
+      "site": "cxorbia-backend-dev",
+      "target": "cxorbia-dev",
+      "channel": "i3-d07-visual-20261209",
+      "artifactBytes": 193000,
+      "artifactSHA256": "ad1a65d85906108ad3af0c448305d8d06eb9f505a3f3d1c01eaa739f2c652c66",
+      "ttlHours": 24,
+      "maxReleases": 1,
+      "makeCredits": 0,
+      "published": false,
+      "url": null,
+      "version": null,
+      "state": "HOLD_NATIVE_CLOUD_SHELL_AUTHORIZATION_AND_EXECUTION_ACCESS"
+    },
+    "trigger": {
+      "id": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+      "adaptationAuthorityRetained": true,
+      "installed": false,
+      "reason": "Prefer existing authorized Owner direct route; runner effective permissions not accredited, do not install or launch merely because cost exception granted."
+    },
+    "classification": "ENVIRONMENT_FAILURE",
+    "changes": {
+      "controlReceiptOnly": true,
+      "localDirectEntry": 1,
+      "productSourceChanges": 0,
+      "triggerChanges": 0,
+      "newBuilds": 0,
+      "hostingReleases": 0,
+      "deploys": 0,
+      "iamChanges": 0,
+      "makeCredits": 0,
+      "incrementalDeploymentSpendUSD": 0
+    },
+    "next": "Direction only completes native Google Cloud Shell authorization prompt, then authorized Work/browser execution uses existing Cloud Shell session, retained package and direct entrypoint. Before any write reconcile canonical receipt and exact channel, verify existing active institutional account, effective permissions and baseline. Execute direct mode publish exactly once, recover CX_DIRECT_RECEIPT or CX_DIRECT_HOLD; if existing channel reconcile only. No new authorization of budget or preview, no trigger/runner grants, no rebuild D07 or prior tests. Persist actual returned URL/version/bytes/expiry and baseline; continue eligible I3 functional scope separately.",
+    "independentTracks": "ROLA GO LAB 85 prior + 10 new checks preserved; Make HOLD only affected real integration."
   }
 }
