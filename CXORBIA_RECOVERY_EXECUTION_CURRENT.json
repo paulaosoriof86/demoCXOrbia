@@ -30992,5 +30992,196 @@
       "afterEvidence": "Apply exact already-approved inline configuration + requireApproval, compare trigger readback, bind one PREFLIGHT_ONLY request with fresh CAS, launch only if no incremental cost proven. Then reconcile receipt and publish exact authorized channel once. Do not repeat diagnostic or prior local tests.",
       "ifNotPossible": "Keep HOLD limited to native publication; return concrete missing evidence or separate economic/IAM decision to competent authority, not assume authorization."
     }
+  },
+  "portTechOrd15DeliveryP0Return20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "checkpoint": "PORT-CK-CX-20261209-CONTINUIDAD-03",
+    "priorReturn": "portTechOrd15NativePublisherActivation20261209",
+    "scope": "Complementary Direction P0 mandate: integrate/correct/certify/publish/readback per coherent unit, not new recovery method; I3/Gates and I4 retained.",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "authority": "Existing trigger adaptation and visual preview ratified; no additional spend, IAM expansion, LIVE changes or production implied; prioritize independent eligible units; focal economic decision if US$0 not demonstrable.",
+    "predecessor": {
+      "head": "9c687bc252a2e0452dd79058142a44e2332eec35",
+      "tree": "437348bd854865b0125a35db95b81a09497827d3",
+      "controlBlob": "4fdc08adb5bb0d40d9d7df2f57258a0d69e4421b",
+      "fields": 817
+    },
+    "nativePublication": {
+      "state": "HOLD_EFFECTIVE_TRANSPORT_AND_ECONOMIC_ELIGIBILITY",
+      "preferred": "Direct Firebase REST with existing institutionally authorized principal, avoiding CD01 if possible",
+      "newEvidence": {
+        "project": "cxorbia-backend-dev",
+        "institutionalPrincipal": "user:aysseguros2009@gmail.com",
+        "projectPolicyVersion": 1,
+        "existingProjectRoles": [
+          {
+            "role": "roles/owner",
+            "conditional": false
+          }
+        ],
+        "roleDefinitionChecked": true,
+        "roleIncludes": [
+          "firebasehosting.sites.get",
+          "firebasehosting.sites.update",
+          "run.services.get",
+          "firebaserules.releases.list",
+          "cloudbuild.builds.list"
+        ],
+        "directRunnerProjectRoles": [],
+        "noProjectHostingAdminRoleBindingObserved": true,
+        "interpretation": "Existing Owner role definition includes required five permissions; effective access to actual resources and Hosting REST operation still must be tested under same principal. Direct roles absent for runner are not proof of denial."
+      },
+      "directTools": "No connected Firebase/Hosting/Cloud Shell action discovered in current chat. Official gcloud connector accepts native gcloud operations, not arbitrary REST/credential extraction. Existing browser/Work authorized Cloud Shell session if available is preferred for actual direct operation; no claim of Work execution.",
+      "trigger": {
+        "id": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+        "retainedAdapter": "libfile_735b76a64a6c819183ad7944d2356c2f",
+        "retainedLocalTests": 17,
+        "changeExecuted": false,
+        "reason": "Approved ACTIVACION_Y_ROLLBACK.md requires eligibility before activation; cost remains unproven; do not launch or change scope. No new general approval required."
+      },
+      "preview": {
+        "site": "cxorbia-backend-dev",
+        "target": "cxorbia-dev",
+        "channel": "i3-d07-visual-20261209",
+        "bytes": 193000,
+        "sha256": "ad1a65d85906108ad3af0c448305d8d06eb9f505a3f3d1c01eaa739f2c652c66",
+        "ttlHours": 24,
+        "maxReleases": 1,
+        "makeCredits": 0,
+        "published": false,
+        "url": null,
+        "version": null
+      },
+      "costDecision": {
+        "status": "PROPOSED_NOT_AUTHORIZED",
+        "rates": {
+          "cloudBuildDefaultE2Standard2USDPerMinute": 0.006,
+          "freeBuildMinutesPerBillingAccountMonthly": 2500,
+          "hostingOverageStorageUSDPerGB": 0.026,
+          "hostingOverageTransferUSDPerGB": 0.15
+        },
+        "assumptions": "2 eligible default-pool executions, timeout 180 seconds each; 193000-byte file, uncompressed full responses, decimal GB, excluding auxiliary charges/headers; no free quota assumed in illustrative overage scenario.",
+        "computeUpperForSpecified6MinutesUSD": 0.036,
+        "storageForOneFileIllustrativeUSD": 0.000005018,
+        "transfer1000FullLoadsUSD": 0.02895,
+        "combinedIllustrative1000LoadsUSD": 0.064955018,
+        "transfer10000FullLoadsUSD": 0.2895,
+        "combinedIllustrative10000LoadsUSD": 0.325505018,
+        "proposedPlannedOperationBudgetUSD": 0.1,
+        "notHardCap": true,
+        "actualZeroCost": "NO_OBSERVABLE",
+        "publicTrafficRisk": "24h TTL and one release limit operations, not public transfer volume; no defensible absolute total charge cap on Blaze without verified provider hard limit. Budget alerts do not cap usage. Do not change plan, billing, shared LIVE, rules or IAM.",
+        "controls": "Prefer direct REST zero builds, actual plan/usage read, exact channel and artifact, no rewrites, max one release, no duplicate, 24h expiry, inspect usage/early rollback exact channel if authorized; no assertion of hard spending cap. If Direction accepts nonzero estimate/risk, exact minimal cost guard adjustment required for CD01 because existing approved script requires verified zero; do not falsify evidence.",
+        "sourceURLs": [
+          "https://cloud.google.com/build/pricing",
+          "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+          "https://firebase.google.com/docs/projects/iam/permissions",
+          "https://firebase.google.com/docs/projects/iam/roles-predefined-product"
+        ]
+      },
+      "leastPrivilege": "Use existing authorized Owner only within exact operational scope; no role grants. If runner actually denied Hosting update, minimum predefined Hosting Admin grants project-level hosting rights including create/delete; not channel-only. Do not grant by inference; verify permissions and use already-authorized principal first. Runner's read guards need run.services.get, firebaserules.releases.list and cloudbuild.builds.list as applicable."
+    },
+    "cinepolis": {
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+      "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+      "newSourceChanges": 0,
+      "newServedContracts": 0,
+      "retainedA05A08": true,
+      "residual": "A01/A06/A07/A09 exact residuals, A02 dispositions, original 52 contracts and other Phase A modules not closed by local QA; no eligible production progressive unit evidenced without served cert, artifact and authorization; no new inventory.",
+      "devIntegrated": "HOLD_NATIVE_TRANSPORT_SCOPE_COST_ISOLATION; preserve image, no rebuild. Independent DEV units may proceed before synthetic preview when eligible; Make not universal."
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "newUnit": "D2/ART05 read-only planning and measurement review queue integrated additively into existing ORD14 office_consumer.py using exact ORD13 synthetic parent inputs",
+      "parentOrd14Sha256": "30e9d6b388b298abfc6ed6ebb12cc79e3d5fa190478b6e4fafc4f181e2b9b802",
+      "parentOrd13Sha256": "a5c6a98c03b258511dcca0e2c1f7b3a5464ea479f4953c9e8a859bc464cb546d",
+      "originalOwnerSha256": "8024dae01f1fe8f986ff7770067470f8f524a2825cea122b6815e14a5ffc3185",
+      "successorOwnerSha256": "809167abd2f34b88dd2435fd9ebe02ab2d0d503470fe653933fe654982ed2221",
+      "originalOwnerPrefixPreserved": true,
+      "sourceViewDigest": "d5efa50b27b90226d817a958434413e692758cc0a1726d162c4fc02f50d2b454",
+      "reviewQueueDigest": "598cd90542214e6a9909e6211009d0b061e2abc0d08c708c2e27e3eaf3820054",
+      "priorPassesRetained": 85,
+      "newLocalPass": 10,
+      "newLocalFail": 0,
+      "priorTestsRerun": 0,
+      "taskCount": 7,
+      "proposedAssignments": 6,
+      "assignmentGaps": 1,
+      "measurementReviews": 7,
+      "seatPlanReviews": 4,
+      "newTasks": 0,
+      "countries": [
+        {
+          "country": "GT",
+          "strategy": "A",
+          "proposed": 2,
+          "gaps": 0,
+          "reviews": 2
+        },
+        {
+          "country": "HN",
+          "strategy": "A",
+          "proposed": 1,
+          "gaps": 0,
+          "reviews": 1
+        },
+        {
+          "country": "NI",
+          "strategy": "B",
+          "proposed": 2,
+          "gaps": 0,
+          "reviews": 2
+        },
+        {
+          "country": "SV",
+          "strategy": "C",
+          "proposed": 1,
+          "gaps": 1,
+          "reviews": 2
+        }
+      ],
+      "custody": {
+        "name": "ROLA_ORD15_REVIEW_QUEUE_DELTA.zip",
+        "libraryFileId": "libfile_83b57db593dc819194d70fe786e2992d",
+        "fileId": "file_000000009ab082128c979a0f6470007e",
+        "bytes": 24491,
+        "sha256": "20d5be1a723ff654f3f74321667838b4046c90cd9ddf238647e3977a0e7c99b2",
+        "manifestSha256": "851139c541c2a4c92e94da27832773e68a81309988e6513b4ecc7b1391827eff",
+        "verifiedEntries": 15,
+        "crc": "PASS"
+      },
+      "limitations": "Synthetic LAB only, no actual ART05 UI, no HR data read, no real execution or financial state mutation, no new Office. Preserve current country locators. New queue is local candidate, not product-served or production.",
+      "ownerCoordination": {
+        "authority": "T&A owner",
+        "sourceMessage": "1a232190d4f0f496",
+        "request": "Confirm current exact drive item/revision and scoped read-only grants for four December workbooks and Dic-26/Status tabs using existing HR resolver; return metadata only and country scope, no duplicate HR or rows in public evidence.",
+        "dispatch": "Requirement recorded in existing canonical control; no external or cross-chat communication claimed."
+      },
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO"
+    },
+    "changes": {
+      "controlReceiptOnly": true,
+      "localRolaOwnerDelta": 1,
+      "productSourceChanges": 0,
+      "newBuilds": 0,
+      "triggerChanges": 0,
+      "deploys": 0,
+      "hostingReleases": 0,
+      "iamChanges": 0,
+      "providerWrites": 0,
+      "makeCredits": 0,
+      "incrementalDeploymentSpendUSD": 0
+    },
+    "next": "Use existing authenticated institutional native Firebase REST session for read-only effective permission, plan/quota, baseline and channel precheck. If cost-zero eligible, publish exactly one already-authorized preview or independent integrated DEV eligible first. Otherwise Direction economic decision on planned USD0.10 and residual non-hard-capped public egress; no grant or spend by inference. No repeat diagnostics, no new CD01, no global audit. Continue ROLA with T&A exact metadata and actual original ART05 binding when available."
   }
 }
