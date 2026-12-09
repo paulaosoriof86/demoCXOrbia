@@ -30169,5 +30169,159 @@
     },
     "executionRoute": "Chat direct owner. Work unavailable per Direction; interactive-only residuals stay scoped. No new environment, writer or CD01 universal.",
     "next": "Continue independent ROLA LAB vertical unit, exact identity scope evidence; keep release protected."
+  },
+  "portTechOrderReturn2026120912": {
+    "order": "PORT-ORD-CX-20261209-12",
+    "date": "2026-12-09",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "imageDigest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "publisher": "vrm154-156-dev-materialization",
+    "A": {
+      "scope": "Make direct organization-scoped API token alternative; original supervisor reused; local control-only candidate, not wired or deployed",
+      "status": "HOLD_AUTH_FAILURE",
+      "originalNativeBlob": "68a34a678eae90167d1a3bf9315cb079f62b5fce",
+      "candidateNativeBlob": "d2bafacf041cd1d8a6a15c23a3588e4ba265ae3b",
+      "patchSha256": "0f9af785f0b9b1b4e7ed0f8edd1a7d4b4483bb5b2d75c7fa10f5bcef7f940b4a",
+      "nativeNodePass": 34,
+      "fail": 0,
+      "command": "node --test candidate/tools/qa/direct-pat.test.mjs",
+      "evidence": {
+        "library": "libfile_0184226e759c819185b42a39aecc7063",
+        "file": "file_00000000de08821284d133bea7f558cb",
+        "name": "CXORBIA_D07_PAT_FOCAL_ORD12.zip",
+        "bytes": 22951,
+        "sha256": "b2246ee5eef444c0dba0974b98b78b330581bdc3a409dcb3e3bd8f6a87d7f0ed",
+        "manifestEntries": 7
+      },
+      "verified": "Actual RSA/AES recipient envelope, original supervisor stop/drain and lost session paths; provider calls simulated; validates issuer, org, scopes, source, reader/writer/build, <=5min deposit and <=60min expiry; exact original rollback",
+      "blockers": [
+        "No independently authorized issuer revocation path evidenced for organization-scoped PAT; Make connector has no applicable user token revoke action",
+        "Minimum actual provider token expiry not evidenced",
+        "Google runner and Python receipt consumer still require focal integration and live proof"
+      ],
+      "next": "Prove authorized independent issuer revocation and actual expiration, or submit equivalent expiry/no-reader alternative for competent approval only after demonstrating containment. No token issuance, no IAM changes or DEV window until eligibility. Preserve original OAuth request lineage.",
+      "publication": false
+    },
+    "B": {
+      "scope": "Cinepolis focal contract closure; historical binding plus isolated exact D07 source execution; not served acceptance",
+      "A02": {
+        "acceptanceBindingSha256": "9aabb91a4e0f524084d6ee367c281d7478f62245554afce5506f5f980029c2da",
+        "historical": [
+          {
+            "run": 42154007096,
+            "blob": "f55f525edaa2a1db8287139ae68dbc4d533965c3",
+            "rootCanonical": 239,
+            "mapped": 773,
+            "expected": 773,
+            "conflicts": 0
+          },
+          {
+            "run": 42150462459,
+            "blob": "7e6d1a0a9f4dbd7f0f2cb907851ee24991fc255d",
+            "historicalPass": 20,
+            "cohort": "83/83 + 2"
+          },
+          {
+            "blob": "78d2046250f389da09afad16e5246920539882a4",
+            "independentReadback": 42135680776
+          }
+        ],
+        "cohortEvidence": {
+          "blob": "68bec3a9159d16dada0e90958117acbd731ae999",
+          "pairs": 139,
+          "approvedGroups": 83
+        },
+        "status": "HISTORICAL_EVIDENCE_BOUND_PARTIAL",
+        "residual": "19 original group dispositions individually not observable; exact book not found in current authorized Library search. Historical numbers not repeated or promoted."
+      },
+      "A04": {
+        "acceptanceBindingSha256": "c785bb78936ebcae96988556e6fa152b7cd83fce3fc5477bf37a6a6705f12dca",
+        "historicalRun": 39031675862,
+        "historicalReceiptBlob": "4689bcf19ee04af83ef23ab7a054da6f4a90814b",
+        "sourceBlob": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
+        "status": "SOURCE_QA_ISOLATED_PASS",
+        "runner": "V8 exact sessionProfile/countryCode excerpts with synthetic str/arr/clone shims",
+        "pass": 10,
+        "fail": 0,
+        "cases": [
+          "chain/HR country priority",
+          "cycle",
+          "foreign tenant",
+          "conflicting IDs",
+          "homonym not matched",
+          "legacy exact country",
+          "duplicate principal",
+          "non-shopper",
+          "invalid country",
+          "empty link"
+        ],
+        "residual": "All three A04 owners differ from historical run; D07 bridge differs from served predecessor; served principal/HR revision acceptance required."
+      },
+      "A05": {
+        "acceptanceBindingSha256": "a3dc7bc794a08310c1b89da0bf3f4319df0fc3f8e1fc029466885b7107b0a0e2",
+        "testBlob": "4deb1401a8e2fc4da817d62f08e1e6590359b206",
+        "ownerBlobs": {
+          "inplace": "71b0eb41bc3522d1a41753c4fd761312b64c8a99",
+          "bridge": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
+          "c6": "c97ffc18a2040a377e3ab5906071904d7bc5a166",
+          "watcher": "0baa2dea4bad22a58edafea292baebde3b667e2c"
+        },
+        "runner": "V8 original test callbacks via limited test/assert/fs/vm shims, not native Node TAP",
+        "originalCasesPass": 15,
+        "additionalGuardPass": 9,
+        "fail": 0,
+        "initialEnvironmentFailure": "structuredClone not defined; JSON-clone shim corrected",
+        "status": "SOURCE_QA_ISOLATED_PASS",
+        "cases": "candidate/no publish, session/revision guard, atomic ready, refresh readback, watcher same revision, VRM134 325ms/2000ms polls, duplicate and passive events, active reconcile, auth/dependency blocks, applied readiness, VRM364 shell retention and single release; generation guard: same session, UID, role, shopper, tenant, project, profile, membership, auth revoked",
+        "residual": "Native test and served E2E exact principal switch/refresh with independent HR revision required."
+      },
+      "newIsolatedPass": 34,
+      "newIsolatedFail": 0,
+      "providerWrites": 0,
+      "fullContractClosures": 0,
+      "next": "A02 recover individual dispositions; A04/A05 preserve QA and prove served E2E with same revision; remaining served contract units follow canonical plan."
+    },
+    "C": {
+      "scope": "ROLA vertical LAB extension with synthetic sources, exact existing R02+H09 engine files and CX project resolver",
+      "state": "GO_LAB",
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "resolverBlob": "95ba739c314af820c514267374f47c965e96db6f",
+      "projectionPass": 13,
+      "verticalPass": 22,
+      "fail": 0,
+      "nativeStages": 8,
+      "localBrowserCaptures": 2,
+      "visits": 5,
+      "roomDayObligations": 4,
+      "complete": 1,
+      "incomplete": 3,
+      "countryResults": {
+        "GT": "INCOMPLETE missing one function",
+        "HN": "COMPLETE revised schedule",
+        "NI": "INCOMPLETE no verified plan",
+        "SV": "INCOMPLETE no verified plan"
+      },
+      "evidence": {
+        "name": "ROLA_LAB_VERTICAL_20261209_ORD12.zip",
+        "library": "libfile_1faa8f722f848191b5aeea77ae2f16f1",
+        "file": "file_0000000091148212b29fc8aa77f7bc3a",
+        "bytes": 126304,
+        "sha256": "804896740783cec3e9f31990bef7b4902b72100c324ab0e681b1037c79c96d6b",
+        "manifestEntries": 21
+      },
+      "limitations": "Logical clock; real local loopback browser captures; no real exhibitors, production data, finance transactions or external writes. Initial VM realm comparison failure fixed in projection adapter.",
+      "next": "Focal integrate Mi Oficina/profiles and B/C strategies; preserve same core and authorized LAB gate."
+    },
+    "changes": "Control evidence only; no product, provider, Make, credentials, IAM, budget, deploy or production writes",
+    "authorization": "No new authorization exercised; I4 specific approval after I3 GO. Direct credential issuance and any policy-equivalence substitution require competent authority."
   }
 }
