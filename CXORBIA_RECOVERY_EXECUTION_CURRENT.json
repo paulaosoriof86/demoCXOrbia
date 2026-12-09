@@ -31287,5 +31287,185 @@
     },
     "next": "Direction only completes native Google Cloud Shell authorization prompt, then authorized Work/browser execution uses existing Cloud Shell session, retained package and direct entrypoint. Before any write reconcile canonical receipt and exact channel, verify existing active institutional account, effective permissions and baseline. Execute direct mode publish exactly once, recover CX_DIRECT_RECEIPT or CX_DIRECT_HOLD; if existing channel reconcile only. No new authorization of budget or preview, no trigger/runner grants, no rebuild D07 or prior tests. Persist actual returned URL/version/bytes/expiry and baseline; continue eligible I3 functional scope separately.",
     "independentTracks": "ROLA GO LAB 85 prior + 10 new checks preserved; Make HOLD only affected real integration."
+  },
+  "portTechOrd15NoWorkExecutionReturn20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "returnId": "PORT-CX-RET-20261209-15-NO-WORK-01",
+    "priorReturn": "portTechOrd15D07EconomicAuthorizationDirect20261209",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "authority": "Direction rectifies: Work unavailable, no Work dependency or routine manual execution for Paula. Preserve direct preview and trigger adaptation authority; USD0.10 estimated budget solely first D07 visual publication/readback; no automatic new builds, IAM, LIVE, production, real HR writes or new infrastructure.",
+    "predecessor": {
+      "head": "8bbee0fb259421b0fbc3d50793a55113478c1d4a",
+      "tree": "de86ec167aa962bc804f5521c298a92ec6dc0943",
+      "blob": "365c57031dd3f72d5300d063f20b83cddee72915",
+      "fields": 819
+    },
+    "rectorEvidence": {
+      "readMasterAndChannel": true,
+      "refs": [
+        "PORT-DEC-20261209-E02-ENTREGA-FEDERADA-01",
+        "PORT-TRANS-20261209-E02-MCP-NATIVO-01",
+        "PORT-TRANS-20261209-E02-NATIVE-HOSTING-03",
+        "PORT-TRANS-20261209-E02-CX-HOSTING-03",
+        "PORT-TRANS-20261209-E02-CX-TRANSPORT-04",
+        "PORT-TRANS-20261209-E02-ACCESO04-ENTREGA-05"
+      ],
+      "newFacts": "C6 existing deploy request explicitly excludes Hosting/provider operations; do not invoke. Historical workflow auth uses existing credentials_json secret reference, not proven WIF; recent Actions failures without causal change, no replay. Exact original staging already verified; do not prepare another artifact. Central V2 remains bounded and no CX publication admitted."
+    },
+    "publication": {
+      "classification": "ENVIRONMENT_FAILURE",
+      "state": "HOLD_NO_AUTHORIZED_EXECUTION_TRANSPORT",
+      "direct": {
+        "principal": "Existing institutionally authorized Owner on cxorbia-backend-dev",
+        "scriptLibraryId": "libfile_705dfef6d158819187ce4d88d9d7c85b",
+        "scriptSha256": "e527c6d8a21401f58c788e22f9c8e1dbe6fab4a32274455c3ce59b38c491f7ac",
+        "packageLibraryId": "libfile_735b76a64a6c819183ad7944d2356c2f",
+        "testsPreserved": 25,
+        "availableActions": "Browser read only; official gcloud connector supports allowed native commands, no direct authenticated Hosting operation exposed; Firebase official integration not connected per rector; no Work. Do not ask native Cloud Shell consent while terminal execution unavailable.",
+        "effectiveHostingPermission": "NO_OBSERVABLE",
+        "channelReconciliation": "NO_OBSERVABLE; must resolve exact channel state before any write"
+      },
+      "cd01": {
+        "id": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+        "state": "HOLD_EFFECTIVE_PERMISSIONS_AND_SEPARATE_BUILD_COST_AUTHORITY",
+        "reason": "No causal change from prior receipt. Existing adapted package remains authorized conditional; no runner grants or build expense inferred from USD0.10 direct preview scope; no activation or build."
+      },
+      "E02": {
+        "actualQueueRead": {
+          "status": "OK",
+          "configured": true,
+          "admitted": 0,
+          "onlyEntry": "e02-v2-rollback-proof",
+          "entryStatus": "NOT_ELIGIBLE",
+          "callerIdentity": "NOT_ASSERTED"
+        },
+        "state": "NO_CX_ADMISSION",
+        "requestToAuthority": "Provide one existing authenticated bounded execution capability in ordinary Chat for CX direct Firebase Hosting REST/CLI or an already compatible existing native publisher; do not add a universal prerequisite, bypass policy, expose credentials or create new server/runner. Exact operation: verify effective existing identity access, quotas/cost conditions, channel nonexistence or reconcile prior receipt, baseline LIVE/Run/rules/Auth/PROD and rollback authority; publish once using original 193000-byte SHA256 ad1a65d85906108ad3af0c448305d8d06eb9f505a3f3d1c01eaa739f2c652c66 to site cxorbia-backend-dev/target cxorbia-dev/channel i3-d07-visual-20261209 TTL 24h, no authorized domain change, return URL/version/release/bytes/expiry/unchanged baselines and receipt. If native CD01 instead, establish exact effective runner permissions and separately authorize necessary build cost; do not request new preview or economic authority for direct operation."
+      },
+      "previewPublished": false,
+      "url": null,
+      "version": null,
+      "newBuilds": 0,
+      "triggerChanges": 0,
+      "iamChanges": 0,
+      "liveChanges": 0,
+      "makeCredits": 0,
+      "newDeploymentSpendUSD": 0
+    },
+    "cinepolis": {
+      "descriptorBlob": "93dfc089f98e99ff2c67486d7e8a616acf80ebd6",
+      "ledger": {
+        "path": "CXORBIA_I3_CANONICAL_CUMULATIVE_FINDINGS_LEDGER_FULL_V765_2026-11-27.json",
+        "blob": "094540e7be14e63047b5f1bed5b301dbd1115478"
+      },
+      "matrix": {
+        "path": "RECOVERY-I3-MODULE-TRUTH-MATRIX-20261127-V438.json",
+        "blob": "17bef877b5511a0fa47c92c1dad233bcd0be8676"
+      },
+      "predecessorServed": {
+        "source": "72874c08560addf5d0bc4a23573d65ce86481c95",
+        "hostingVersion": "e9a216661b686246",
+        "runtimeRevision": "cxorbia-live-hr-dev-00395-lnc",
+        "runtimeDigest": "sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+        "verifiedAssetCountHistorical": 50,
+        "scope": "Existing receipt, not fresh live readback or D07."
+      },
+      "D07": {
+        "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+        "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+        "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+        "ahead": 19,
+        "behind": 0,
+        "totalChangedPaths": 82,
+        "allowedFunctionalPaths": 30,
+        "actualRelevantPaths": 30,
+        "missingAllowedPaths": 0,
+        "extraRelevantPaths": 0,
+        "scope": "All observed app, non-test backend runtime, rules paths exactly equal approved pendingDevSuccessor list. Other paths not promoted by this comparison.",
+        "state": "COMPOSED_SOURCE_PENDING_DEV",
+        "newSourceChanges": 0
+      },
+      "reuse": {
+        "matrixMatch6": true,
+        "fiveDomainsDirectOwnersUnchanged": [
+          "benefits",
+          "historical",
+          "identity-membership-roll-forward",
+          "reports-admin-shopper",
+          "tenant-admin-config-branding"
+        ],
+        "oneDirectOwnerChanged": {
+          "domain": "phase-a-supporting-core",
+          "path": "backend/runtime/hr-live-service/Dockerfile"
+        },
+        "interpretation": "Direct path invariance supports retaining historical evidence in its scope; not full dependency or new served certification. Check Dockerfile and shared runtime regressions only where causal."
+      },
+      "remaining": "Original 52 contracts and residual A01/A06/A07/A09, A02 dispositions NO_OBSERVABLE, visits, HR, assignment, applications, finance, certifications/Academy, portal and other original scoped clauses. Preserve A05/A08; no universal Make gate. D07 integrated eligibility separate from synthetic preview, pending exact isolation/scope/cost/native transport.",
+      "newServedCertifications": 0,
+      "newProductiveUnits": 0
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "prior85And10Retained": true,
+      "officeAdapterTasks": 7,
+      "source": "Original December email Gmail 1a232190d4f0f496; exact links from ANEXO D in existing ROLA handoff; metadata-only Graph read, no workbook contents, writes, shares or grant changes.",
+      "metadataChecks": {
+        "GT": {
+          "versionList": "HTTP403_ACCESS_DENIED",
+          "requestId": "7aa88e0c-0a1a-496d-8ac8-0862b5f2f615"
+        },
+        "HN": {
+          "versionList": "PASS",
+          "versionsReturned": 101,
+          "firstReturnedVersion": "101.0",
+          "firstReturnedSizeBytes": 200753,
+          "nextReturnedVersion": "100.0",
+          "permissionsList": "PASS",
+          "permissionEntriesReturned": 12,
+          "anonymousEditLinkEntryObserved": true,
+          "scope": "Metadata accessible; current actual workbook revision and effective named-principal read-only grant and Dic-26/Status access not established."
+        },
+        "SV": {
+          "versionList": "HTTP403_ACCESS_DENIED",
+          "requestId": "abfa500a-8765-4703-9cf9-4f0f8cf7cbb6"
+        },
+        "NI": {
+          "versionList": "HTTP403_ACCESS_DENIED",
+          "requestId": "655996b9-a007-44a2-9d2e-591b010c71de"
+        }
+      },
+      "interpretation": "403 provider message link no longer exists OR principal lacks permission. Do not infer deletion or missing workbook. Honduras metadata access is not authorization to edit or confirmation of HR contents. Do not expose sharing URLs or change anonymous edit link.",
+      "authorityTandARequest": "Confirm exact current drive/item identity and revision per country; GT/NI/SV verify existing source links or scoped access for authorized integration principal, HN confirm version and named read-only grant and review anonymous edit link intended use. Return metadata and authorized Dic-26/Status scope via existing T&A authority; no source duplicates or grant mutation by CX.",
+      "newFunctionalChanges": 0,
+      "newFunctionalTests": 0,
+      "realRowsRead": 0,
+      "realWrites": 0,
+      "production": "NO_GO",
+      "exhibitors": "HOLD",
+      "cloud": "HOLD"
+    },
+    "officialChannel": {
+      "state": "RETURN_PREPARED_CANONICAL",
+      "nativeDocsRevisionRead": "HTTP429_RESOURCE_EXHAUSTED",
+      "writeAttempted": false,
+      "reason": "Guarded append not safe without revision; preserve canonical return and reconcile once after transient quota if available. No claim of notified parties."
+    },
+    "changes": {
+      "controlOnly": true,
+      "productSourceChanges": 0,
+      "newBuilds": 0,
+      "deploys": 0,
+      "hostingReleases": 0,
+      "iamChanges": 0,
+      "makeCredits": 0,
+      "newDeploymentSpendUSD": 0
+    },
+    "next": "PORT_TECH CX/E02 resolve exact missing bounded authenticated Hosting execution, not a new general diagnosis. No Work, no user shell commands, no repeated approvals. Reconcile channel before release. On first eligible actual native route use exact retained artifact and one release/readback; pursue independently eligible D07 integrated when scope and isolation proven. T&A return exact access metadata; no repeat searches or previous tests."
   }
 }
