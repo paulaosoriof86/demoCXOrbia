@@ -32243,5 +32243,249 @@
       "newServedContractClosures": 0,
       "newDeploymentSpendUSD": 0
     }
+  },
+  "portTechOrd15SecondaryUxIntegratedDevReturn20261209": {
+    "dateGuatemala": "2026-12-09",
+    "returnId": "PORT-CX-RET-20261209-15-INTEGRATED-DEV-UX-SECONDARY-07",
+    "order": "PORT-ORD-CX-20261209-15 plus Direction P0 integrated DEV and promotion of Mi Oficina",
+    "iteration": "I3",
+    "state": "HOLD",
+    "c3": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "i4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "predecessor": {
+      "head": "7e41caddd929fe425fd6976da4693b4e81a8c0ed",
+      "blob": "08188f6b8504ee8baeff3923bb4c2ace9e8edf78",
+      "fields": 825,
+      "previousReturn": "PORT-CX-RET-20261209-15-PUBLISHED-PREVIEW-ART05-UX-06",
+      "independentAcceptance": "PORT_TECH CX confirmed parent, 825 fields and existence of single existing E02 request 19"
+    },
+    "sources": {
+      "projectAuthorities": "Original 5 Recovery documents and plan freeze V1.1 read from exact Project files; no reinterpretation or new gates",
+      "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+      "tree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+      "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+      "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+      "descriptor": {
+        "path": "CXORBIA_I3_CANONICAL_CANDIDATE_DESCRIPTOR_2026-09-24.json",
+        "blob": "93dfc089f98e99ff2c67486d7e8a616acf80ebd6",
+        "status": "HOLD_I3_GTHN_PENDING_DEV",
+        "economicState": "HOLD",
+        "activeBlocker": "AUTH_FAILURE_INDEPENDENT_READER_CUSTODY_AND_PROVIDER_STOP_UNVERIFIED"
+      },
+      "pairedAuthority": {
+        "path": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+        "blob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+        "sha256": "adb45947806feffbc501d23c85b354708f5428db2a56ae0a4686c0d50644d92c",
+        "job": "vrm154-156-dev-materialization",
+        "launchTag": "cxorbia-e10-pair-50dbfaefe8fb-6044752b-a1",
+        "serviceAccount": "87461567267-compute@developer.gserviceaccount.com",
+        "project": "cxorbia-backend-dev",
+        "rulesSha256": "f7443d8adb0c54a26f2b82ac6a2d84a3c99a667bd66a8fad694e9677c6bf004b",
+        "predecessorRuleset": "25cb3df2-fa16-4804-9124-38d0a8fac057"
+      }
+    },
+    "e02": {
+      "request": "PORT-CX-E02-INTEGRATED-DEV-20261209-19",
+      "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+      "readback": "Exact existing paragraph retrieved; no duplicate request sent. Master recent cursor still GI focus and CX bridge conditional; no material CX acceptance observed.",
+      "queue": {
+        "configured": true,
+        "admitted": 0,
+        "callerIdentity": "NOT_ASSERTED",
+        "nativeGateRequired": true,
+        "observedOnlyEntry": "e02-v2-rollback-proof NOT_ELIGIBLE"
+      },
+      "profile": {
+        "product": "Gravicentra Insurance",
+        "publicationEnabled": false,
+        "otherProducts": "OWNER_ADMISSION_REQUIRED"
+      },
+      "cause": "Existing MCP exposes only already-admitted bounded jobs, not admission administrative write or arbitrary execution. Queue does not count installed profiles; no eligible CX approval observed. Original paired executor is Google Cloud Build, not automatically a Cloud Run Job.",
+      "state": "HOLD_OWNER_NATIVE_GATE_AND_ADMIN_ADMISSION",
+      "next": "E02/authorized administrator acknowledges existing request19 and enables compatible original native execution after physical supervisor gate; no repeat 403 or new request/handoff, no broad IAM, no routine manual operation, no bridge use until genuinely eligible."
+    },
+    "pairedWindow": {
+      "state": "HOLD",
+      "classification": "AUTH_FAILURE",
+      "A_supervisor": {
+        "nativeOwner": "tools/qa/cxorbia-i3-reader-stop-native.mjs",
+        "blob": "68a34a678eae90167d1a3bf9315cb079f62b5fce",
+        "googleOwner": "tools/qa/cxorbia-i3-reader-stop-google.mjs",
+        "googleBlob": "8e42f19804dd3166d56bde99f36920159f129fc2",
+        "historicalReceipt": "docs/checkpoints/CXORBIA_I3_NATIVE_READER_STOP_CONTROL_20261128.json",
+        "receiptBlob": "435b24b776d409e44951a76dc5dc65a4fc0116c8",
+        "retained": "Original native local verification 31 Node + 14 Python; subsequent exact D07 binding and 34 focal PAT local checks preserved, not rerun. Independent closure, revocation checks and generation-pinned journal exist in source. No physical supervisor build ID, arm or independent closure receipt observed.",
+        "required": "Existing two-step recovery definition under original authority, verify actual armed native execution independent of publisher and browser; no rebuilding product."
+      },
+      "B_revocation": {
+        "state": "AUTH_FAILURE_EXTERNAL_ISSUER_DEPENDENCY",
+        "existing": "Make OAuth registration ACK 28 Nov; approval and usable issuer credentials not observed; original review date 11 Dec, no duplicate registration. Native revokeRecoveryOAuth checks refresh invalid_grant and access HTTP401. Direct PAT alternate preserved but no issuer revoke path/actual expiry evidence.",
+        "next": "Obtain actual issuer response and approved client/revocation semantics; use original scoped native supervisor; no nominal TTL or live token issuance in Chat."
+      },
+      "C_admission": {
+        "source": "backend/runtime/hr-live-service/hr-read-admission.mjs",
+        "blob": "050a92ad6ef12e2409ccb23fc2072f471478d0ad",
+        "publisher": "tools/qa/cxorbia-i3-paired-google.py",
+        "publisherBlob": "4a596d2d102b988e162798a4b8d9025856a6eaf6",
+        "physicalMake": {
+          "organizationId": 4090072,
+          "teamId": 1975919,
+          "reader": {
+            "id": 10200465,
+            "active": false,
+            "incomplete": 0
+          },
+          "writer": {
+            "id": 10199316,
+            "active": true,
+            "incomplete": 0
+          },
+          "historyFrom": "2026-12-09T06:00:00Z",
+          "readerObservedRuns": 0,
+          "writerObservedRuns": 0,
+          "moreRunsReported": false,
+          "activeTeamCount": 12,
+          "activeListComplete": true,
+          "activeIncompleteTotal": 0,
+          "insuranceActiveIds": [
+            10196136,
+            10221181
+          ],
+          "newSharedActiveComparedWithHistoricalEight": [
+            10250051,
+            10295044,
+            10295002,
+            10253587
+          ],
+          "scope": "Direct Make connector scenario metadata and history; no execution payloads or mutations. No proof of native queue drainage or Firestore admission document state."
+        },
+        "required": "Writer remains active, do not stop before supervisor ready. Original closeAndReadBack, five run-bound tickets, Firestore one-way close latch and GCS stage receipts must be witnessed natively. Reader already inactive is not sufficient."
+      },
+      "D_preflight": {
+        "physicalMake": {
+          "unusedCenticredits": "90300",
+          "autoPurchasingActivated": false,
+          "autoPurchaseInProgress": false,
+          "orgPaused": false,
+          "orgActiveScenarios": 12,
+          "baseRequiredCredits": 392,
+          "baseHeadroomCredits": 511,
+          "sharedDebitsNotYetFullyBounded": true
+        },
+        "cloud": "No new 403 request; previous official connector Run describe failed 403 transport, live image/traffic/rules/gate/exclusion observations not refreshed. Historic receipt preserved. Funding partial, no certified current opening window.",
+        "guard": "Publisher requires exact recoveryAuthority, economic READY, independent WORKING recovery build different from publication run, exact five grants, run-bound worker and generation-pinned stage receipts no older than 90s. Never fabricate READY."
+      },
+      "E_execution": {
+        "jobDispatched": false,
+        "buildId": null,
+        "newIntegratedDevUrl": null,
+        "receipt": null,
+        "newE2e": 0,
+        "next": "Run original job only after A-D physical requirements satisfied; consume one existing authority, protect limits 15min/60min, 90+100+202 plus additional shared cover, compute recovery USD0.18, preserve Insurance."
+      }
+    },
+    "alternative": {
+      "A": "Original paired authority remains valid for exact image; blocked by independent physical supervisor/issuer and execution interface, not by ORD15 or UI.",
+      "B": {
+        "scope": "E10 import of internal HR project, using original native authenticated Firebase and Firestore loopback mechanism with synthetic data, no external reader",
+        "newEvidence": {
+          "serverBlob": "34f7f53da6854d6e7f779b4cea6b671720db85d9",
+          "specialDispatch": "import.visits.dry_run / commit / read use ensureAdmin and operationalPolicy directly; do not start Excel/Make snapshot read. Other runtime routes include mailbox, legal, certification and general commands; closed reader grant is not global egress isolation.",
+          "priorNative": {
+            "path": "docs/checkpoints/CXORBIA_I3_E10_FEEA0C34_AND_E08_SEPTEMBER_20261126.json",
+            "blob": "e0ecb4bb83a53921cc64ad8f4355bfbad16e8819",
+            "source": "feea0c340bb0054ac067e9497748702e22599bf2",
+            "run": "2f54ef2415ac49b2b08d7e4881bb4e30",
+            "dryRunWrites": 0,
+            "transactionWrites": 6,
+            "newVisits": 1,
+            "secondSessionReadback": true,
+            "replayWrites": 0,
+            "cleanupVerified": true,
+            "makeCredits": 0,
+            "served": false
+          }
+        },
+        "state": "POTENTIAL_INDEPENDENT_FUNCTIONAL_UNIT_NOT_ADMITTED",
+        "limits": "Not a new served acceptance, not proof exact D07 has same live isolation; historical native receipt at different source. Firebase Hosting rewrites to shared service, so zero-traffic tag alone cannot isolate D07. Need exact existing authorized synthetic tenant/project/account, endpoint-bound admission, egress and DB scope, compatible rules/rollback and operator access. No new job or broad IAM; no generic authorization request without exact target/gate.",
+        "next": "Recover original E10 native receipt/entrypoint and valid exact synthetic scope from accepted records; prioritize independently eligible E10 paired UI and real backend only when native gate and actual isolation demonstrated, else original paired window. No alternate publication of frontend."
+      }
+    },
+    "ux": {
+      "state": "GO_LAB_DIRECTION_ACCEPTED",
+      "baseline": "3afadf2181e41984fd2ee932a8f7c4a14ba5c907a01f3809812fc6a02e016983",
+      "successor": {
+        "name": "CX_OFICINA_ART05_ROLA_PREMIUM_SECONDARY_20261209.html",
+        "libraryFileId": "libfile_17c78beb2a3881919de30efda85dbbd5",
+        "fileId": "file_000000004eec821283d23ffcd93f506c",
+        "bytes": 3128681,
+        "sha256": "b87107d9cf445ef97a6241ad42901278b80308f57db2def88ca6c06cc1cb069a",
+        "readback": "Exact binary equality from Library, exactly one additive CSS and JS block each, removal yields exact predecessor"
+      },
+      "evidence": {
+        "libraryFileId": "libfile_8c01b06b14048191936200d503fc044c",
+        "fileId": "file_000000007ef482129ef9e260a02a80ac",
+        "bytes": 804846,
+        "sha256": "925d84f85387a5326cf1a6364214fe7a88f1366452f35fe20df9e71e1bbb7757",
+        "manifestSha256": "35b8cd07e61e50f5a77278ef4afeac3b8de4143eb83966fc06f1038772dd0acd",
+        "manifestEntriesVerified": 25,
+        "crc": "PASS",
+        "libraryByteEqual": true,
+        "actionsReceipt": "503694b83e9291ee22084fa1604ae53872cabdcb9b3e94660afc2ccb606bb072",
+        "scopeReceipt": "b1dedce48023eb9442778b96b993305eac36f73f4c21211fb2173bab4d6a9980",
+        "routeReceipt": "30790e4011324bbd93c41961abc7383a25032eedc61de5c970558dbf31a91458"
+      },
+      "tests": {
+        "preservedRolaLab": 131,
+        "preservedUx": 24,
+        "newActionsPass": 17,
+        "newScopePass": 10,
+        "failFinal": 0,
+        "representativeRoutes": 34,
+        "tableRoutes": 10,
+        "emptySimulationRoutes": 24,
+        "resolutions": 6,
+        "contrastPairs": 8,
+        "minContrastRatio": 5.43,
+        "firstMonolithicRun": "Interrupted by timeout; final three focal suites completed",
+        "newRerunsThisCut": 0,
+        "noNewExternalCallsInSuite": true,
+        "noProductAuthOrProviderCertification": true
+      },
+      "officeIntegration": {
+        "state": "HOLD_NATIVE_PRODUCT_INTEGRATION",
+        "authority": "Original CX_OFICINA_HO_GRAVICENTRA_CX_PRODUCTO_20261126(5).md Library libfile_9476241cf49c819181fe99323ee6820a, ART04 decision 28 Nov: new integrated first module for enabled users, no replacement of Mi Dia or existing routes; initial flag OFF by tenant/role, rollback flag OFF. Prior handoff contrasts already-exists capabilities and assigns renderer as authorized DTO/event consumer, actions via existing owners.",
+        "decision": "Preserve native routing/role context and existing commands/providers; do not add separate task store, do not execute simulated characters. No served route or actual backend task integration proven. No new design-only successor."
+      }
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "newFunctionalExecution": 0,
+      "retained": "131 LAB, 25 profiles, seven tasks, monthly cutoff, original sources and 224 IDs; T&A specific Honduras read authority still pending",
+      "next": "Retain Graph readBinding; no HR real read or unauthorized country access. Promote Office after legitimate native auth/command/persistence binding."
+    },
+    "direct": {
+      "state": "PUBLISHED_AND_SERVED_INTEGRAL_CERTIFICATION_HOLD",
+      "release": "1796874367149000",
+      "version": "70d6b6de3291c388",
+      "reason": "Reserved resource content verification still pending; prior exact inventory and served bytes retained, no repeat or modification."
+    },
+    "changes": {
+      "newIntegratedDeployments": 0,
+      "newCloudBuilds": 0,
+      "newHostingReleases": 0,
+      "newProviderWrites": 0,
+      "newIamChanges": 0,
+      "newMakeExecutions": 0,
+      "newMcpExecutions": 0,
+      "newManualInterventions": 0,
+      "newProductSourceChanges": 0,
+      "newUxLabTestsThisCut": 0,
+      "newPhysicalMakeMetadataReadback": 1
+    },
+    "next": "Do not request I4. Original paired D07 gate/legitimate native executor is priority; E02 response/administrative admission not assumed. Resolve issuer and physical supervisor, close writer during actual authorized window, account for 12 active shared scenarios. Independently verify E10 scope and original native path; no split public deployment without authority. Preserve accepted secondary UX custody and all prior contracts."
   }
 }
