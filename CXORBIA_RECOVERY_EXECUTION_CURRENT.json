@@ -31929,5 +31929,119 @@
       "newDeploymentSpendUSD": 0
     },
     "next": "Direct exact corrective one authorized Cloud Shell execution / receipt; transfer native review archive to owner; no new build until scoped installed preflight and prior direct reconciliation; HN exact named read authority; continue Cinépolis served residuals only on eligible integrated D07. No I4 request until I3 GO."
+  },
+  "portTechOrd15DirectReleaseReconciliationReturn20261209": {
+    "date": "2026-12-09",
+    "returnId": "PORT-CX-RET-20261209-15-RELEASE-RECONCILE-05",
+    "order": "PORT-ORD-CX-20261209-15",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "predecessor": {
+      "head": "0494e55862485850536319d6017bc13d335f1762",
+      "blob": "d322fbcd24500738d6263db73fa59aec5c6b01b3",
+      "fields": 823,
+      "priorIndependentReadback": "Accepted by PORT_TECH CX"
+    },
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "build": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "direct": {
+      "state": "RELEASE_POSSIBLY_CREATED_READBACK_PENDING",
+      "classification": "PROVIDER_FAILURE",
+      "scope": "Direct ORD15 only; 1 release, 24h, USD0.10 estimated, 0 builds/Make, no LIVE/Rules/Auth/runtime/IAM/PROD changes",
+      "newEvidence": "Direction reported corrected execution with channelExists=false, all 5 permissions, billing enabled, estimated USD0.028955018 for 1000 full loads; Browser tab read-only independently observed Cloud Shell output CX_DIRECT_HOLD VERSION_CONFIG_READBACK and timestamp 2026-12-10T03:46:03.829210+00:00. Code verifies POST release precedes served guard. Strong evidence of mutation, not provider certification. No new publish, rollback, TTL extension or journal modification authorized.",
+      "guard": "Exact five clauses FINALIZED, fileCount=1, header list equality, no rewrites, no redirects. Specific failure still unknown; no relaxation. Header-name normalization is diagnostic only.",
+      "physicalReadback": "Cloud CLI official connector logging read rejected HTTP403 at transport. Browser context read-only, no Firebase console tab or command execution. URL/version/release/journal not yet observed.",
+      "custody": {
+        "direct": {
+          "libraryFileId": "libfile_a86ba7044fc4819185e7bbaaa6906978",
+          "bytes": 82748,
+          "sha256": "cc7cc398466ae8a63435cb0243ddf4b45948eb815e33d84b95e9c5a6f06ff982",
+          "verifiedManifestMembers": 8
+        },
+        "native": {
+          "libraryFileId": "libfile_710598a1a5e081918d706c8cabc02a97",
+          "bytes": 86324,
+          "sha256": "4f9dde8807673b7ba37dcda41f8f53fd3805a311547520c25d70924af1524f14",
+          "verifiedManifestMembers": 11
+        },
+        "state": "Recovered exact binary archives, CRC and manifest PASS; E02 custody-10 closed. No repeated prior test suites."
+      },
+      "readbackHelper": {
+        "name": "CXORBIA_ORD15_RECONCILE_READONLY.py",
+        "libraryFileId": "libfile_a18f7fc5a8108191bdbfc62049339af4",
+        "fileId": "file_000000007c74821280015dcc167cabb3",
+        "bytes": 19393,
+        "sha256": "32b0decc8abf1bf78f9e36458aa9e3c0a863d8f36f15a36aa0e3c2bb02e8404f",
+        "readback": "byte-equal from private Library; SHA256 recalculated",
+        "localTests": 12,
+        "failed": 0,
+        "testsScope": "Mocked read-only exact config, five separate guard predicates, fail closed on normalized-only difference, unsafe URLs and POST rejected, duplicate observed releases and baseline drift HOLD, missing journal does not prevent provider observations, journal bytes unchanged. No physical provider execution.",
+        "testsOutputSHA256": "5c529408133e4fb5813af4b266892c1d6e1d1299d78311178f3649cd11d6c8a2",
+        "scope": "Read-only helper not publisher; embedded pinned exact config, original baseline implementation, authorized institutional Cloud Shell native identity token stays inside process; exact channel and version, retained releases, file inventory, one bounded CDN GET and effective headers, TTL, original cost, best-effort audit, concurrency, baseline before/after, journal untouched. Independent native trigger/identity GET. No automatic certificate/receipt or correction; no POST/PATCH/DELETE, no build or deploy.",
+        "next": "Direction uploads only this helper to existing Cloud Shell and executes hash check plus python3 once; returns CX_ORD15_READBACK JSON. Do not run original publish. No authority renewal. Owner evaluates actual failed condition; representation equivalence only if demonstrated, security drift HOLD."
+      }
+    },
+    "native": {
+      "authority": "PORT-E02-CX-AUTH-20261209-09 retained, USD0.10 additional estimated / max 2 builds",
+      "candidateCustodyClosed": true,
+      "originalTrigger": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+      "candidate": "CX_E02_ORD15_NATIVE_REVIEW_09.zip",
+      "retainedLocalTests": 21,
+      "criticalFunctionsByteEqual": [
+        "call",
+        "bind_git",
+        "identity",
+        "baseline",
+        "served",
+        "publish"
+      ],
+      "state": "HOLD_PHYSICAL_PREIMAGE_AND_OWNER_BINDINGS",
+      "unbound": [
+        "APPROVER",
+        "WINDOW_START",
+        "WINDOW_END",
+        "expectedParentSha",
+        "costEvidence"
+      ],
+      "required": "Current trigger/SA readback included in same helper; confirm effective permissions and independent approver, native admission before spend, exact scope/rollback. Resolve served guard only from actual response. No install yet. PREFLIGHT_ONLY if eligible; no PUBLISH_PREVIEW duplication. 0 native builds consumed in this intervention.",
+      "noNewIAM": true
+    },
+    "cinepolis": {
+      "state": "HOLD_SERVED",
+      "pairedAuthority": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "retained": "Original source/manifest/matrix V438/ledger V765, 52 contracts; A01 4 focal PASS, A05/A08 prior evidence; A02 19 NO_OBSERVABLE, A06/A07/A09 residuals. No new runtime or independent served certification.",
+      "next": "Exact paired authority or genuinely isolated eligible independent unit; independent supervisor/revocation, scope/cost/QA/rollback. No rebuild or production."
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "priorChecks": 131,
+      "newChecks": 0,
+      "retainedART05": "libfile_3642957cc5fc819182677388df9acc8e",
+      "retainedBundle": "libfile_35020090a33081919c4972f727a39bcb",
+      "nativeProductServed": "NOT_CERTIFIED",
+      "HnPilot": "HOLD T&A exact named Microsoft read authority, no HR real reads; preserve readBinding architecture and original IDs",
+      "next": "Integrate original Office route with backend/session authorization once eligible; continue HN only on specific access. No additional simulation counted."
+    },
+    "changes": {
+      "newCloudBuilds": 0,
+      "newHostingReleasesByThisIntervention": 0,
+      "possibleReleaseByDirection": 1,
+      "certifiedNewHostingReleases": 0,
+      "newRuntimeDeploys": 0,
+      "newServedContractClosures": 0,
+      "newIamChanges": 0,
+      "newTriggerChanges": 0,
+      "productSourceChanges": 0,
+      "providerWritesByThisIntervention": 0,
+      "makeCreditsByThisIntervention": 0,
+      "newDeploymentSpendUSDByThisIntervention": 0
+    },
+    "next": "Read-only reconciliation response, then focal guard correction if justified; complete native installation under existing authority, not duplicate direct; continue integrated DEV and ROLA independent. No I4 until I3 GO."
   }
 }
