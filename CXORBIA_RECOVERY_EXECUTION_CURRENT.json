@@ -31756,5 +31756,178 @@
       "newDeploymentSpendUSD": 0
     },
     "next": "Resolve exact corrected native publication receipt before any retry; retain paired DEV scope and continue independent residuals. No I4 until I3 GO. No new Direction authorization required for already ratified direct preview; any additional native build/IAM proposal remains unapproved."
+  },
+  "portTechOrd15AuthorizedNativeArt05UiReturn20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "returnId": "PORT-CX-RET-20261209-15-AUTH-NATIVE-ART05-04",
+    "predecessor": {
+      "head": "c58a4b9447932142a0b424ac4cef1f374503e299",
+      "blob": "40cc3d703f5ec00f5c9e74d7a3159eadc72dd935",
+      "fields": 822,
+      "priorIndependentReadback": "Accepted by PORT_TECH CX; not repeated"
+    },
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "build": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "authority": {
+      "master": "https://docs.google.com/document/d/13zEK-Fh2smKxqIQkf1ytQsna8TSVMpvqxBRZnSKhWNI/edit",
+      "channel": "https://docs.google.com/document/d/1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg/edit",
+      "decisions": [
+        "PORT-E02-CX-AUTH-20261209-09",
+        "PORT-E02-CX-NATIVE-REVIEW-20261209-09",
+        "PORT-TRANS-20261209-E02-AUTH-CX-GI-09"
+      ],
+      "directUSD": 0.1,
+      "nativeAdditionalEstimatedUSD": 0.1,
+      "maxNativeBuilds": 2,
+      "notPhysicalBillingCap": true,
+      "work": false,
+      "tinyFish": false
+    },
+    "direct": {
+      "state": "HOLD_EXECUTION_PENDING",
+      "classification": "ENVIRONMENT_FAILURE",
+      "previousCause": "HTTP400-01 exact filter delta accepted by owner and rector; not repeat tests or authentication",
+      "correctiveZip": {
+        "fileId": "file_00000000bf8c8212a78569882feeb569",
+        "bytes": 82748,
+        "sha256": "cc7cc398466ae8a63435cb0243ddf4b45948eb815e33d84b95e9c5a6f06ff982",
+        "access": "NO_OBSERVABLE: this turn only text attached; original interproject file materialize denied; exact Library search empty"
+      },
+      "execution": "Single exceptional Cloud Shell instruction delivered to Direction using existing original corrected ZIP, SHA256SUMS, original journal, mode publish, no automatic retry",
+      "receipt": "NO_OBSERVABLE; no execution from this session",
+      "next": "Reconcile existing journal, channel and native concurrency before executing exact corrected package; return CX_DIRECT_RECEIPT or HOLD. If valid existing release, do not republish or extend TTL.",
+      "newReleases": 0
+    },
+    "native": {
+      "state": "HOLD_EXACT_CANDIDATE_TRANSFER_AND_ADMIN_INTERFACE",
+      "classification": "ENVIRONMENT_FAILURE",
+      "authorization": "New express focal authorization accepted; no repeated consent",
+      "trigger": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+      "request": ".github/control/CXORBIA_CD01_NATIVE_REQUEST.json",
+      "identity": "cxorbia-cd01-hosting-dev",
+      "dedicatedIdentityRead": "Official Cloud CLI MCP 403 at transport before service account describe result; not evidence SA absent",
+      "candidate": {
+        "fileId": "file_00000000a5e88212b687ee1e41aff6ff",
+        "name": "CX_E02_ORD15_NATIVE_REVIEW_09.zip",
+        "bytes": 86324,
+        "sha256": "4f9dde8807673b7ba37dcda41f8f53fd3805a311547520c25d70924af1524f14",
+        "access": "NO_OBSERVABLE; exact file materialize denied and Library search returned empty. Do not reconstruct."
+      },
+      "reviewChecksPreserved": 21,
+      "install": "NOT_EXECUTED; required approver, window, parent, cost, IAM scope and approval gate cannot be validated without exact package and legitimate administrator interface",
+      "next": "Transfer exact native review ZIP only; complete parameters and verify scoped temporary authority, preimage/diff/rollback, admission before build. PREFLIGHT_ONLY first, PUBLISH_PREVIEW only if direct did not publish. Max two attempts total, no retry, no build on already served preview.",
+      "newBuilds": 0,
+      "newIamChanges": 0,
+      "newTriggerChanges": 0
+    },
+    "cinepolis": {
+      "state": "HOLD_SERVED",
+      "A01": "Preserved four focal PASS, exact provider blob e5e6ab0bc8850d4a9f5c7a5aa9774973d1465070, durableUpsert owner read; no provider/native test execution or served closure",
+      "remaining": "A01 native upsert/ACK and independent Admin/Shopper served; A06/A07/A09 exact residuals, A02 19 NO_OBSERVABLE, A05/A08 preserved",
+      "integratedDev": "Existing paired authority retained; independent scope not yet proven; no materialization, no general traffic or rules modification."
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "priorChecks": 114,
+      "newUniqueUiChecks": 17,
+      "newFails": 0,
+      "accumulatedChecks": 131,
+      "originalArt05": {
+        "name": "CX_OFICINA_ART05_PREMIUM.html",
+        "libraryFileId": "libfile_29c3517297d48191b1088d1125a7ed17",
+        "sha256": "ca969ef11a58cef7857fa6403df8571211893b75fbf61355108c662f49b52927",
+        "bytes": 3025032,
+        "authority": "CX_OFICINA_HO_GRAVICENTRA_CX_PRODUCTO_20261126(5).md ART05 PREMIUM 28/11, Library libfile_9476241cf49c819181fe99323ee6820a",
+        "identity": "Original bytes match exact historical authority; no change to existing HTML, scripts, assets, profiles or original task engine; new presentation-only binding in same original module",
+        "scope": "LAB original recovered; actual product-served ART05 still not certified"
+      },
+      "projections": {
+        "DecemberHistorical": "598cd90542214e6a9909e6211009d0b061e2abc0d08c708c2e27e3eaf3820054",
+        "JanuaryOpen": "6889c73fe857d00f3e0f82ed86c2475f28b1dd774db91466d99eae4f3e296e61",
+        "JanuaryCutoff": "51bf42e1d8f407bfdadc5a0d2d119dee6403d0751ccc10f9c866cd94bd114825",
+        "taskCount": 7,
+        "proposed": 6,
+        "gap": 1,
+        "countryTaskCounts": {
+          "GT": 2,
+          "HN": 1,
+          "NI": 2,
+          "SV": 2
+        },
+        "source": "Native R02, strategy planner, corrected office_consumer.py, retained December and exact separate January SQLite parents. All digests match prior, cutoff exact JSON equality. Country-specific coordinator envelopes produced through original scoped actor. No changes to parent DBs."
+      },
+      "ui": {
+        "state": "LOCAL_BROWSER_LAB_PASS",
+        "scope": "17 distinct Chromium cases: original context/25 profiles, exact 7 IDs, measurement transition separate from planning, human exception labels, scoped coordinator envelope, shopper/client denied in UI, December/January isolation, replay, mobile, existing instruction engine/context retention, zero HTTP(S) and page errors. One original synthetic practice instruction created in QA only; zero new ROLA tasks. Client-side simulation, not real authenticated security proof.",
+        "originalBytesPreserved": true,
+        "transport": "Local set_content; two browser navigation attempts blocked by environment, no policy change, final local test passed",
+        "html": {
+          "libraryFileId": "libfile_3642957cc5fc819182677388df9acc8e",
+          "fileId": "file_000000000d2c8212bb3ac89b105ba787",
+          "bytes": 3082440,
+          "sha256": "bf9c3c15e6b1b440d3bc0530ea3b8c0e69c9e5d90866a7645681569917bf0caa",
+          "readback": "Exact SHA256 recalculated"
+        },
+        "bundle": {
+          "libraryFileId": "libfile_35020090a33081919c4972f727a39bcb",
+          "fileId": "file_000000002b3c8212b2439be5cc601cd9",
+          "bytes": 2386141,
+          "sha256": "954e768b36f2274fe97385845a12a404c52e287234f49f0e7490901a7eb15b37",
+          "manifestSHA256": "62d96a980808acb94d79bc64c9c82b5f35de85a9be5a0b895dcecc3e14bfc5e4",
+          "entries": 10,
+          "receiptSHA256": "701357cd5244b6a21d146b1128c89ec9a39f51b5e634ec3acdba74713a00de61",
+          "readback": "Exact SHA256 recalculated"
+        }
+      },
+      "HN": {
+        "state": "HOLD_CX_IDENTITY_READ_AUTHORITY",
+        "operationalEvidence": "ROLA owner report HN version 103.0, content read 09 Dec, modified 19:16:07 GT; distinct December locators; regional original IDs 224 (GT78/HN81/NI48/SV17). Not current CX provider read.",
+        "profile": "Current Microsoft connector profile recovered; no express grant for CXOrbia integration identity established; not copied to GitHub. No new HR content or rows fetched, no use anonymous edit link.",
+        "reuseOwners": [
+          {
+            "path": "backend/runtime/cxorbia-country-hr-binding-v1.mjs",
+            "blob": "bf172d228999101bd3459ef17c6b3a8ed42b5d46"
+          },
+          {
+            "path": "backend/runtime/cxorbia-excel-operational-snapshot-v1.mjs",
+            "blob": "32a97b47e68190f6d9fe58141ddb698ef0f8eb0d",
+            "contract": "readExcelOriginalProjectSnapshot readBinding injectable"
+          },
+          {
+            "path": "backend/runtime/hr-live-service/server.mjs",
+            "blob": "34f7f53da6854d6e7f779b4cea6b671720db85d9",
+            "contract": "D07 current live Excel reader uses readExcelPeriodThroughMake via provider. Direct Graph read should reuse country binding/snapshot and inject authorized readBinding, no mandatory Make reads or new HR."
+          }
+        ],
+        "next": "T&A authorizes exact named Microsoft identity for only HN read-only pilot; resolve December driveId/itemId, get metadata and raw XLSX temporarily, map IDs against Dic-26 and current decisions, Status reconciliation; no write, no personal data custody, no repeat 403 for others."
+      },
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "next": "Integrate recovered ART05 read-only binding through original native product route after authority and served identity; lab artifact not production. Preserve existing Office, no parallel store."
+    },
+    "changes": {
+      "productSourceChanges": 0,
+      "newCloudBuilds": 0,
+      "newHostingReleases": 0,
+      "newRuntimeDeploys": 0,
+      "newServedContractClosures": 0,
+      "newRolaLabUiChecks": 17,
+      "newRolaPresentationBindings": 1,
+      "newIamChanges": 0,
+      "providerWrites": 0,
+      "makeCredits": 0,
+      "newDeploymentSpendUSD": 0
+    },
+    "next": "Direct exact corrective one authorized Cloud Shell execution / receipt; transfer native review archive to owner; no new build until scoped installed preflight and prior direct reconciliation; HN exact named read authority; continue Cinépolis served residuals only on eligible integrated D07. No I4 request until I3 GO."
   }
 }
