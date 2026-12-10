@@ -31467,5 +31467,161 @@
       "newDeploymentSpendUSD": 0
     },
     "next": "PORT_TECH CX/E02 resolve exact missing bounded authenticated Hosting execution, not a new general diagnosis. No Work, no user shell commands, no repeated approvals. Reconcile channel before release. On first eligible actual native route use exact retained artifact and one release/readback; pursue independently eligible D07 integrated when scope and isolation proven. T&A return exact access metadata; no repeat searches or previous tests."
+  },
+  "portTechOrd15FocalFunctionalReturn20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "returnId": "PORT-CX-RET-20261209-15-FUNCTIONAL-02",
+    "priorReturn": "portTechOrd15NoWorkExecutionReturn20261209",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "authority": "PORT_TECH CX accepted prior SOURCE composition. E02 owns publishing transport; CX retains product implementation and certification. No Work, new publisher, HR real reads, IAM or additional spend.",
+    "predecessor": {
+      "head": "451f6d6ba373d6e0e558156164e364b22ebac0c4",
+      "tree": "144d955ea51ee9dbbc28c37ac3e86d4bcfaa2097",
+      "blob": "9756f525057b93fe68de24b0a23fb951a99ce1f3",
+      "fields": 820
+    },
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "imageBuild": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "A01": {
+      "contract": "A01.native-full-name-display",
+      "finding": "VRM-354",
+      "state": "SOURCE_FOCAL_PASS_NATIVE_UPSERT_AND_SERVED_PENDING",
+      "owner": "app/adapters/tya-protected-auth-hr-authority-bridge-v2.js",
+      "ownerBlob": "d047f87a6f2a1c95ca1a13344cb5725dd3e5cb1b",
+      "sourceCustody": "Existing ORD14 archive libfile_9bd811901ba88191840ad2b8acb2fd9d; Git blob recomputed and matched remote source",
+      "providerOwner": "backend/runtime/cxorbia-shopper-command-provider-v1.mjs",
+      "providerBlob": "e5e6ab0bc8850d4a9f5c7a5aa9774973d1465070",
+      "runtime": "Node 22.16.0",
+      "pass": 4,
+      "fail": 0,
+      "cases": [
+        "canonical human full name not reduced to credential first/last tuple",
+        "current composed HR full name beats short protected profile",
+        "repeat composition preserves full name and canonical ID",
+        "GT/HN with distinct full names"
+      ],
+      "scope": "Exact source excerpts sessionProfile, shopperReadiness and sessionUserPatch executed in Node VM with synthetic already-composed inputs. Not full provider durableUpsert, Firestore, Auth, browser or served proof.",
+      "test": {
+        "libraryFileId": "libfile_e94849f3d7dc8191ad82dcc03d40bb0d",
+        "sha256": "8464f04036db0e0e383e5a4b4750fcac8ca25636f93bd024d679fbf8b4711390"
+      },
+      "tap": {
+        "libraryFileId": "libfile_0a72bc0ce4688191a7fb29c7ccf9536a",
+        "sha256": "d267e84bd9276ac9da46b4f5ee54fd6f715891f989bb145d8c76902ace27df6a"
+      },
+      "remaining": "Native HR upsert and independent provider/served Admin-Shopper readback; no identity authority change."
+    },
+    "remainingContracts": {
+      "A06": "Comparable authenticated cold/warm and uncovered watcher/navigation cells",
+      "A07": "Profile edit ACK, independent new session, Admin visibility and other-Shopper denial",
+      "A09": "Two exact prior exceptions only",
+      "A02": "19 dispositions NO_OBSERVABLE",
+      "A05A08": "Retained not rerun"
+    },
+    "dockerfile": {
+      "state": "STATIC_ADDITIVE_DELTA_PROVED_RUNTIME_QA_PENDING",
+      "before": "9fa6635dfb26bbe35aac19001cac393d76098eac",
+      "after": "2bff7e2b2e63c746a4331ebc22c92e35dbd2373c",
+      "addedCopy": [
+        "backend/runtime/hr-live-service/hr-read-admission.mjs",
+        "backend/runtime/cxorbia-visit-import.mjs"
+      ],
+      "addedBlobs": [
+        "050a92ad6ef12e2409ccb23fc2072f471478d0ad",
+        "c318db016d6f29333faef1e74e784491aa17291a"
+      ],
+      "removed": 0,
+      "originalOrderPreserved": true,
+      "admissionImportInServer": true,
+      "scope": "Static exact comparison, not runtime isolation or full non-regression."
+    },
+    "integratedDev": {
+      "state": "HOLD_EXACT_PAIRED_SCOPE_OR_ELIGIBLE_ISOLATED_UNIT",
+      "authorityPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "authorityScope": "One paired DEV window exact image and protective rules, state HOLD, ordinaryOperationsAuthorized false. ORD15 permits evaluation of no-general-traffic revision conditional on actual isolation, authority, cost and compatibility; zero traffic not sufficient.",
+      "cloudRead": {
+        "service": "cxorbia-live-hr-dev",
+        "project": "cxorbia-backend-dev",
+        "region": "us-central1",
+        "initialFilter": "Syntax failed; corrected once",
+        "returnedLatestRevisions": 100,
+        "matchingExactD07DigestOrSourceName": 0,
+        "latestReturned": "cxorbia-live-hr-dev-00395-lnc",
+        "latestReturnedDigest": "sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1",
+        "scope": "Returned sample, not global absence proof."
+      },
+      "separateHosting": "Existing exact visual preview and USD0.10 authority retained; E02 owns authenticated transport. No additional package or simulated publisher test.",
+      "firstEligibleUnit": "No new served unit proved eligible; prove reader and rule isolation and exact scope/cost or use existing paired authority."
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "priorPassPreserved": 95,
+      "newPass": 10,
+      "newFail": 0,
+      "scope": "Native synthetic monthly recurrence through original project operational resolver, SQLite R02 engine, strategy planner, D2/ART05 adapter and retained review queue. No official HR or operational commitments.",
+      "consumerSHA256": "809167abd2f34b88dd2435fd9ebe02ab2d0d503470fe653933fe654982ed2221",
+      "oldPeriod": "2026-12",
+      "newSyntheticPeriod": "2027-01",
+      "newRound": "3f7589c084f9a41ee4fa3b17b55586eface2a1b14d9b8fa3662e04d44c0ca730",
+      "historicalDbSha256": "f04f0c5709b2e19f117738734cbd79053f0f95ed5101265934539daf8c895507",
+      "newDb": {
+        "libraryFileId": "libfile_3413d5875850819197658e051892a328",
+        "bytes": 122880,
+        "sha256": "55c7e31b5593b2ae26d5a202dc49c800aa5f5ba77e486e38e255cf73e86c0f36"
+      },
+      "projectionTest": {
+        "libraryFileId": "libfile_9cdf175951988191b26659788b6a7807",
+        "sha256": "e5a45287efdb28cbe2f7f3bfe2425c9cbe6382f5098cf39525776de3d5ffe93e"
+      },
+      "integrationTest": {
+        "libraryFileId": "libfile_b6c8290bde708191b6c7516aa65c1fb2",
+        "sha256": "dc04ee33773031c29426164ab303dca5632cc309bdb9107f3eaf8f5d7ece1f27"
+      },
+      "receipt": {
+        "libraryFileId": "libfile_d9ac3b67da108191b73813356c926d93",
+        "sha256": "54ed3a5bfe2c46e45b9da046abd7f3bb6946812e1085dce5dd6cd8cf1f6e2b62"
+      },
+      "queueDigest": "6889c73fe857d00f3e0f82ed86c2475f28b1dd774db91466d99eae4f3e296e61",
+      "newFixtureVisits": 8,
+      "newMeasurements": 4,
+      "newPeriodTaskIds": 7,
+      "proposedAssignments": 6,
+      "assignmentGaps": 1,
+      "checks": "Native occurrence; idempotence; scoped visit keys; distinct task IDs; allocation and measurement independent; historical December closed unchanged; cross-period denial; persistent restart/replay; no fake execution/payment; historical DB byte exact.",
+      "realHrQueries": 0,
+      "realRowsRead": 0,
+      "providerWrites": 0,
+      "secondOffice": false,
+      "realOfficeUiVerified": false,
+      "sourceCodeChanged": false,
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "production": "NO_GO",
+      "next": "Preserve 105 LAB PASS; T&A owns previously recorded HR access issues, no repeat 403 without causal change. ART05 native UI and access pending."
+    },
+    "changes": {
+      "productSourceChanges": 0,
+      "newCloudBuilds": 0,
+      "newHostingReleases": 0,
+      "newRuntimeDeploys": 0,
+      "newServedContractClosures": 0,
+      "newCinepolisSourceChecksPass": 4,
+      "newRolaLabChecksPass": 10,
+      "priorChecksRerun": 0,
+      "newPublisherAdapters": 0,
+      "iamChanges": 0,
+      "realProviderWrites": 0,
+      "makeCredits": 0,
+      "newDeploymentSpendUSD": 0
+    },
+    "next": "E02 returns bounded Hosting capability; CX reconciles exact channel before release. Integrated DEV: use existing paired authority or independently proven eligible isolated scope, no rebuild. Retain A01 focal proof, target native upsert and served residuals. Preserve ROLA next-period lab evidence and T&A access boundaries. No I4 request until I3 GO."
   }
 }
