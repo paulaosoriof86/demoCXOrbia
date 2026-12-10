@@ -31623,5 +31623,138 @@
       "newDeploymentSpendUSD": 0
     },
     "next": "E02 returns bounded Hosting capability; CX reconciles exact channel before release. Integrated DEV: use existing paired authority or independently proven eligible isolated scope, no rebuild. Retain A01 focal proof, target native upsert and served residuals. Preserve ROLA next-period lab evidence and T&A access boundaries. No I4 request until I3 GO."
+  },
+  "portTechOrd15SuccessorNativeCutoffReturn20261209": {
+    "date": "2026-12-09",
+    "order": "PORT-ORD-CX-20261209-15",
+    "returnId": "PORT-CX-RET-20261209-15-SUCCESSOR-03",
+    "priorReturn": "portTechOrd15FocalFunctionalReturn20261209",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "predecessor": {
+      "head": "73d663c082f2b167a72370c582d7707ac4201fa8",
+      "blob": "f7cc5c08592abe4a8d8ccb9f1feae2e79816cf7d",
+      "fields": 821
+    },
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "build": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "authority": "Existing ORD15, C01, REC-01-J, incremental LAB; no Work, TinyFish, new builds, provider writes or IAM.",
+    "e02": {
+      "master": "https://docs.google.com/document/d/13zEK-Fh2smKxqIQkf1ytQsna8TSVMpvqxBRZnSKhWNI/edit",
+      "delta": "PORT-TRANS-20261209-E02-HTTP400-08",
+      "reportedByRector": "Direction executed original in native Cloud Shell 20:37 GT, five effective permissions, missing=[]; HOLD HTTP_400 at regional builds list before cost/journal/publish. No claim of no concurrent publication.",
+      "classification": "PROVIDER_FAILURE",
+      "cause": "Existing publisher uses unsupported buildTriggerId filter; E02 proposes projectId and trigger_id query parameters.",
+      "originalPackageSha256": "716fb1aa992474acd69b1d13536ee44d7a92a59cc2f514aca2c8e75be10cf0d3",
+      "originalModuleSha256": "008a203f450fe7336333eeed7acf91702b8ce7bbb7366410709015767e3453ce",
+      "postimageModuleSha256": "ecacf8db5cfce3ee2a7a295dc8ef231838d3c00072ed716d83cc9e110fcd3113",
+      "ownerVerification": "Materialized original adaptation, exact ZIP SHA matched, one line substitution in memory yields exact E02 postimage SHA and AST parse PASS. No provider call, no new publisher, no new package.",
+      "correctiveCustody": {
+        "reportedFileId": "file_00000000bf8c8212a78569882feeb569",
+        "name": "CXORBIA_ORD15_HTTP400_01_correctivo.zip",
+        "bytes": 82748,
+        "sha256": "cc7cc398466ae8a63435cb0243ddf4b45948eb815e33d84b95e9c5a6f06ff982",
+        "entry": "CXORBIA_D07_DIRECT_ORD15_HTTP400_01.py",
+        "entrySHA256": "606f589df359ba529aeb46e42a673c19595e1828d452b7e0bd331255bbd1e7e1",
+        "access": "NO_OBSERVABLE cross-project conversation file; exact file materialization failed. No inference of loss."
+      },
+      "next": "E02 original corrective in existing legitimate Cloud Shell only, reconcile journal/channel and exclusion before one attempt; retain direct USD0.10 estimated, 24h, 1 release, 0 Make/builds. Need CX_DIRECT_RECEIPT/HOLD. Chat has no authenticated Hosting execution; no additional IAM or new authentication. E02 persistent dedicated identity/build budget is proposal not authorized."
+    },
+    "integratedDev": {
+      "state": "HOLD",
+      "authorityPath": "docs/checkpoints/CXORBIA_I3_D07_PAIRED_DEV_AUTHORITY_20261129.json",
+      "blob": "eb30ff45cbd652503cb9cb0984c0c90a7effa573",
+      "classification": "AUTH_FAILURE",
+      "scope": "one exact paired DEV image and rules, existing window only; independent supervisor, physical issuer revocation, current preflight and existing job; not ordinary operations. Independent no-general-traffic scope conditional on real isolation, cost and authority; not proven. No materialization performed."
+    },
+    "cinepolis": {
+      "sourceChanges": 0,
+      "priorA01FocalPassPreserved": 4,
+      "servedClosures": 0,
+      "A01": "native upsert, provider ACK/independent readback and served sessions pending",
+      "A06A07A09": "retained exact residuals; no new PASS",
+      "A02": "19 NO_OBSERVABLE retained",
+      "A05A08": "prior certifications retained; not rerun"
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "priorPassPreserved": 105,
+      "newChecks": 9,
+      "newFailureReproductions": 1,
+      "newSuccessorPass": 8,
+      "newFails": 0,
+      "scope": "Synthetic January native logical cutoff using retained exact SQLite parent, original R02 engine and D2/ART05 consumer; no reimplementation.",
+      "defect": {
+        "classification": "FUNCTIONAL_DEFECT",
+        "owner": "office_consumer.py consume",
+        "before": "Native result PENDING->INCOMPLETE at unchanged schedule/show revisions rejected CONFLICT_SAME_REVISION",
+        "after": "Permit only PENDING->INCOMPLETE when every other field identical; preserve rejection of stale or unrelated same-revision changes",
+        "originalOwnerSHA256": "809167abd2f34b88dd2435fd9ebe02ab2d0d503470fe653933fe654982ed2221",
+        "successorOwnerSHA256": "6ace62a17e108ef6b15ee5e45131e8e4263a96f8a286118b42aded10cbb93c19"
+      },
+      "parentDB": {
+        "libraryFileId": "libfile_3413d5875850819197658e051892a328",
+        "sha256": "55c7e31b5593b2ae26d5a202dc49c800aa5f5ba77e486e38e255cf73e86c0f36",
+        "bytes": 122880,
+        "unchanged": true
+      },
+      "successorDB": {
+        "sha256": "0e419b1b568be6df4fc5113f870de8b98b3d68bccc6ac31e84b0b1aa9ea77540",
+        "bytes": 122880,
+        "round": "3f7589c084f9a41ee4fa3b17b55586eface2a1b14d9b8fa3662e04d44c0ca730",
+        "state": "CLOSED_INCOMPLETE",
+        "integrity": "ok"
+      },
+      "queue": {
+        "priorDigest": "6889c73fe857d00f3e0f82ed86c2475f28b1dd774db91466d99eae4f3e296e61",
+        "successorDigest": "51bf42e1d8f407bfdadc5a0d2d119dee6403d0751ccc10f9c866cd94bd114825",
+        "updated": 7,
+        "added": 0,
+        "withdrawn": 0,
+        "proposedAssignments": 6,
+        "assignmentGaps": 1,
+        "NIOnly": 2,
+        "restartIdempotent": true,
+        "DecemberUnchanged": true,
+        "receipts": 0
+      },
+      "custody": {
+        "libraryFileId": "libfile_6422c4f4a4548191bdca004dbb8316d0",
+        "fileId": "file_00000000131c82129f072d7bdd14b742",
+        "name": "ROLA_ORD15_NATIVE_CUTOFF_DELTA_20261209.zip",
+        "bytes": 25813,
+        "sha256": "4c28be05e66052d7d1561134dddde06615e19f1f253ef9217f6818560205f7c1",
+        "manifestSHA256": "92259644a0c905ef0bc48a4d72ddc4f1e5a6bb0534ba6b065c21e3c4c2957ae4",
+        "verifiedEntries": 8,
+        "readback": "byte-identical, SHA-256 recalculated"
+      },
+      "limits": "No actual January operation, HR reads, reservations, payments, provider write, UI or production. No positive capture/other measurement transitions certified.",
+      "exhibitors": "HOLD",
+      "cloud": "HOLD",
+      "hr": "HOLD exact nominal read access",
+      "production": "NO_GO",
+      "next": "Continue original ART05 and native interface binding; T&A return pending; retain open January parent and separate synthetic cutoff evidence. Do not make simulation operational."
+    },
+    "changes": {
+      "productSourceChanges": 0,
+      "newCloudBuilds": 0,
+      "newHostingReleases": 0,
+      "newRuntimeDeploys": 0,
+      "newServedContractClosures": 0,
+      "newRolaLabOwnerChanges": 1,
+      "priorChecksRerun": 0,
+      "newPublisherAdapters": 0,
+      "iamChanges": 0,
+      "realProviderWrites": 0,
+      "makeCredits": 0,
+      "newDeploymentSpendUSD": 0
+    },
+    "next": "Resolve exact corrected native publication receipt before any retry; retain paired DEV scope and continue independent residuals. No I4 until I3 GO. No new Direction authorization required for already ratified direct preview; any additional native build/IAM proposal remains unapproved."
   }
 }
