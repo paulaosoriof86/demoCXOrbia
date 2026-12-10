@@ -32043,5 +32043,205 @@
       "newDeploymentSpendUSDByThisIntervention": 0
     },
     "next": "Read-only reconciliation response, then focal guard correction if justified; complete native installation under existing authority, not duplicate direct; continue integrated DEV and ROLA independent. No I4 until I3 GO."
+  },
+  "portTechOrd15PublishedPreviewArt05UxReturn20261209": {
+    "date": "2026-12-09",
+    "returnId": "PORT-CX-RET-20261209-15-PUBLISHED-PREVIEW-ART05-UX-06",
+    "predecessor": {
+      "head": "dcacaa02b39ad6db4e202d2911df0f3a254811c4",
+      "blob": "adea9d495cf8d45c880e6f78e3861ef77b295d49",
+      "fields": 824,
+      "previousReturn": "PORT-CX-RET-20261209-15-RELEASE-RECONCILE-05"
+    },
+    "order": "PORT-ORD-CX-20261209-15",
+    "authority": "Direction definitive P0 and UX/UI addendum 09/12, plus E02 readback-18 and bridge-16; independent LAB successor, no D07 rebuild or production",
+    "iteration": "I3",
+    "state": "HOLD",
+    "gate20": "HOLD",
+    "gate21": "HOLD",
+    "I4": "NOT_AUTHORIZED",
+    "production": "DO_NOT_TOUCH",
+    "source": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+    "productTree": "ff0ae2090ffe394f17c43e91c48da5d56cb2cab1",
+    "build": "39312bf0-18a7-48cc-8f86-b634ca09a89c",
+    "digest": "sha256:6044752be1a49d06cefb45d4511f76b6c84f1a3ccccc800cccf8ae9abde44b62",
+    "direct": {
+      "state": "PUBLISHED_AND_SERVED_INTEGRAL_CERTIFICATION_HOLD",
+      "classification": "PROVIDER_FAILURE",
+      "evidence": "PORT-E02-CX-ORD15-READBACK-20261209-18 exact channel document, common readback 2026-12-10T04:21:30.540491Z; prior specific reconciler report at 22:11:57 GT and existing browser observation",
+      "url": "https://cxorbia-backend-dev--i3-d07-visual-20261209-k1v6nrd8.web.app",
+      "channel": "sites/cxorbia-backend-dev/channels/i3-d07-visual-20261209",
+      "version": "sites/cxorbia-backend-dev/versions/70d6b6de3291c388",
+      "release": "sites/cxorbia-backend-dev/channels/i3-d07-visual-20261209/releases/1796874367149000",
+      "releaseTime": "2026-12-10T03:46:07.149Z",
+      "expiresAt": "2026-12-11T03:46:04.794247062Z",
+      "status": "FINALIZED",
+      "label": "ord15-preview-01",
+      "http": 200,
+      "bytes": 193000,
+      "artifactSHA256": "ad1a65d85906108ad3af0c448305d8d06eb9f505a3f3d1c01eaa739f2c652c66",
+      "configSHA256": "6dd5c8edd99e00e75d45f5207e341440bd5e3ec6d2d17ea0304e0ed4f2e324c9",
+      "observedInventory": {
+        "fileCount": 3,
+        "paginationMore": false,
+        "files": [
+          {
+            "path": "/__/firebase/init.js",
+            "hash": "04e80725213c97a4dafff66d373fb2c07a98027c651d5e9a989c3b61d261d3a0"
+          },
+          {
+            "path": "/__/firebase/init.json",
+            "hash": "4d889b9f4fea87f5d3c073bdb360f794448cb90fe2784ae2d2da35985ef0a0a5"
+          },
+          {
+            "path": "/index.html",
+            "hash": "7255a0b0263d9099a8d2580ba100a87e19a633c245004bdf926032c09cf44fa4"
+          }
+        ]
+      },
+      "subguards": {
+        "finalized": "PASS",
+        "fileCountOne": "FAIL",
+        "strictOriginalHeaderComparison": "Prior specific readback reports strictOriginalConfig=false, normalizedHeaderMapEqualsExpected=true; subsequent common readback headersExactMatch=true. No claim that prior raw comparison passed.",
+        "headersEffective": "PASS reported",
+        "noRewrites": "PASS",
+        "noRedirects": "PASS",
+        "servedBytes": "PASS",
+        "servedCsp": "PASS",
+        "ttl": "PASS reported",
+        "protectedBaseline": "MATCH LIVE/Run/Rules reported by prior specific readback, not full Auth/production invariance",
+        "retainedReleases": "One matching observed, not absolute complete history",
+        "journal": "UNCHANGED reported"
+      },
+      "sourceCrosscheck": {
+        "exactOriginalPopulateFiles": "only /index.html compressed hash submitted, no other application paths",
+        "indexGzipSHA256OriginalOS3": "7255a0b0263d9099a8d2580ba100a87e19a633c245004bdf926032c09cf44fa4",
+        "comparisonNote": "Local Python gzip OS255 differs; replacing single OS header byte with original Linux OS3 yields exact observed object hash. No content modification or publish.",
+        "scriptCount": 1,
+        "externalScripts": 0,
+        "scriptHashMatchesCSP": true,
+        "forms": 0,
+        "iframes": 0,
+        "initJsReference": false,
+        "initJsonReference": false,
+        "csp": "default-src 'none'; script-src exact single hash; connect-src/form-action/frame-src/worker-src 'none'; img-src data:; no self/remote script permission"
+      },
+      "reservedResources": {
+        "officialDocs": "https://firebase.google.com/docs/hosting/reserved-urls",
+        "providerInventoryDocs": "https://firebase.google.com/docs/reference/hosting/rest/v1beta1/sites.versions",
+        "originAssessment": "Exact two reserved names documented as SDK configuration/initialization, and not submitted by exact original publisher. Strong provider-origin evidence, no other file listed. Not independently observed raw contents or public endpoint response; no assertion exact generated bytes benign or unconditional allowlist.",
+        "access": "Direct unauthenticated GET through local runtime failed DNS, web retrieval of exact two public URLs inaccessible. No authenticated read rerun, no extra manual action requested.",
+        "decision": "PASS application artifact and effective served-page isolation on observed receipt; HOLD reserved resource content/provenance equivalence before changing original file-count/inventory guard. If accepted later, strict release-specific path/hash allowlist, original config/headers/TTL/baseline/bytes preserved; no arbitrary /__ exclusion. No new publish, journal overwrite, rollback or TTL extension."
+      }
+    },
+    "native": {
+      "state": "HOLD_INSTALLATION",
+      "authority": "PORT-E02-CX-AUTH-20261209-09",
+      "candidateLibrary": "libfile_710598a1a5e081918d706c8cabc02a97",
+      "retainedTests": 21,
+      "identity": "cxorbia-cd01-hosting-dev",
+      "exists": false,
+      "observedTrigger": "d9ea2bbb-6f87-4c3a-bd47-a954e193c615",
+      "preimageCanonicalSHA256": "f957d9de6e79818fac6931f06f022aa74ca631725deca33593e103fe4d58e250",
+      "preimageScope": "Direction original readback, diagnostic one step, 60s, shared C6, no approvalConfig",
+      "next": "E02 legitimate administrative install with dedicated identity, scoped permission/approver, window/predecessor/cost/admission, original candidate; no duplicate ORD15, guard correction only with proof. No new build/PUBLISH_PREVIEW.",
+      "newBuilds": 0,
+      "newIamChanges": 0
+    },
+    "bridge": {
+      "authority": "PORT-E02-CX-AUTH-BRIDGE-20261209-16",
+      "conditionalOwnerAcceptance": "Only if native path remains unavailable and genuinely new functional unit is separately authorized and exact job/profile/gate/identity/permissions/cost/rollback proven. No need established for duplicating ORD15 or ordinary readback. Preserve one fixed Job existing V2 cloud_run_job profile, no creation or admission yet.",
+      "maxExecutions": 2,
+      "consumed": 0,
+      "estimatedUSD": 0.1,
+      "nextEligible": "Seek existing exact paired D07 DEV authority and independent isolated unit, no claim of eligibility until supervisor/revocation/scope/cost/QA proven."
+    },
+    "ux": {
+      "state": "GO_LAB",
+      "scope": "Separate evolutionary presentation-only ART05 successor, not new I3 gate or Fase A prerequisite. No changes to frozen D07, no provider or product deployment.",
+      "baseline": {
+        "libraryFileId": "libfile_3642957cc5fc819182677388df9acc8e",
+        "sha256": "bf9c3c15e6b1b440d3bc0530ea3b8c0e69c9e5d90866a7645681569917bf0caa",
+        "preserved": "Exact original bytes recoverable by removing only appended style and script; no original script, asset, task owner, native ROLA projection or controls deleted/replaced in source."
+      },
+      "designSystem": [
+        {
+          "path": "app/styles/theme.css",
+          "blob": "90284e3c4cf1305d2523b596234772529ee5bdaf"
+        },
+        {
+          "path": "app/styles/layout.css",
+          "blob": "6f5b9bb04fbe4f21660e59aae6eb3d92e2a6bf7d"
+        }
+      ],
+      "changes": "Original 25 profiles and raster art/animations retained; context strip from actual selectors, original metrics and alerts moved; scene/crew layout with original portraits, role, state/activity, semantic colors and original inspector action; foldable instructions/zones/scene & practice tools/meeting/log; responsive and keyboard focus. No new task store. Existing representative product views and native shared styles left untouched.",
+      "evidence": {
+        "historicalLabChecksPreserved": 131,
+        "newUniqueFocalBrowserChecks": 24,
+        "failedFinal": 0,
+        "viewportSizes": [
+          "1920x1080",
+          "1366x768",
+          "1024x768",
+          "768x1024",
+          "390x844",
+          "320x640"
+        ],
+        "contrastPairs": 9,
+        "minRatio": 5.43,
+        "contrastScope": "token pair calculations, not full WCAG",
+        "noRemoteRequests": true,
+        "noPageErrors": true,
+        "limits": "Synthetic LAB; simulated actor permissions, not real backend auth or all 52 product contracts. Original human screenshot absent in this turn; textual feedback and actual standalone before/after browser screenshots used; Library chrome excluded.",
+        "readback": "Both successor and bundle rematerialized and binary comparison SHA256 exact."
+      },
+      "successor": {
+        "name": "CX_OFICINA_ART05_ROLA_PREMIUM_UX_20261209.html",
+        "libraryFileId": "libfile_5efbe351d71081919e59c9f394899ca1",
+        "fileId": "file_00000000f65c821291f982917030d609",
+        "bytes": 3107130,
+        "sha256": "3afadf2181e41984fd2ee932a8f7c4a14ba5c907a01f3809812fc6a02e016983"
+      },
+      "bundle": {
+        "name": "CXORBIA_ART05_UX_DELTA_20261209.zip",
+        "libraryFileId": "libfile_93feb8eb24588191a5cea74d7a354784",
+        "fileId": "file_00000000d4e482128ecc19102d668aee",
+        "bytes": 2712499,
+        "sha256": "a887385bf1bf19792bbb776541f887a8e5dd1d2551c5252ecf94e1d595fc1a05",
+        "manifestSHA256": "2fc98d5635e40810a39280711c14d6ccc5cc1028b8129351eb095077fd1c671a",
+        "receiptSHA256": "ee304eebbd0b3a509f5f2dcbed0f51cb2775044271f3a251480acb7be1b9f101",
+        "manifestMembers": 14
+      },
+      "next": "Human visual review optional, owner proceeds native Office integration with backend/session authorization and isolated eligible release authority. Reuse design principles via existing shared components after focal module review, no universal styling or new Fase A gate."
+    },
+    "rola": {
+      "state": "GO_LAB",
+      "originalChecks": 131,
+      "newUxChecks": 24,
+      "actualNativeIntegration": "NOT_CERTIFIED",
+      "preservation": "Original seven tasks and projections byte-preserved; focal NI open/cutoff and Shopper denied UI rechecked because DOM changed; no new functional ROLA motor changes",
+      "hn": "HOLD exact T&A named read authorization, no new HR content reads or writes"
+    },
+    "cinepolis": {
+      "state": "HOLD_SERVED",
+      "retained": "D07 exact identity, 52 contracts, V438/V765, previous certifications and residual A01/A02/A06/A07/A09; no new served functional certifications.",
+      "next": "Original paired authority and genuinely isolated new integrated DEV operation, without making preview/UX/Make/CD01 universal prerequisites."
+    },
+    "changes": {
+      "newHostingReleasesByThisIntervention": 0,
+      "existingPreviewPhysicallyObserved": 1,
+      "integrallyCertifiedPreview": 0,
+      "newCloudBuilds": 0,
+      "newRuntimeDeploys": 0,
+      "newIamChanges": 0,
+      "newJobs": 0,
+      "newMakeCredits": 0,
+      "newManualInterventionsRequested": 0,
+      "newProductSourceChanges": 0,
+      "newUxLabSuccessor": 1,
+      "newBrowserUxChecks": 24,
+      "newServedContractClosures": 0,
+      "newDeploymentSpendUSD": 0
+    }
   }
 }
