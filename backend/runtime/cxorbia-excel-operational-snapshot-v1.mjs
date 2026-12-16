@@ -417,3 +417,37 @@ export async function readExcelOriginalProjectSnapshot({db,plan,columnMap,cinema
    periodScopesVerified:requestedScopes.size,otherPeriodsNotReconciled:true,
    independentlyVerified:true,hrWrites:0,firestoreWrites:0,production:false}};
 }
+
+import {bindCaptureInventory} from './cxorbia-country-hr-binding-v1.mjs';
+import {readExcelWorksheetInventoryThroughMake,readExcelPeriodThroughMake} from './cxorbia-make-graph-provider-v1.mjs';
+
+// Server-only. config comes from the scoped integration setting, never a browser payload.
+export async function captureSnapshot({db,scope,config,runScenario}){
+  const base=await resolveCountryHrPeriodBinding({...scope,db,purpose:'original_readback'});
+  const inventory=await readExcelWorksheetInventoryThroughMake({binding:base,runScenario});
+  const binding=bindCaptureInventory(base,inventory,config);
+  const read=await readExcelPeriodThroughMake({binding,columnMap:config,runScenario});
+  if(!read.proof.externalRevisionIndependentlyVerified||read.privateProviderRows.length!==1||
+     read.proof.bindingFingerprint!==binding.proof.bindingFingerprint)fail('CAPTURE_READBACK');
+  const rows=read.privateProviderRows[0].values;
+  return {scope:binding.scope,roundId:config.roundId,revision:read.proof.sourceRevision,
+    fingerprint:binding.proof.bindingFingerprint,readAt:new Date().toISOString(),
+    entries:rows.slice(5).flatMap((row,i)=>row.slice(0,8).some(x=>str(x))?
+      [{row:i+6,plan:row.slice(0,8),results:row.slice(8),rowHash:sha(row)}]:[])};
+}
+
+export function captureTiming(start,now,target=12){
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(now)||!(target>=10&&target<=15))fail('CAPTURE_TIME');
+  const at=m=>start-m*60000;
+  return {preventive:[at(60),at(30)],open:at(15),target:at(target),close:at(10),
+    state:now>at(10)?'EXPIRED':now<at(target)?'WAIT':'VERIFY_NOW'};
+}
+
+export function salesFromCompleteMap(seats){
+  if(!Array.isArray(seats)||!seats.length||new Set(seats.map(s=>s.id)).size!==seats.length||
+    !seats.every(s=>str(s.id)&&(['available','unavailable'].includes(s.state)||
+     (s.state==='excluded'&&str(s.exhibitorProof)))))fail('CAPTURE_AMBIGUOUS');
+  const sold=seats.filter(s=>s.state==='unavailable').length;
+  const free=seats.filter(s=>s.state==='available').length;
+  return {sold,free,capacity:sold+free};
+}

@@ -156,3 +156,27 @@ export async function resolveCountryHrPeriodBinding({db,tenantId,projectId,count
       providerBindingId:bindingId,mappingRef:country.mappingRef,...(setting.readRangeAddress!==undefined?{readRangeAddress:str(setting.readRangeAddress)}:{})}
   };
 }
+
+// Private server-side extension. Reuse the original workbook, never its visit sheet.
+export function bindCaptureInventory(original, inventory, config) {
+  const {scope,proof,privateProvider:p}=original;
+  const {roundId,worksheetId,worksheetName='Capturas Factor Corrección',lastRow=40}=config;
+  if(!id(roundId)||config.purpose!=='remote_capture'||!privateId(worksheetId)||
+    !['tenantId','projectId','countryCode','periodId'].every(k=>scope[k]===config[k])||
+    config.workbookSha256!==sha(p.driveId+'\0'+p.itemId)||proof.workbookSha256!==config.workbookSha256||
+    !Number.isInteger(lastRow)||lastRow<6||lastRow>200||!id(config.contractId))fail('CAPTURE_SCOPE');
+  const sheets=inventory.worksheets;
+  if(inventory.complete!==true||!Array.isArray(sheets)||!sheets.every(x=>x?.id&&x.name)||
+     inventory.inventoryHash!==sha(JSON.stringify(sheets))||!str(worksheetName)||parseWorksheetTitle(worksheetName)?.periodKey||
+     p.worksheets.some(s=>s.worksheetId===worksheetId||s.worksheetName===worksheetName))
+    fail('CAPTURE_INVENTORY');
+  const matches=sheets.filter(x=>x.id===worksheetId||x.name===worksheetName);
+  if(matches.length!==1||matches[0].id!==worksheetId||matches[0].visibility!=='Visible'||
+     matches[0].name!==worksheetName)fail('CAPTURE_SHEET');
+  const bindingFingerprint=sha(JSON.stringify([proof.bindingFingerprint,inventory.inventoryHash,config]));
+  return {scope,proof:{...proof,purpose:'remote_capture',roundId,bindingFingerprint,
+    worksheetCount:1,worksheetSetSha256:sha(JSON.stringify(matches)),mappingSha256:sha(config.contractId),
+    writePolicy:'external_read_only',hrWrites:false,inventoryHash:inventory.inventoryHash},
+    privateProvider:{...p,mappingRef:config.contractId,readRangeAddress:'A1:N'+lastRow,
+      worksheets:[{worksheetName,worksheetId,scenarioKey:null}]}};
+}

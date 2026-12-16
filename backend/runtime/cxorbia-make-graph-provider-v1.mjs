@@ -55,7 +55,14 @@ export function verifyMakeGraphReadOutput(out,scope,worksheet,rangeAddress,contr
   if(!Array.isArray(first)||!Array.isArray(second)||Number(out.rowCount1)!==first.length||Number(out.rowCount2)!==second.length)fail('PROVIDER_FAILURE','ROW_SHAPE_MISMATCH');
   const firstHash=digest(first),secondHash=digest(second);
   if(firstHash!==secondHash||!/^[a-f0-9]{64}$/i.test(str(out.hash1))||out.hash1!==out.hash2)fail('PROVIDER_FAILURE','INDEPENDENT_SOURCE_REVISION_CONFLICT');
-  const mapping=validateGraphColumnMap(first,contract,scope.countryCode);
+  let mapping;
+  if(contract?.purpose==='remote_capture'){
+    if(rangeAddress!=='A1:N'+(contract.lastRow??40)||first.length!==(contract.lastRow??40)||
+       !first.every(r=>Array.isArray(r)&&r.length===14)||contract.headers?.length!==14||
+       !Array.isArray(contract.headers)||!contract.headers.every((h,i)=>str(h)&&str(h)===str(first[4][i])))
+       fail('MAPPING_FAILURE','CAPTURE_HEADER_OR_RANGE');
+    mapping={headerRow:5,purpose:'remote_capture'};
+  }else mapping=validateGraphColumnMap(first,contract,scope.countryCode);
   return {privateRows:first,providerRevision:firstHash,proof:{worksheetFingerprint:digest([scope.bindingFingerprint,worksheet.worksheetId]),
     sourceContentSha256:firstHash,rowsReturned:first.length,...mapping,independentReadback:true,remoteRevisionVerified:true,
     method:'GET_GRAPH_WORKBOOK_RANGE_VIA_MAKE',hrWrites:0,providerWriteRequests:0,production:false}};
