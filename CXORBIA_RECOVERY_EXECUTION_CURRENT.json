@@ -1,5 +1,169 @@
 {
-  "rolaP0Owner20261216": {"id":"PORT-ORD-CX-20261216-ROLA-P0-01","owner":"CXOrbia","ack":"ACK explícito de recepción del mandato integral §§1–42 y delta vinculante 2026-12-16","iteration":"I3","status":"HOLD","base":"a5827cb178b611f4629108187a2ccf9ecb3c06af","descriptor":"93dfc089f98e99ff2c67486d7e8a616acf80ebd6","sourceRetained":"50dbfaefe8fb9cda70bb763902cbeaa2409a1e12","admitted":0,"publication":false},
+  "rolaP0Owner20261216": {
+  "id": "PORT-ORD-CX-20261216-ROLA-P0-01",
+  "owner": "CXOrbia",
+  "ack": "ACK explícito de recepción del mandato integral §§1–42 y delta vinculante 2026-12-16",
+  "iteration": "I3",
+  "status": "HOLD",
+  "base": "a5827cb178b611f4629108187a2ccf9ecb3c06af",
+  "descriptor": "93dfc089f98e99ff2c67486d7e8a616acf80ebd6",
+  "sourceRetained": "50dbfaefe8fb9cda70bb763902cbeaa2409a1e12",
+  "admitted": 0,
+  "publication": false,
+  "sourceDelta": "57b1da011903424e80d83ca3cf3ddd619804626a",
+  "readbackFiles": 4,
+  "lab": "node24 6/6 synthetic only",
+  "ORD13": "a5c6a98c03b258511dcca0e2c1f7b3a5464ea479f4953c9e8a859bc464cb546d 22/22",
+  "ART05": "e06287919e338c7dbe6a5e1755db88a7f010a2d1c31e5d39ad5e11b8ad409796 19/19",
+  "cloud": "cxorbia-live-hr-dev + cxorbia-c6-direct-runner-dev us-central1, Firestore nam5, Firebase Storage, Drive API and Monitoring present. Scheduler and Tasks absent from enabled list. No new resources.",
+  "bindings": "HN NI GT SV HOLD. Direct SharePoint URL 400. No B14 cloud execution.",
+  "native": {
+    "status": "OK",
+    "entries": [
+      {
+        "approval_id": "e02-v2-rollback-proof",
+        "status": "NOT_ELIGIBLE"
+      },
+      {
+        "approval_id": "gi-request35-qa-auth19-once",
+        "status": "NOT_ELIGIBLE"
+      }
+    ],
+    "admitted": 0,
+    "configured": true,
+    "caller_identity": "NOT_ASSERTED",
+    "publication_requires_native_gate": true
+  },
+  "pilot39": [
+    {
+      "id": 1,
+      "status": "HOLD",
+      "cause": "HR sin lectura cloud"
+    },
+    {
+      "id": 2,
+      "status": "HOLD",
+      "cause": "HN sala pendiente, NI preselección"
+    },
+    {
+      "id": 3,
+      "status": "HOLD",
+      "cause": "cartelera sin conciliación cloud"
+    },
+    {
+      "id": 4,
+      "status": "HOLD",
+      "cause": "sin tarea"
+    },
+    {
+      "id": 5,
+      "status": "HOLD",
+      "cause": "sin disparo"
+    },
+    {
+      "id": 6,
+      "status": "HOLD",
+      "cause": "sin navegador cloud"
+    },
+    {
+      "id": 7,
+      "status": "HOLD",
+      "cause": "sin captura"
+    },
+    {
+      "id": 8,
+      "status": "HOLD",
+      "cause": "sin original"
+    },
+    {
+      "id": 9,
+      "status": "HOLD",
+      "cause": "sin timestamp"
+    },
+    {
+      "id": 10,
+      "status": "HOLD",
+      "cause": "sin imagen"
+    },
+    {
+      "id": 11,
+      "status": "HOLD",
+      "cause": "sin objeto"
+    },
+    {
+      "id": 12,
+      "status": "HOLD",
+      "cause": "sin plano inocuo"
+    },
+    {
+      "id": 13,
+      "status": "HOLD",
+      "cause": "sin registro"
+    },
+    {
+      "id": 14,
+      "status": "HOLD",
+      "cause": "sin copia Drive"
+    },
+    {
+      "id": 15,
+      "status": "HOLD",
+      "cause": "sin archivo"
+    },
+    {
+      "id": 16,
+      "status": "HOLD",
+      "cause": "sin fuente test vinculada"
+    },
+    {
+      "id": 17,
+      "status": "HOLD",
+      "cause": "sin write"
+    },
+    {
+      "id": 18,
+      "status": "HOLD",
+      "cause": "grupo pendiente"
+    },
+    {
+      "id": 19,
+      "status": "HOLD",
+      "cause": "sin publicación"
+    },
+    {
+      "id": 20,
+      "status": "HOLD",
+      "cause": "sin etapa real"
+    },
+    {
+      "id": 21,
+      "status": "HOLD",
+      "cause": "sin prueba de cambio cloud"
+    },
+    {
+      "id": 22,
+      "status": "HOLD",
+      "cause": "sin ciclo autónomo"
+    },
+    {
+      "id": 23,
+      "status": "HOLD",
+      "cause": "sin resultados"
+    },
+    {
+      "id": 24,
+      "status": "HOLD",
+      "cause": "PARCIAL source adaptadores solamente"
+    },
+    {
+      "id": 25,
+      "status": "HOLD",
+      "cause": "sin continuidad operativa"
+    }
+  ],
+  "cost": "No new commitments; actual usage unmeasured",
+  "next": "E02 administrator: admit scoped DEV ROLA preflight B14 + original publisher, no D07 reuse. Verify exact workbook and sheet identity, provider safety and cost before scheduling. NI Galerías sala 6 11:50/17:30/20:35 hold automatic preselection; HN Choluteca 14:20 correction, room unverified."
+},
   "schemaVersion": "cxorbia.recovery.execution-current.v1",
   "c3Run2500VerifiedReadback": {
     "id": "CXORBIA-I3-C3-RUN2500-VERIFIED-READBACK-20261113",
