@@ -1,4 +1,5 @@
 {
+  "rolaP0Owner20261216": {"id":"PORT-ORD-CX-20261216-ROLA-P0-01","owner":"CXOrbia","ack":"ACK explícito de recepción del mandato integral §§1–42 y delta vinculante 2026-12-16","iteration":"I3","status":"HOLD","base":"a5827cb178b611f4629108187a2ccf9ecb3c06af","descriptor":"93dfc089f98e99ff2c67486d7e8a616acf80ebd6","sourceRetained":"50dbfaefe8fb9cda70bb763902cbeaa2409a1e12","admitted":0,"publication":false},
   "schemaVersion": "cxorbia.recovery.execution-current.v1",
   "c3Run2500VerifiedReadback": {
     "id": "CXORBIA-I3-C3-RUN2500-VERIFIED-READBACK-20261113",
