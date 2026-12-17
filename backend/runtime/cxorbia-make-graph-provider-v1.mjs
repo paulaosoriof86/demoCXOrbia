@@ -57,11 +57,13 @@ export function verifyMakeGraphReadOutput(out,scope,worksheet,rangeAddress,contr
   if(firstHash!==secondHash||!/^[a-f0-9]{64}$/i.test(str(out.hash1))||out.hash1!==out.hash2)fail('PROVIDER_FAILURE','INDEPENDENT_SOURCE_REVISION_CONFLICT');
   let mapping;
   if(contract?.purpose==='remote_capture'){
-    if(rangeAddress!=='A1:N'+(contract.lastRow??40)||first.length!==(contract.lastRow??40)||
+    const headerRow=contract.headerRow;
+    if(!Number.isInteger(headerRow)||headerRow<1||headerRow>=first.length||
+       rangeAddress!=='A1:N'+(contract.lastRow??40)||first.length!==(contract.lastRow??40)||
        !first.every(r=>Array.isArray(r)&&r.length===14)||contract.headers?.length!==14||
-       !Array.isArray(contract.headers)||!contract.headers.every((h,i)=>str(h)&&str(h)===str(first[4][i])))
+       !Array.isArray(contract.headers)||!contract.headers.every((h,i)=>str(h)&&str(h)===str(first[headerRow-1][i])))
        fail('MAPPING_FAILURE','CAPTURE_HEADER_OR_RANGE');
-    mapping={headerRow:5,purpose:'remote_capture'};
+    mapping={headerRow,purpose:'remote_capture'};
   }else mapping=validateGraphColumnMap(first,contract,scope.countryCode);
   return {privateRows:first,providerRevision:firstHash,proof:{worksheetFingerprint:digest([scope.bindingFingerprint,worksheet.worksheetId]),
     sourceContentSha256:firstHash,rowsReturned:first.length,...mapping,independentReadback:true,remoteRevisionVerified:true,

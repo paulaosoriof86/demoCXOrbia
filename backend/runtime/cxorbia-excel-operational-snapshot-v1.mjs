@@ -423,6 +423,12 @@ import {readExcelWorksheetInventoryThroughMake,readExcelPeriodThroughMake} from 
 
 // Server-only. config comes from the scoped integration setting, never a browser payload.
 export async function captureSnapshot({db,scope,config,runScenario}){
+  if(!Number.isInteger(config.firstDataRow)||config.firstDataRow<=config.headerRow||
+     config.firstDataRow>config.lastRow||!Number.isInteger(config.lastRow)||config.lastRow>=200)
+     fail('CAPTURE_RANGE_CONFIG');
+  const lastDataRow=config.lastRow;
+  // B14 reads through the next row; never silently drop an adjacent extension.
+  config={...config,lastRow:lastDataRow+1};
   const base=await resolveCountryHrPeriodBinding({...scope,db,purpose:'original_readback'});
   const inventory=await readExcelWorksheetInventoryThroughMake({binding:base,runScenario});
   const binding=bindCaptureInventory(base,inventory,config);
@@ -430,10 +436,13 @@ export async function captureSnapshot({db,scope,config,runScenario}){
   if(!read.proof.externalRevisionIndependentlyVerified||read.privateProviderRows.length!==1||
      read.proof.bindingFingerprint!==binding.proof.bindingFingerprint)fail('CAPTURE_READBACK');
   const rows=read.privateProviderRows[0].values;
+  if(rows[lastDataRow].some(x=>str(x)))fail('CAPTURE_SPILL');
+  if(rows.slice(config.headerRow,config.firstDataRow-1).some(row=>row.some(x=>str(x))))
+    fail('CAPTURE_UNMAPPED_ROW');
   return {scope:binding.scope,roundId:config.roundId,revision:read.proof.sourceRevision,
     fingerprint:binding.proof.bindingFingerprint,readAt:new Date().toISOString(),
-    entries:rows.slice(5).flatMap((row,i)=>row.slice(0,8).some(x=>str(x))?
-      [{row:i+6,plan:row.slice(0,8),results:row.slice(8),rowHash:sha(row)}]:[])};
+    entries:rows.slice(config.firstDataRow-1,lastDataRow).flatMap((row,i)=>row.slice(0,8).some(x=>str(x))?
+      [{row:i+config.firstDataRow,plan:row.slice(0,8),results:row.slice(8),rowHash:sha(row)}]:[])};
 }
 
 export function captureTiming(start,now,target=12){
@@ -450,4 +459,28 @@ export function salesFromCompleteMap(seats){
   const sold=seats.filter(s=>s.state==='unavailable').length;
   const free=seats.filter(s=>s.state==='available').length;
   return {sold,free,capacity:sold+free};
+}
+
+// Only a durable, validated original may generate downstream work.
+// Firestore transactions fence duplicate deliveries; no provider call inside a retry.
+export async function stageCaptureWork({db,scope,roundId,sessionId,revision,original,kind}){
+ const parts=[scope.tenantId,scope.projectId,scope.countryCode,roundId,sessionId,revision];
+ if(!parts.every(x=>typeof x==='string'&&/^[A-Za-z0-9_:-]{1,180}$/.test(x))||
+   !['captured','schedule','failure','risk','sync_error','recovered','closed'].includes(kind))fail('OUTBOX_SCOPE');
+ const root='tenants/'+scope.tenantId+'/projects/'+scope.projectId;
+ const key=sha(parts), eventId=sha([key,kind,original?.sha256??null]);
+ const source=db.doc(root+'/captureSessions/'+key),out=db.doc(root+'/captureOutbox/'+eventId);
+ return db.runTransaction(async tx=>{
+   const current=(await tx.get(source)).data();
+   if(!current||current.revision!==revision||current.sessionId!==sessionId||
+      current.roundId!==roundId||current.countryCode!==scope.countryCode)fail('OUTBOX_STALE');
+   if(kind==='captured'&&(!/^[a-f0-9]{64}$/.test(original?.sha256??'')||
+     current.originalSha256!==original.sha256||current.storage!=='VERIFIED'||current.validation!=='VALID'))
+      fail('ORIGINAL_UNVERIFIED');
+   if((await tx.get(out)).exists)return {eventId,duplicate:true};
+   tx.create(out,{eventId,sessionKey:key,kind,revision,originalSha256:original?.sha256??null,
+     whatsapp:'HOLD_DESTINATION',sendEnabled:false,
+     ...(kind==='captured'?{drive:'PENDING',hr:'HOLD_WRITE_GATE'}:{})});
+   return {eventId,duplicate:false};
+ });
 }
