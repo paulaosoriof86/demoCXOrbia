@@ -1,4 +1,15 @@
 {
+  "rolaDeltaAck1811GT": {
+  "ack": "ACK explícito INTERVENCIÓN EJECUTIVA P0 — RETORNO I3 / DELTA VINCULANTE 16/12/2026 GT",
+  "order": "PORT-ORD-CX-20261216-ROLA-P0-01",
+  "document": "1T9-XwnHT7yLPXX6HrmgtADr7v2aHje6PP835mmv1fxg",
+  "modified": "2026-12-17T00:11:16.767Z",
+  "base": "ea2c96dad6e853ca13adcb90cb694e6bc15a68d7",
+  "owner": "CXOrbia",
+  "status": "HOLD",
+  "excluded": "Choluteca remote this round; Cinemas NI HOLD; salas 6/10 unapproved; no checkout",
+  "admitted": 0
+},
   "rolaP0Owner20261216": {
   "id": "PORT-ORD-CX-20261216-ROLA-P0-01",
   "owner": "CXOrbia",
