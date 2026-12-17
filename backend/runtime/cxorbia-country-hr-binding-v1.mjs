@@ -177,6 +177,6 @@ export function bindCaptureInventory(original, inventory, config) {
   return {scope,proof:{...proof,purpose:'remote_capture',roundId,bindingFingerprint,
     worksheetCount:1,worksheetSetSha256:sha(JSON.stringify(matches)),mappingSha256:sha(config.contractId),
     writePolicy:'external_read_only',hrWrites:false,inventoryHash:inventory.inventoryHash},
-    privateProvider:{...p,mappingRef:config.contractId,readRangeAddress:'A1:N'+lastRow,
+    privateProvider:{...p,mappingRef:config.contractId,readRangeAddress:'A1:W'+lastRow,
       worksheets:[{worksheetName,worksheetId,scenarioKey:null}]}};
 }

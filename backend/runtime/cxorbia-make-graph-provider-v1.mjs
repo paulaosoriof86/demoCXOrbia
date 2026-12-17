@@ -59,8 +59,8 @@ export function verifyMakeGraphReadOutput(out,scope,worksheet,rangeAddress,contr
   if(contract?.purpose==='remote_capture'){
     const headerRow=contract.headerRow;
     if(!Number.isInteger(headerRow)||headerRow<1||headerRow>=first.length||
-       rangeAddress!=='A1:N'+(contract.lastRow??40)||first.length!==(contract.lastRow??40)||
-       !first.every(r=>Array.isArray(r)&&r.length===14)||contract.headers?.length!==14||
+       rangeAddress!=='A1:W'+(contract.lastRow??40)||first.length!==(contract.lastRow??40)||
+       !first.every(r=>Array.isArray(r)&&r.length===23)||contract.headers?.length!==23||
        !Array.isArray(contract.headers)||!contract.headers.every((h,i)=>str(h)&&str(h)===str(first[headerRow-1][i])))
        fail('MAPPING_FAILURE','CAPTURE_HEADER_OR_RANGE');
     mapping={headerRow,purpose:'remote_capture'};

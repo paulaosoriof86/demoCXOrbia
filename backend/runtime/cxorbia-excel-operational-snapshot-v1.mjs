@@ -442,7 +442,9 @@ export async function captureSnapshot({db,scope,config,runScenario}){
   return {scope:binding.scope,roundId:config.roundId,revision:read.proof.sourceRevision,
     fingerprint:binding.proof.bindingFingerprint,readAt:new Date().toISOString(),
     entries:rows.slice(config.firstDataRow-1,lastDataRow).flatMap((row,i)=>row.slice(0,8).some(x=>str(x))?
-      [{row:i+config.firstDataRow,plan:row.slice(0,8),results:row.slice(8),rowHash:sha(row)}]:[])};
+      [{row:i+config.firstDataRow,plan:row.slice(0,8),results:row.slice(8,14),
+        format:row[14],linkLabels:row.slice(15,17),actualDate:row[17],target:row[18],
+        metrics:row.slice(19,22),monitoringStatus:row[22],rowHash:sha(row)}]:[])};
 }
 
 export function captureTiming(start,now,target=12){
@@ -483,4 +485,56 @@ export async function stageCaptureWork({db,scope,roundId,sessionId,revision,orig
      ...(kind==='captured'?{drive:'PENDING',hr:'HOLD_WRITE_GATE'}:{})});
    return {eventId,duplicate:false};
  });
+}
+
+// Pure scheduling projection. Never interpret missing reads as cancellations.
+export function captureRadar(sessions,now,heartbeat,capacity){
+ if(!Array.isArray(sessions)||!Number.isInteger(capacity)||capacity<0)fail('RADAR_INPUT');
+ const stale=!Number.isSafeInteger(heartbeat)||heartbeat>now||now-heartbeat>=300000;
+ const ids=new Set();
+ return sessions.map(s=>{
+  if(!str(s.key)||ids.has(s.key))fail('DUPLICATE_SESSION');
+  ids.add(s.key);
+  const t=captureTiming(s.start,now);
+  const simultaneous=sessions.filter(x=>x.start===s.start).length;
+  const reasons=[];
+  if(stale)reasons.push('WATCHDOG');
+  if(s.innocuous!==true)reasons.push('PROVIDER_HOLD');
+  if(s.liveVerified!==true)reasons.push('SOURCE_HOLD');
+  if(capacity<simultaneous)reasons.push('CAPACITY');
+  if(t.state==='EXPIRED')reasons.push('EXPIRED');
+  return {...t,key:s.key,simultaneous,reasons,prepare:s.start-1200000,alert:s.start-1020000,
+    escalation:now>=t.preventive[0]&&reasons.length>0};
+ });
+}
+
+// Isolated notification preparation; no delivery or API calls here.
+export function captureAlert(event,binding){
+ if(!['risk','failure','recovered','captured','schedule','sync_error','closed'].includes(event.kind)||
+    !str(event.key)||!str(event.revision)||!Number.isInteger(event.attempt)||event.attempt<0)fail('ALERT_INPUT');
+ const id=sha([event.key,event.revision,event.kind]);
+ const verified=binding?.verified===true&&binding?.subject==='Proyecto Cines – Operaciones'&&
+   /^\d+(?:-\d+)?@g\.us$/.test(binding.groupId)&&binding.groupId===binding.requestedId&&binding.sender===binding.expectedSender&&
+   /^\d+@c\.us$/.test(binding.sender);
+ const status=event.uncertain?'RECONCILE':!verified?'HOLD_BINDING':event.attempt>=3?'REVIEW':'MOCK';
+ return {id,status,sendEnabled:false,delaySeconds:status==='MOCK'?[0,15,45][event.attempt]:null,
+   message:'[PRUEBA ROLA] '+({risk:'Riesgo de ventana',failure:'Falla de captura',recovered:'Recuperación',captured:'Captura validada',schedule:'Cambio de horario',sync_error:'Error de sincronización',closed:'Cierre de jornada'})[event.kind]+' · '+id.slice(0,12)};
+}
+
+// Bound bucket and authorized session identity supplied by the backend.
+export async function preserveCapture(bucket,scope,png,capturedAt){
+ const fields=['tenantId','projectId','roundId','countryCode','sessionId','revision','moment'];
+ if(!fields.every(k=>typeof scope[k]==='string'&&str(scope[k]))||!Number.isSafeInteger(capturedAt)||
+   !Buffer.isBuffer(png)||png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')fail('ORIGINAL_INPUT');
+ const id=sha(fields.map(k=>scope[k])),digest=crypto.createHash('sha256').update(png).digest('hex');
+ const key='captures/'+id+'.png',file=bucket.file(key);
+ try{
+   await file.save(png,{resumable:false,validation:'crc32c',preconditionOpts:{ifGenerationMatch:0},
+    metadata:{contentType:'image/png',metadata:{sha256:digest,capturedAt:String(capturedAt)}}});
+ }catch(e){if(Number(e.code)!==412)throw e;}
+ const [meta]=await file.getMetadata();
+ if(!meta.generation||meta.metadata?.sha256!==digest||meta.metadata?.capturedAt!==String(capturedAt))fail('ORIGINAL_CONFLICT');
+ const [copy]=await bucket.file(key,{generation:meta.generation}).download();
+ if(!png.equals(copy))fail('ORIGINAL_READBACK');
+ return {id,key,generation:meta.generation,sha256:digest,capturedAt,storage:'VERIFIED',validation:'PENDING',drive:'PENDING'};
 }
