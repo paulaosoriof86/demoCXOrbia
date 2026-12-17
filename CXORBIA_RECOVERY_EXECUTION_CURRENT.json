@@ -1,4 +1,51 @@
 {
+  "rolaB14MetadataOwner01": {
+  "ack": "MSP TRANSVERSAL | AUTORIZACIÓN FOCAL Y RETORNO MATERIAL B14 — 16/12/2026 GT",
+  "iteration": "I3",
+  "status": "HOLD",
+  "commit": "2d009a9afcc15741f11df4015f7511ade3ac76aa",
+  "tree": "5c77383a71ba609e5bd4452c2bce097ee5adc461",
+  "path": "tools/qa/rola-b14-preflight",
+  "readback": 7,
+  "owner": "CXOrbia",
+  "order": "PORT-ORD-CX-20261216-ROLA-P0-01",
+  "operation": "CX-ROLA-B14-META-01",
+  "nativeGateReceipt": "CX-ROLA-B14-META-01-CERTIFY-DEV-OWNER-01",
+  "decision": "CERTIFY DEV METADATA BUNDLE ONLY",
+  "registryApproval": false,
+  "dispatch": false,
+  "manifest": {
+    "path": "manifest.json",
+    "bytes": 1418,
+    "sha256": "26d748d30e0fff73af664c5180b80ef151b1d6ebdca46fa38ed49e91c5422040"
+  },
+  "bundle": {
+    "bytes": 5724,
+    "sha256": "96c7d47624484ec0d2aa09bb8340e45f38ae42bd6d2b7cd693b3e3f82e94f1e0"
+  },
+  "baseline": {
+    "uid": "70b3de88-41ad-4f13-8e24-18d88858bc93",
+    "generation": 403,
+    "latestReadyRevisionName": "cxorbia-live-hr-dev-00395-lnc",
+    "url": "https://cxorbia-live-hr-dev-mzgge2pnia-uc.a.run.app",
+    "revisionUid": "75ae214b-5019-45f1-b031-ff88bbc4741b",
+    "image": "gcr.io/cxorbia-backend-dev/cxorbia-live-hr-dev@sha256:5da1a3e6844edf62628a3c8b6f95bf118a41fcc2ba1bf6ec1d7de776ebbaf9f1"
+  },
+  "job": "projects/cxorbia-backend-dev/locations/us-central1/jobs/cxorbia-rola-b14-meta-01",
+  "runtime": "cx-rola-b14-meta@cxorbia-backend-dev.iam.gserviceaccount.com",
+  "invoker": "port-tech-runner@port-tech-executor.iam.gserviceaccount.com",
+  "image": "docker.io/library/node@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+  "compressedBytes": 81276370,
+  "proof": "Node 24.24.0 local exact job args 1 positive 10 negative. Gate 2 positive 11 negative incl drift. Two Make scenario_get matches. No image pull, container or native execution claimed.",
+  "scope": "Check Make metadata twice (precreate and admission) via original authorized scenario_get 10200465 only, team 1975919, connection 9089470 inactive scenario. Deliver sanitized metadata to job by sealed args. Offline contract verification only. No Graph grant, eTag/cTag/version or HR read proved. No send, publish, checkout, Graph, API activation, scheduler, queues, secrets or runtime network calls.",
+  "instructions": [
+    "Pin full owner commit from GitHub control. Check manifest digest against control, then file hashes before running any code. No shell in Job. No rebuild. Original Dockerfile Node dependency pinned to linux amd64. Use exact job.json Cloud Run v2 body, parent projects/cxorbia-backend-dev/locations/us-central1 jobId cxorbia-rola-b14-meta-01. Do not separate eval arguments or expand variables.",
+    "Original operator authenticates all evidence. Before mutation feed owner_gate.py precreate on stdin fresh evidence matching gate_test.py schema but never fixtures. Require target absence, exclusive journal and verified cost. Never grant general roles. Dedicated keyless runtime zero project roles or secret access. Operator needs iam.serviceAccounts.create and run.jobs.create on DEV, iam.serviceAccounts.actAs on this SA only. Existing E02 VM identity 8572463424002647083 must match authenticated invoker. Limit to run.jobs.run and run.jobs.get on this job, run.executions.get on child; no run.jobs.runWithOverrides. Operator retains scoped readback and rollback. No inherited broad grants accepted.",
+    "Independent v2 GET Ready, UID generation 1; verify exact template incl SA, command, args, CPU, RAM, task count, retry, timeout, image. Reject additional containers, mounts, secrets, VPC, env, overrides or unexpected fields. Normalize only documented server defaults. Verify protected baseline 100% traffic unchanged and Legacy untouched. Supply verified readback and fresh Make metadata to owner_gate.py check. Fail closed on missing fields or nonzero exit.",
+    "MSP registry-v2 only CERTIFY DEV cloud_run_job single-use approval bound to UID generation template digest caller and evidence. At most 900 s from check. Recheck before dispatch. Ready and ADMITTED required. Atomic journal consume before execute_approved_job. Never retry uncertain ack. Match execution parent, one task, attempts, exit 0, METADATA_CONTRACT_PASS, execution id, input digest and cost. Roll back only exact new job by UID and dedicated grants/SA after verifying no other consumer and no execution in progress. Preserve receipt."
+  ],
+  "cost": "USD 1 cumulative hard admission threshold in integer microUSD. Reject absent or unverified upper bounds and prior spend. No build, Make run or workload network. Direct public Docker Hub image; verify import, logs, other charges independently. 1 vCPU, 0.5 GiB, 60s timeout, 1 task, parallelism 1, retries 0. 19 microUSD/s at list rate, minimum 60s = 1140 microUSD; reserve >=17100 microUSD for Run (900s conservative envelope, not a billing cap). Require proven lifetime bound and journal lock. No automatic grant based on estimate or alert."
+},
   "rolaE02DeltaI3": {
   "order": "PORT-ORD-CX-20261216-ROLA-P0-01",
   "owner": "CXOrbia",
