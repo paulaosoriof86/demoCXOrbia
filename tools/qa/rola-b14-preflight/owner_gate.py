@@ -52,13 +52,39 @@ def admit(proof,precreate=False):
  require(live==json.loads(read('metadata.json')))
  now=time.time()
  require(0<=now-proof['checkedUnix']<=60 and proof['checkedUnix']<=now<proof['expiresUnix']<=proof['checkedUnix']+900)
- for k in ['exclusive','unused','baselineIntact','noOverrides','noOtherGrants','meterVerified','journalLocked']:
+ for k in ['exclusive','unused','baselineIntact','noOverrides','noOtherGrants','journalLocked']:
   require(proof[k] is True)
+ # Only platform Logging has residual uncertainty. MSP authenticates
+ # the journal, tariff evidence and scoped receipts before either phase.
+ require('meterVerified' not in proof)
  costs=proof['upperMicroUSD']
- require(set(costs)=={'prior','import','build','run','network','make','logging','other'})
+ require(set(costs)=={'prior','import','build','run','network','make','other'})
  require(all(type(x)==int and x>=0 for x in costs.values()))
- require(costs['run']>=17100 and sum(costs.values())<=1000000)
- require(costs['build']==costs['make']==costs['network']==0)
+ require(costs['run']>=17100 and costs['build']==costs['make']==costs['network']==0)
+ evidence=proof['costEvidence']
+ require(set(evidence)==set(costs))
+ for key,amount in costs.items():
+  record=evidence[key]
+  require(record['operation']==m['operation'] and record['category']==key)
+  require(type(record['microUSD'])==int and record['microUSD']==amount)
+  require(record['verified'] is True and isinstance(record['ref'],str) and record['ref'].strip())
+ policy=proof['loggingPolicy']
+ require(policy['authority']=='PORT-ORD-CX-20261216-ROLA-P0-01/USD5-20261216')
+ require(policy['job']==m['resource'] and policy['operation']==m['operation'])
+ require(policy['residual']=='PLATFORM_LOGGING_ONLY')
+ require(policy['reconcile']=='EXECUTION_UID_AND_JOURNAL' and policy['lateOverrun']=='ALERT_DIRECTION_BLOCK_REPLAY')
+ require(isinstance(policy['journalRef'],str) and policy['journalRef'].strip())
+ require(policy['journalRef']==evidence['prior']['ref'])
+ require(isinstance(policy['forecastRef'],str) and policy['forecastRef'].strip())
+ forecast=policy['expectedMicroUSD']
+ reserve=policy['reserveMicroUSD']
+ require(type(forecast)==int and type(reserve)==int and 0<=forecast<=reserve)
+ # Assign all remaining headroom, never represent it as a measured upper bound.
+ require(reserve>0 and sum(costs.values())+reserve==5000000)
+ print(json.dumps(dict(operation=m['operation'],priorMicroUSD=costs['prior'],
+   runEstimate60sMicroUSD=1140,runReserveMicroUSD=costs['run'],
+   loggingExpectedMicroUSD=forecast,loggingReserveMicroUSD=reserve,
+   cumulativeReserveMicroUSD=5000000,actualMicroUSD=None,reconciliation='PENDING_EXECUTION')))
  print('LOCAL_CONSTRAINTS_PASS_ONLY')
 if __name__=='__main__':
  if sys.argv[1:]==['lab']:lab()

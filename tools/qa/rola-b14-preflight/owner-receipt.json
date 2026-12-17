@@ -2,14 +2,14 @@
   "owner": "CXOrbia",
   "order": "PORT-ORD-CX-20261216-ROLA-P0-01",
   "operation": "CX-ROLA-B14-META-01",
-  "nativeGateReceipt": "CX-ROLA-B14-META-01-CERTIFY-DEV-OWNER-01",
+  "nativeGateReceipt": "CX-ROLA-B14-META-01-CERTIFY-DEV-OWNER-02",
   "decision": "CERTIFY DEV METADATA BUNDLE ONLY",
   "registryApproval": false,
   "dispatch": false,
   "manifest": {
     "path": "manifest.json",
     "bytes": 1418,
-    "sha256": "26d748d30e0fff73af664c5180b80ef151b1d6ebdca46fa38ed49e91c5422040"
+    "sha256": "423057577a1d2ae1630fa9ab9887022cb6a35ca8acbe9cb5d8339cda1085e825"
   },
   "bundle": {
     "bytes": 5724,
@@ -28,7 +28,7 @@
   "invoker": "port-tech-runner@port-tech-executor.iam.gserviceaccount.com",
   "image": "docker.io/library/node@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
   "compressedBytes": 81276370,
-  "proof": "Node 24.24.0 local exact job args 1 positive 10 negative. Gate 2 positive 11 negative incl drift. Two Make scenario_get matches. No image pull, container or native execution claimed.",
+  "proof": "Economic differential LAB 6 positive + 9 non-economic and 144 economic rejections. Unchanged payload retains prior 1 positive + 10 negative LAB. No native admission.",
   "scope": "Check Make metadata twice (precreate and admission) via original authorized scenario_get 10200465 only, team 1975919, connection 9089470 inactive scenario. Deliver sanitized metadata to job by sealed args. Offline contract verification only. No Graph grant, eTag/cTag/version or HR read proved. No send, publish, checkout, Graph, API activation, scheduler, queues, secrets or runtime network calls.",
   "instructions": [
     "Pin full owner commit from GitHub control. Check manifest digest against control, then file hashes before running any code. No shell in Job. No rebuild. Original Dockerfile Node dependency pinned to linux amd64. Use exact job.json Cloud Run v2 body, parent projects/cxorbia-backend-dev/locations/us-central1 jobId cxorbia-rola-b14-meta-01. Do not separate eval arguments or expand variables.",
@@ -36,5 +36,5 @@
     "Independent v2 GET Ready, UID generation 1; verify exact template incl SA, command, args, CPU, RAM, task count, retry, timeout, image. Reject additional containers, mounts, secrets, VPC, env, overrides or unexpected fields. Normalize only documented server defaults. Verify protected baseline 100% traffic unchanged and Legacy untouched. Supply verified readback and fresh Make metadata to owner_gate.py check. Fail closed on missing fields or nonzero exit.",
     "MSP registry-v2 only CERTIFY DEV cloud_run_job single-use approval bound to UID generation template digest caller and evidence. At most 900 s from check. Recheck before dispatch. Ready and ADMITTED required. Atomic journal consume before execute_approved_job. Never retry uncertain ack. Match execution parent, one task, attempts, exit 0, METADATA_CONTRACT_PASS, execution id, input digest and cost. Roll back only exact new job by UID and dedicated grants/SA after verifying no other consumer and no execution in progress. Preserve receipt."
   ],
-  "cost": "USD 1 cumulative hard admission threshold in integer microUSD. Reject absent or unverified upper bounds and prior spend. No build, Make run or workload network. Direct public Docker Hub image; verify import, logs, other charges independently. 1 vCPU, 0.5 GiB, 60s timeout, 1 task, parallelism 1, retries 0. 19 microUSD/s at list rate, minimum 60s = 1140 microUSD; reserve >=17100 microUSD for Run (900s conservative envelope, not a billing cap). Require proven lifetime bound and journal lock. No automatic grant based on estimate or alert."
+  "cost": "PORT-ORD-CX-20261216-ROLA-P0-01/USD5-20261216. One operation only. Cumulative preventive reserve 5000000 microUSD, not a billing guarantee. MSP authenticates costEvidence per category for this operation only (prior from original locked journal, import and other require proof even at zero, build/network/make zero, run >=17100, 60s estimate 1140). Replace meterVerified and logging upper bound with loggingPolicy per gate_test.py schema. Allocate the entire positive remainder to platform Logging, reject forecast exceeding reserve. Use attributable expected charges including error/system logs and applicable retention; forecastRef required, never claim a measured ceiling. Recompute before each phase. After receipt join native Execution UID and job, region, attempt and journal interval to attributable billable volume and actual rate, include failed attempt and platform logs, exclude unrelated use. Keep cost pending until billing confirmed; record prior, reserve, estimates, actual and variance. Above USD5 immediately alert Direction, block replay, reconcile. No log changes, exports or new resources authorized by this delta."
 }
